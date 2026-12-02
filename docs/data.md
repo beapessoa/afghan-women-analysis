@@ -10,6 +10,27 @@ https://drive.google.com/drive/folders/1rlC46vTGBkrXiycUngaVDfC5LVIrSpu_
 
 Opening the link does not grant access. If you cannot open it, ask the folder owner to add your Google account.
 
+## DHS authorization
+
+The AfDHS 2015 data was released by the DHS Program for one registered research project:
+
+> **Women's lives in Afghanistan before and after 2021: a machine learning comparison of DHS 2015 and MICS 2022-23**
+
+| Person | Role |
+|---|---|
+| Beatriz Guimarães Pessôa | Account holder (the only one who can download from the DHS Program) |
+| Maria Clara Dantas Torres | Co-researcher |
+| Emyle dos Santos Lucena | Co-researcher |
+
+What the authorization says:
+
+- **Use is limited to this registered project.** Using the data for anything else (another course, a paper with a different question) requires registering a new project with the DHS Program.
+- **Co-researchers cannot download**, but the account holder may share the downloaded data with co-researchers registered on this project. This is why the Drive folder exists.
+- **Anyone else must register.** A new team member needs to be added as a co-researcher on the project, or get their own approved DHS account, before getting access to the Drive folder.
+- **Survey data only.** GPS, HIV and other biomarker datasets need a separate request. We do not request GPS data, since the project never goes below the province level.
+
+The authorization letter itself belongs in the restricted Drive folder, not in this repository, because it contains account emails.
+
 | Dataset | Source | Local folder |
 |---|---|---|
 | AfDHS 2015 | DHS Program (dhsprogram.com) | `data/raw/afdhs_2015/` |
@@ -20,12 +41,14 @@ Opening the link does not grant access. If you cannot open it, ask the folder ow
 
 These follow the DHS terms of use and the project's ethics rules ([context.md](context.md), section 13).
 
-- **Only authorized people.** Everyone with access to the folder must be authorized by the DHS Program, either with their own approved DHS account or listed as a co-researcher on our DHS project. Do not add anyone else, not even temporarily.
+- **Only authorized people.** The folder is shared only with the people listed under [DHS authorization](#dhs-authorization). Do not add anyone else, not even temporarily.
 - **Never change the sharing to "Anyone with the link".** The folder must stay restricted to named accounts.
 - **Do not redistribute.** Do not forward files, re-upload them elsewhere, or send them by email, WhatsApp or similar.
 - **Never commit data to Git.** `data/` and the survey file formats (`.sav`, `.dta`, `.sas7bdat`, `.DAT`, `.zip`) are in `.gitignore`. Do not force-add them and do not use Git LFS for them.
 - **Processed data counts as microdata.** Harmonized or cleaned individual-level files follow the same rules. Regenerate them with the project scripts instead of sharing them.
 - **Only aggregated results go into the repository** (province-level rates, model metrics, charts).
+- **No microdata in tools or dashboards.** The DHS terms forbid redistributing micro-level data "either directly or within any tool/dashboard". Any app, notebook output or dashboard we publish shows aggregated results only.
+- **Treat the data as confidential.** Make no attempt to identify any household or respondent.
 - **Store it securely.** Keep the files only on your own computer, not on shared or public machines.
 
 ## Local setup
@@ -70,7 +93,9 @@ This creates one folder per recode file. Each folder has the data (`.DTA`) plus 
 | `AFCR71DT/` | CR — Couples | Couple | Not planned |
 | `AFFW71DT/` | FW — Fieldworkers | Interviewer | Interviewer effect (audit) |
 
-The men's recode (MR) is not part of this download.
+The men's recode (MR) and the siblings file (SR) are not part of this download. Neither is needed for the research question; if the team wants one later, the account holder can download it.
+
+**Read before harmonizing:** `AFIR71DT/AFIR71FL.DOC` lists the Afghanistan-specific variables and where this survey differs from the standard recode definitions. Check it before mapping any DHS variable to its MICS equivalent.
 
 ## File checksums
 
@@ -102,4 +127,17 @@ If your hashes differ from these tables, download the files again from the Drive
 
 ## If you do not have DHS access yet
 
-The DHS approval takes 24–48 business hours. Until it is granted, you can work with the MICS datasets only, or with synthetic data that has the same columns, but you must not receive the AfDHS 2015 files.
+Ask the account holder to add you as a co-researcher on the DHS project, or register your own DHS account. Approval takes 24–48 business hours. Until it is granted, you can work with the MICS datasets only, or with synthetic data that has the same columns, but you must not receive the AfDHS 2015 files.
+
+## When the project ends
+
+- Send an electronic copy (PDF) of the final report, and of any publication that uses the DHS data, to references@dhsprogram.com.
+
+## DHS references
+
+- [Guide to DHS Statistics](https://dhsprogram.com/Data/Guide-to-DHS-Statistics/index.cfm): official definitions of each indicator (for example, skilled birth attendance and marriage before 18).
+- [DHS Recode Manual](https://dhsprogram.com/publications/publication-dhsg4-dhs-questionnaires-and-manuals.cfm): what each recode variable means and how it is coded.
+- [File Types and Names](https://dhsprogram.com/data/File-Types-and-Names.cfm) and [Merging DHS Datasets](https://dhsprogram.com/data/Merging-Datasets.cfm): how to join the IR, KR, BR and HR files.
+- [DHS-Indicators-R](https://github.com/DHSProgram/DHS-Indicators-R) (also available for [Stata](https://github.com/DHSProgram/DHS-Indicators-Stata) and [SPSS](https://github.com/DHSProgram/DHS-Indicators-SPSS)): the DHS Program's own code for computing each indicator. Porting its logic to Python and reproducing the official report values is a check on our harmonization (see the data quality audit in [context.md](context.md), section 10).
+- [DHS User Forum](https://userforum.dhsprogram.com/): questions about the data.
+- [Terms of use](https://dhsprogram.com/Data/terms-of-use.cfm).
