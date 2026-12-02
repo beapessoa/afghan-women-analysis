@@ -106,20 +106,25 @@ The MICS zips have a zip inside a zip. If you ever extract them by hand:
 
 ## Using Google Colab
 
-[`notebooks/00_browse_data_colab.ipynb`](../notebooks/00_browse_data_colab.ipynb) runs the whole setup in Colab and shows the files in interactive tables (sort, filter, page through). Open it from Colab with *File → Open notebook → GitHub*, tick *Include private repos*, and choose this repository.
+[`notebooks/00_browse_data_colab.ipynb`](../notebooks/00_browse_data_colab.ipynb) runs the whole setup in Colab and shows the files in interactive tables (sort, filter, page through). The repository is public (it holds no data), so Colab gets the code without any token:
 
-One-time setup:
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/beapessoa/afghan-women-analysis/blob/main/notebooks/00_browse_data_colab.ipynb)
 
-1. **AfDHS 2015:** in Google Drive, open *Shared with me*, right-click **afghan-women-analysis DATA** → *Organize → Add shortcut* → *My Drive*. Colab can only see folders inside *My Drive*.
+One-time setup, in the Google account whose Drive has the data (it can be different from your GitHub account):
+
+1. **AfDHS 2015:** the folder **afghan-women-analysis DATA** must be in *My Drive*. If it is under *Shared with me*, right-click it → *Organize → Add shortcut* → *My Drive*. Colab can only see folders inside *My Drive*.
 2. **MICS:** upload your own MICS zips to a folder of **your own** Drive (the notebook expects `My Drive/afghan-women-mics/`). Never put them in the shared folder.
-3. **GitHub token:** on GitHub, *Settings → Developer settings → Fine-grained tokens*, create a token with access to this repository only and read-only *Contents*. In Colab, open *Secrets* (key icon on the left), add it as `GITHUB_TOKEN` and turn on *Notebook access*. Never paste the token into a cell.
 
-Rules specific to Colab:
+Each time: open the notebook, check the setting below, *Runtime → Run all*, allow Drive access. When you finish, *Runtime → Disconnect and delete runtime* (this deletes the extracted data from Google's machine; your zips stay in Drive).
 
-- **Outputs are not stripped in Colab.** The notebook has *Omit code cell output when saving* turned on; check it in *Edit → Notebook settings* before running, and never turn it off.
-- **Never share a Colab notebook** that shows tables, and never use *File → Save a copy in GitHub* with outputs.
-- The data is extracted only to the runtime's temporary disk. When you finish, use *Runtime → Disconnect and delete runtime*.
-- To work with the data, everyone needs access to this private GitHub repository and to the Drive folder.
+### Saving Colab notebooks to the repository
+
+*File → Save a copy in GitHub* is fine, **as long as the notebook saves no outputs**:
+
+- In *Edit → Notebook settings*, tick **Omit code cell output when saving this notebook** before running anything, and never untick it. New notebooks start with it off: turn it on first.
+- A GitHub check ([`scripts/check_repo.py`](../scripts/check_repo.py)) runs on every push and fails if a notebook has saved outputs or a data file was committed. It only catches a slip after the push: if it fails, tell the team at once, because the rows must then be removed from the Git history.
+- Never share a Colab notebook that shows tables.
+- Name notebooks with a number and a topic, for example `01_audit_age_heaping.ipynb`.
 
 ## Inventory
 

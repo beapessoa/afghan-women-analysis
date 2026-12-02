@@ -20,6 +20,7 @@ notebooks/
   00_browse_data_colab.ipynb   browse the raw and harmonized data in Google Colab
 scripts/
   setup_data.py     extracts the survey zips into data/raw/ and checks the files
+  check_repo.py     fails if a notebook has saved outputs or a data file is committed (runs on GitHub)
 src/
   load.py           load_dhs(recode), load_mics6(file), load_mics4(file), with labels
   harmonize.py      one standardized women-level dataframe per survey
@@ -27,6 +28,10 @@ requirements.txt
 ```
 
 ## Getting started
+
+**In Google Colab:** open [`notebooks/00_browse_data_colab.ipynb`](https://colab.research.google.com/github/beapessoa/afghan-women-analysis/blob/main/notebooks/00_browse_data_colab.ipynb) and follow "Using Google Colab" in [data/README.md](data/README.md).
+
+**On your computer:**
 
 ```bash
 python3 -m venv .venv
