@@ -16,6 +16,8 @@ We study how the lives of women in Afghanistan changed before and after the Tali
 ```
 data/               raw and processed microdata (ignored by Git, except data/README.md)
 docs/               context and references
+notebooks/
+  00_browse_data_colab.ipynb   browse the raw and harmonized data in Google Colab
 scripts/
   setup_data.py     extracts the survey zips into data/raw/ and checks the files
 src/

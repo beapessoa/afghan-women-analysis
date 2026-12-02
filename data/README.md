@@ -104,6 +104,23 @@ The MICS zips have a zip inside a zip. If you ever extract them by hand:
 - [ ] `git status` shows nothing under `data/` except this README.
 - [ ] I read the harmonization pitfalls below.
 
+## Using Google Colab
+
+[`notebooks/00_browse_data_colab.ipynb`](../notebooks/00_browse_data_colab.ipynb) runs the whole setup in Colab and shows the files in interactive tables (sort, filter, page through). Open it from Colab with *File → Open notebook → GitHub*, tick *Include private repos*, and choose this repository.
+
+One-time setup:
+
+1. **AfDHS 2015:** in Google Drive, open *Shared with me*, right-click **afghan-women-analysis DATA** → *Organize → Add shortcut* → *My Drive*. Colab can only see folders inside *My Drive*.
+2. **MICS:** upload your own MICS zips to a folder of **your own** Drive (the notebook expects `My Drive/afghan-women-mics/`). Never put them in the shared folder.
+3. **GitHub token:** on GitHub, *Settings → Developer settings → Fine-grained tokens*, create a token with access to this repository only and read-only *Contents*. In Colab, open *Secrets* (key icon on the left), add it as `GITHUB_TOKEN` and turn on *Notebook access*. Never paste the token into a cell.
+
+Rules specific to Colab:
+
+- **Outputs are not stripped in Colab.** The notebook has *Omit code cell output when saving* turned on; check it in *Edit → Notebook settings* before running, and never turn it off.
+- **Never share a Colab notebook** that shows tables, and never use *File → Save a copy in GitHub* with outputs.
+- The data is extracted only to the runtime's temporary disk. When you finish, use *Runtime → Disconnect and delete runtime*.
+- To work with the data, everyone needs access to this private GitHub repository and to the Drive folder.
+
 ## Inventory
 
 ### AfDHS 2015 (DHS-7, "71" files, Stata)
