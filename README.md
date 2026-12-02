@@ -38,8 +38,9 @@ Use the Google account whose Drive holds the data (it may be different from your
 
 1. Open [`notebooks/00_browse_data_colab.ipynb` in Colab](https://colab.research.google.com/github/beapessoa/afghan-women-analysis/blob/main/notebooks/00_browse_data_colab.ipynb). Check, top right, that Colab is using the Google account with the data.
 2. *Edit → Notebook settings*: make sure **Omit code cell output when saving this notebook** is ticked.
-3. *Runtime → Run all*, then allow access to Google Drive.
-4. Check that step 2 prints `OK` for the three zips and step 4 ends with `All expected files are present.` If a zip is `MISSING`, fix its path in the form on the right and run again.
+3. *Runtime → Run all*, then allow access to Google Drive: choose the same account as Colab and tick every permission box.
+4. Check that step 2 prints `OK` for the three zips and step 4 ends with `All expected files are present.` If a zip is not at the expected path, the notebook searches your Drive for it; if it is still `MISSING`, fix its path in the form of step 1 and run again.
+   - **If Drive does not connect** (for example *credential propagation was unsuccessful*, common with university accounts): in the form of step 1, set `SOURCE` to **Upload from my computer**, then run steps 1 and 2 again and pick the three zips from your computer.
 5. When you finish: *Runtime → Disconnect and delete runtime*. This deletes the extracted data from Google's machine; your zips stay in Drive.
 
 ### Start a new analysis notebook
@@ -61,6 +62,8 @@ Use the Google account whose Drive holds the data (it may be different from your
    %pip install --quiet pyreadstat
    !python scripts/setup_data.py --dhs "$DHS_ZIP" --mics6 "$MICS6_ZIP" --mics4 "$MICS4_ZIP"
    ```
+
+   If Drive does not connect, skip `drive.mount`: open the folder icon on the left (*Files*) → *Upload*, upload the three zips, and set the three paths to `/content/<file name>.zip`.
 
 4. Then load the data in the next cells:
 

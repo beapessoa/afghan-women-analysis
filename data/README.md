@@ -115,7 +115,7 @@ One-time setup, in the Google account whose Drive has the data (it can be differ
 1. **AfDHS 2015:** the folder **afghan-women-analysis DATA** must be in *My Drive*. If it is under *Shared with me*, right-click it → *Organize → Add shortcut* → *My Drive*. Colab can only see folders inside *My Drive*.
 2. **MICS:** upload your own MICS zips to a folder of **your own** Drive (the notebook expects `My Drive/afghan-women-mics/`). Never put them in the shared folder.
 
-Each time: open the notebook, check the setting below, *Runtime → Run all*, allow Drive access. When you finish, *Runtime → Disconnect and delete runtime* (this deletes the extracted data from Google's machine; your zips stay in Drive).
+Each time: open the notebook, check the setting below, *Runtime → Run all*, allow Drive access. If Drive does not connect (*credential propagation was unsuccessful*, common with university accounts), choose **Upload from my computer** in step 1 of the notebook: the zips go to the runtime's temporary disk and must be uploaded again in each session. When you finish, *Runtime → Disconnect and delete runtime* (this deletes the extracted data from Google's machine; your zips stay in Drive).
 
 ### Saving Colab notebooks to the repository
 
