@@ -1,4 +1,4 @@
-# afghan-women-dhs-mics
+# afghan-women-analysis
 
 ## Project context document
 
