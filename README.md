@@ -25,47 +25,62 @@ The microdata is **not** in this repository and never will be (the DHS and MICS 
 
 A GitHub check ([`scripts/check_repo.py`](scripts/check_repo.py)) fails on every push that contains notebook outputs or data files. If the badge above turns red, tell the team at once.
 
+## How we work together
+
+| What | Where | How it is saved | Who sees it |
+|---|---|---|---|
+| Data (zips) | Google Drive, folder **afghan-women-analysis DATA** | Uploaded once | Authorized team only |
+| Day-to-day notebooks | Google Drive, folder **afghan-women-analysis NOTEBOOKS** | **Automatically** (Colab, like Google Docs) | Authorized team only |
+| Shared code (`src/`, `scripts/`) | This GitHub repository | Commit and push | Everyone (public) |
+| Final notebooks and results | This GitHub repository | *File → Save a copy in GitHub*, at the end | Everyone (public) |
+
+- **Notebooks live in the shared Drive folder.** Everyone opens and edits them there, and Colab saves automatically. You can leave comments on cells.
+- **Each person runs the code in her own Colab session.** The notebook text and code are shared; the tables you see when you run a cell are only yours. Run the setup cell each time you open a notebook.
+- **Avoid editing the same cell at the same time.** Colab does not merge edits as well as Google Docs. Work in your own notebook or your own section, as split in [docs/context.md](docs/context.md) (section 12).
+- **The shared code in `src/` changes only after telling the group** (for example "I'm changing the literacy definition"): it changes everyone's results. Beatriz makes those changes in the repository.
+- **Every notebook must omit outputs when saving** (see below). Inside the restricted folder this is a safety net; on GitHub it is mandatory.
+
 ## Getting started in Google Colab
 
 ### One-time setup
 
 Use the Google account whose Drive holds the data (it may be different from your GitHub account).
 
-1. **AfDHS 2015:** the folder **afghan-women-analysis DATA** must be in *My Drive*. If it shows under *Shared with me*, right-click it → *Organize → Add shortcut → My Drive*.
-2. **MICS:** register at https://mics.unicef.org/country-profiles/afghanistan/3746, download `AFG_2022_MICS6_v01_M.zip` and `AFG_2010_MICS4_v01_M.zip`, and upload them to a folder of your own Drive named `afghan-women-mics`. Never put them in the shared folder.
+1. **AfDHS 2015:** the folders **afghan-women-analysis DATA** and **afghan-women-analysis NOTEBOOKS** must be shared with your Google account. Nothing else to do.
+2. **MICS:** register at https://mics.unicef.org/country-profiles/afghanistan/3746, download `AFG_2022_MICS6_v01_M.zip` and `AFG_2010_MICS4_v01_M.zip`, and upload them anywhere in **your own** Drive without renaming them. Never put them in a shared folder.
+
+The notebooks find the zips by file name, so nobody types paths. They get them in this order:
+
+1. **Google Drive (API):** logs in with your Google account and downloads the zips. Works with folders shared with you.
+2. **Google Drive (mount):** if the API fails, mounts your Drive and looks for the zips in *My Drive*.
+3. **Upload:** if both fail (for example *credential propagation was unsuccessful*, common with university accounts), asks you to pick the three zips from your computer. You have to do this again in each session.
 
 ### Browse the data
 
 1. Open [`notebooks/00_browse_data_colab.ipynb` in Colab](https://colab.research.google.com/github/beapessoa/afghan-women-analysis/blob/main/notebooks/00_browse_data_colab.ipynb). Check, top right, that Colab is using the Google account with the data.
 2. *Edit → Notebook settings*: make sure **Omit code cell output when saving this notebook** is ticked.
-3. *Runtime → Run all*, then allow access to Google Drive: choose the same account as Colab and tick every permission box.
-4. Check that step 2 prints `OK` for the three zips and step 4 ends with `All expected files are present.` If a zip is not at the expected path, the notebook searches your Drive for it; if it is still `MISSING`, fix its path in the form of step 1 and run again.
-   - **If Drive does not connect** (for example *credential propagation was unsuccessful*, common with university accounts): in the form of step 1, set `SOURCE` to **Upload from my computer**, then run steps 1 and 2 again and pick the three zips from your computer.
-5. When you finish: *Runtime → Disconnect and delete runtime*. This deletes the extracted data from Google's machine; your zips stay in Drive.
+3. *Runtime → Run all*. When Google asks, choose the account with the data and allow access (tick every permission box).
+4. Step 2 prints `OK` for each zip, and step 3 ends with `All expected files are present.`
+5. When you finish: *Runtime → Disconnect and delete runtime*. This deletes the copied data from Google's machine; your zips stay in Drive.
 
-### Start a new analysis notebook
+### Start a new notebook
 
-1. In Colab, *File → New notebook*.
+1. In Google Drive, open the folder **afghan-women-analysis NOTEBOOKS** → *New → More → Google Colaboratory*.
 2. **Before running anything**, *Edit → Notebook settings* → tick **Omit code cell output when saving this notebook**. New notebooks start with it off.
-3. Paste this setup into the first cell (adjust the paths if your folders have other names):
+3. Name it with a number and a topic, for example `02_audit_age_heaping`.
+4. Paste this setup into the first cell:
 
    ```python
-   from google.colab import drive
-   drive.mount("/content/drive")
-
-   DHS_ZIP = "/content/drive/MyDrive/afghan-women-analysis DATA/AF_2015_DHS_12022026_930_266989.zip"
-   MICS6_ZIP = "/content/drive/MyDrive/afghan-women-mics/AFG_2022_MICS6_v01_M.zip"
-   MICS4_ZIP = "/content/drive/MyDrive/afghan-women-mics/AFG_2010_MICS4_v01_M.zip"
-
    !git clone --quiet --depth 1 https://github.com/beapessoa/afghan-women-analysis.git /content/afghan-women-analysis
    %cd /content/afghan-women-analysis
    %pip install --quiet pyreadstat
-   !python scripts/setup_data.py --dhs "$DHS_ZIP" --mics6 "$MICS6_ZIP" --mics4 "$MICS4_ZIP"
+
+   from src.colab_data import get_zips, extract
+   zips = get_zips()   # Drive API, then Drive mount, then upload
+   extract(zips)       # unzips into data/raw/ and checks the files
    ```
 
-   If Drive does not connect, skip `drive.mount`: open the folder icon on the left (*Files*) → *Upload*, upload the three zips, and set the three paths to `/content/<file name>.zip`.
-
-4. Then load the data in the next cells:
+5. Then load the data in the next cells:
 
    ```python
    from src.harmonize import harmonize_all, ever_married_only, weighted_mean
@@ -77,12 +92,13 @@ Use the Google account whose Drive holds the data (it may be different from your
 
    The columns, their definitions and the pitfalls to keep in mind are in [`src/harmonize.py`](src/harmonize.py) and [data/README.md](data/README.md#harmonization-pitfalls).
 
-### Save a notebook to this repository
+### Publish a final notebook to GitHub
 
-1. Name it with a number and a topic, for example `01_audit_age_heaping.ipynb`.
-2. Confirm that *Omit code cell output when saving* is still ticked.
-3. *File → Save a copy in GitHub* → repository `beapessoa/afghan-women-analysis`, branch `main`, path `notebooks/01_audit_age_heaping.ipynb`, and a short commit message.
-4. Open the repository's *Actions* tab (or look at the badge above) and check that "Check for microdata" is green.
+At the end of the project, or when a notebook is finished:
+
+1. Confirm that *Omit code cell output when saving* is ticked, then *Edit → Clear all outputs* to be sure.
+2. *File → Save a copy in GitHub* → repository `beapessoa/afghan-women-analysis`, branch `main`, path `notebooks/<name>.ipynb`, and a short commit message.
+3. Check that the badge above is still green.
 
 ## Getting started on your computer
 
@@ -114,6 +130,7 @@ scripts/
   setup_data.py     extracts the survey zips into data/raw/ and checks the files
   check_repo.py     fails if a notebook has saved outputs or a data file is committed (runs on GitHub)
 src/
+  colab_data.py     get_zips() and extract() for Colab: Drive API, Drive mount or upload
   load.py           load_dhs(recode), load_mics6(file), load_mics4(file), with labels
   harmonize.py      one standardized women-level dataframe per survey
 requirements.txt

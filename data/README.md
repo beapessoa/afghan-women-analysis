@@ -112,19 +112,19 @@ The MICS zips have a zip inside a zip. If you ever extract them by hand:
 
 One-time setup, in the Google account whose Drive has the data (it can be different from your GitHub account):
 
-1. **AfDHS 2015:** the folder **afghan-women-analysis DATA** must be in *My Drive*. If it is under *Shared with me*, right-click it → *Organize → Add shortcut* → *My Drive*. Colab can only see folders inside *My Drive*.
-2. **MICS:** upload your own MICS zips to a folder of **your own** Drive (the notebook expects `My Drive/afghan-women-mics/`). Never put them in the shared folder.
+1. **AfDHS 2015:** the folder **afghan-women-analysis DATA** must be shared with your Google account.
+2. **MICS:** upload your own MICS zips anywhere in **your own** Drive, without renaming them. Never put them in a shared folder. Only files you own are used for MICS.
 
-Each time: open the notebook, check the setting below, *Runtime → Run all*, allow Drive access. If Drive does not connect (*credential propagation was unsuccessful*, common with university accounts), choose **Upload from my computer** in step 1 of the notebook: the zips go to the runtime's temporary disk and must be uploaded again in each session. When you finish, *Runtime → Disconnect and delete runtime* (this deletes the extracted data from Google's machine; your zips stay in Drive).
+Each time: open the notebook, check the setting below, *Runtime → Run all*, and allow access when Google asks. [`src/colab_data.py`](../src/colab_data.py) finds the zips by name and copies them to the runtime's temporary disk: first through the Google Drive API (works with folders shared with you), then by mounting Drive, and if both fail (*credential propagation was unsuccessful*, common with university accounts) by asking you to upload them, again in each session. When you finish, *Runtime → Disconnect and delete runtime* (this deletes the copies from Google's machine; your zips stay in Drive).
 
-### Saving Colab notebooks to the repository
+### Where Colab notebooks are saved
 
-*File → Save a copy in GitHub* is fine, **as long as the notebook saves no outputs**:
+- **Day to day:** in the restricted Drive folder **afghan-women-analysis NOTEBOOKS**, shared only with the people listed under [DHS authorization](#who-may-access-what). Colab saves there automatically. See "How we work together" in the [main README](../README.md#how-we-work-together).
+- **Final versions:** *File → Save a copy in GitHub*, **only with no outputs**.
 
-- In *Edit → Notebook settings*, tick **Omit code cell output when saving this notebook** before running anything, and never untick it. New notebooks start with it off: turn it on first.
-- A GitHub check ([`scripts/check_repo.py`](../scripts/check_repo.py)) runs on every push and fails if a notebook has saved outputs or a data file was committed. It only catches a slip after the push: if it fails, tell the team at once, because the rows must then be removed from the Git history.
-- Never share a Colab notebook that shows tables.
-- Name notebooks with a number and a topic, for example `01_audit_age_heaping.ipynb`.
+In every notebook, tick *Edit → Notebook settings → Omit code cell output when saving this notebook* before running anything, and never untick it. New notebooks start with it off.
+
+A GitHub check ([`scripts/check_repo.py`](../scripts/check_repo.py)) runs on every push and fails if a notebook has saved outputs or a data file was committed. It only catches a slip after the push: if it fails, tell the team at once, because the rows must then be removed from the Git history.
 
 ## Inventory
 
