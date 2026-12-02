@@ -1,0 +1,22 @@
+# Raw and processed microdata (DHS/MICS terms: never commit or redistribute)
+data/
+
+# Common survey data formats, in case they end up outside data/
+*.sav
+*.dta
+*.sas7bdat
+*.DAT
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

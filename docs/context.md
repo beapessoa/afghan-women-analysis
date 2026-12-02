@@ -1,0 +1,338 @@
+# afghan-women-dhs-mics
+
+## Project context document
+
+*Final project for the Machine Learning course (PAM), Federal University of Paraíba (UFPB), Brazil, 2026.2. Version of December 1, 2026.*
+
+This document gathers the context for this repository: why the project exists, what question it asks, which data we use, how reliable that data is, how each course concept fits into the work, and the rules we follow when handling the data.
+
+## 1. Course scope and project goal
+
+The Machine Learning course (2026.2) covered:
+
+1. **Foundations:** introduction to AI; supervised vs. unsupervised learning.
+2. **Data handling and understanding:** NumPy, Pandas, statistics.
+3. **Preprocessing:** missing values, normalization, encoding.
+4. **Supervised models:** KNN (classification), Decision Tree with pipeline, Linear Regression with pipeline.
+5. **Model evaluation:** performance metrics.
+6. **Neural networks and deep learning:** neural networks, backpropagation, MLP, CNNs (VGG).
+7. **Unsupervised learning:** clustering algorithms.
+8. **Optimization:** Genetic Algorithm.
+
+The final project is an end-to-end machine learning pipeline on real data.
+
+**Our goal** is to apply the concepts learned in the course to research a relevant and timely topic: **how the lives of women in Afghanistan changed before and after the Taliban returned to power in August 2021**. We want the project to be technically sound and to treat data quality honestly, since the data was collected under severe restrictions.
+
+## 2. Research question
+
+The project compares **three snapshots** of Afghan women's lives: 2010–11, 2015 and 2022–23.
+
+**Thesis:** the factors that predict an Afghan woman's situation (education, wealth, rural residence, age at marriage, phone ownership) changed in weight after 2021. A model trained on 2015 data should perform worse on 2022 data, and **where it fails shows which women lost the most**.
+
+**Framing as a machine learning problem:**
+
+> Supervised binary classification: given a woman's profile, predict an outcome in her life (for example, whether her most recent birth was attended by a skilled provider). Train on 2015 data, test on 2022–23 data, and use the drop in performance as a measure of social change (*dataset shift*).
+
+Each row in the data is one interviewed woman, with features (X) and a known outcome (y). Illustrative example:
+
+| Age | Province | Rural | Wealth quintile | Any schooling | Owns phone | Age at marriage | Skilled birth attendance (y) |
+|---|---|---|---|---|---|---|---|
+| 24 | Herat | yes | 2 | no | no | 16 | no |
+| 31 | Kabul | no | 5 | yes | yes | 20 | yes |
+| 19 | Kandahar | yes | 1 | no | no | 15 | no |
+
+## 3. Target variables
+
+| Target | Role | Available in | Why it matters |
+|---|---|---|---|
+| **Skilled birth attendance** (most recent birth in the last 2 years) | Primary | 2010–11, 2015, 2022–23 | Most reliable indicator; tied to the ban on training midwives and nurses (Dec 2024) |
+| **Marriage before age 18** (women aged 20–24) | Secondary | 2010–11, 2015, 2022–23 | SDG indicator 5.3.1; expected to rise with girls out of school |
+| **Female literacy** | Secondary | 2010–11, 2015, 2022–23 | Education is the strongest protective factor |
+| **Phone ownership / internet use** | Optional | 2022–23 (earlier rounds to be confirmed) | Defines through which channel help can reach women |
+
+**What cannot be compared:** attitudes toward domestic violence, household decision-making, contraception and well-being **are not in MICS 2022–23**. These topics only appear in the earlier surveys (2010–11 and 2015) and will not be compared over time.
+
+## 4. Practical relevance
+
+Predicting whether a woman's last birth was attended is not useful on its own, since the answer is already in the survey. The value lies in what the model makes possible:
+
+1. **Showing that old maps are wrong.** Many organizations still plan aid using pre-2021 patterns. The project measures how much a "before" model fails today and where, showing which women are left off priority lists.
+2. **Showing who lost the most.** National averages hide inequalities. Identifying the profiles and provinces that lost the most access is evidence for reports and funding.
+3. **Designing short surveys.** The genetic algorithm finds the smallest set of questions that still identifies at-risk women in both periods, useful for quick phone surveys in a country where interviewing women is hard.
+4. **Planning where aid reaches.** As a final step, the genetic algorithm can propose how to allocate a limited resource (for example, N community midwives) across provinces to cover the largest number of at-risk women.
+
+**One-sentence summary:** "We identify the most vulnerable Afghan women, measure how that risk changed between 2015 and 2022, and propose how to allocate limited resources to reach them."
+
+**Honest limit:** this is an academic project and will not be deployed in the field. But the problem, the method and the kind of result are the same ones used by humanitarian agencies and the World Bank (for example, poverty maps that estimate indicators where no survey exists).
+
+## 5. How each course concept fits in
+
+| Course block | Where it appears in the project |
+|---|---|
+| NumPy, Pandas, statistics | Reading and merging files (women, households, births); weighted descriptive statistics; province-level rates |
+| Preprocessing | Harmonizing variables across the three surveys; handling missing values ("don't know"); one-hot encoding of province; normalization; train/test split by cluster |
+| KNN | Baseline and interpretable classifier |
+| Decision Tree with pipeline | Interpretable classifier; risk rules |
+| Linear / Logistic Regression with pipeline | Classification (logistic) and province-level rates (linear) |
+| Metrics | F1, ROC-AUC, confusion matrix, recall of the "no skilled attendance" class; 2015 vs. 2022 comparison |
+| Neural networks (MLP) | Performance ceiling for the supervised models |
+| CNN | Not a natural fit for tabular survey data; we state this choice explicitly |
+| Clustering | Clustering the 34 provinces by their 2015 and 2022 profiles and seeing which ones "switched groups"; vulnerability profiles |
+| Genetic Algorithm | Selecting the most stable feature set across periods; optionally, allocating resources across provinces |
+
+## 6. Afghan women's lives in 2021–2026 (context)
+
+### A deepening crisis
+
+In 2025–2026 alone:
+
+- criminal procedure decree (Decree No. 12, Jan 2026);
+- decree on judicial separation that makes leaving forced marriages harder (Decree No. 18, May 14, 2026);
+- Afghan female staff physically barred from UN premises since Sep 7, 2025;
+- at least 30 women arrested in Herat for "dress code violations" (Jun 2026);
+- books by women authors removed from libraries and teaching of human rights and gender studies banned;
+- in Nov 2026, reports that clinics in Balkh were told to register women as "Bibi" instead of their names (not confirmed as national policy).
+
+### Education
+
+- Girls have been banned from school beyond grade 6 since 2021, and women from universities since Dec 2022. According to UNESCO, Afghanistan is the only country in the world that formally bans girls and women from education beyond primary level.
+- Girls out of secondary school: 2.2 million (UNESCO, Aug 15, 2025); 2.4 million "as of 2026" (UNESCO); "more than 2.6 million" since 2021 (UNESCO/UNICEF, 2026). About 400,000 girls are added each school year.
+- UNESCO projects "almost four million" girls without secondary education by 2030. Suspending higher education for women could cost up to US$9.6 billion by 2066.
+- Alternative learning: UNESCO supports more than 26,000 learners in 2026, half of them women. Parents are steering daughters toward madrasas, clandestine home schooling or early marriage (UN Women, 2026).
+
+### Health, midwifery and nursing
+
+- In December 2024, women were barred from medical institutes (midwifery, nursing, laboratory, pharmacy, dentistry) by verbal order. About 35,000 students were affected (Ministry of Health source quoted by AFP).
+- Elnakib et al. (*Lancet Global Health*, 2026) simulated scenarios using the Lives Saved Tool: use of maternal health services falls to 50–55% of current levels in the best case and to 33–35% in the worst; maternal mortality rises 29–41% (up to 4,509 additional maternal deaths by 2035); neonatal mortality 12–17%; child mortality 10–16%.
+- Baseline maternal mortality: 521 per 100,000 live births in 2023 (UN MMEIG, 2025); 634 in 2020; 1,372 in 2000. Modeled values.
+- Since 2007–08, skilled birth attendance rose from 24% to 67% and antenatal care from 31% to 76% (WHO, 2026), progress now at risk.
+- In MICS 2022–23: skilled birth attendance of 61.1% in rural areas vs. 88.8% in urban areas; institutional delivery of 66.3%; only 6.2% received "good quality" antenatal care.
+
+### "Vice and virtue" law (PVPV)
+
+- Enacted on Aug 21, 2024. A woman's voice is now considered *awrah* (not to be heard in public), and women need a male guardian (*mahram*) almost whenever they leave home.
+- Enforced by about 3,300 male inspectors, with committees in 28 of 34 provinces (UNAMA, 2025).
+
+### Work and economy
+
+- Bans on women working for NGOs (Dec 2022), the UN (Apr 2023) and beauty salons (Jul 2023), in sequence.
+- Female labor force participation: 5.1% vs. 69.8% for men (ILO modeled estimate, 2025); 24% vs. 89% in UN Women's 2024 Gender Index, using a different definition.
+- UN Women 2024 Gender Index: women's empowerment of 0.173 (global average for women: 0.607); gender parity of 0.237; 78% of young women not in education, employment or training.
+
+### Internet
+
+- In Sep 2025, fiber-optic internet was banned in at least 15 provinces and the country had its first nationwide blackout (Sep 29, 2025, about 48 hours). Women could not reach their *mahram* and students lost online classes (UNAMA).
+- In MICS 2022–23, only 32.2% of women own a phone and 8.0% have used the internet.
+
+### Forced returns from Iran and Pakistan
+
+- In 2025, 1,800,100 people returned from Iran and 850,300 from Pakistan (UNHCR, as of Nov 29, 2025). Female-headed households are 9% of undocumented returnees and 30% of documented ones; only 10% of these households live in permanent shelter.
+
+### Mental health, mobility and well-being
+
+- UN Women (Apr–May 2026, n = 2,874): 7 in 10 women describe their mental health as bad or very bad; 52% leave home twice a month or less; 90% need male permission to go out.
+- Gallup (2022): 98% of Afghan women were "suffering", and women's average rating of their life five years ahead was 0.9 (0–10 scale). In 2023, only 11% were satisfied with their freedom to choose what to do with their lives, the lowest ever recorded by Gallup. The de facto government called the poll "invalid".
+
+### Child marriage and violence
+
+- MICS 2022–23: 28.7% of women married before 18 and 9.6% before 15.
+- MICS 2010–11: 92% of women thought a husband was justified in beating his wife for at least one reason.
+- UN Women projects +25% child marriage and +45% adolescent pregnancy if the education ban continues.
+- Women are almost four times less likely than men to access formal justice (UN, 2026). More than 193 service points for violence survivors closed in 2026 due to aid cuts.
+
+### Decrees targeting women
+
+- Georgetown (GIWPS): 166 decrees on women and girls as of Jun 2026. Afghan Witness: 191 restrictions between Jan 2022 and Apr 2026. UNESCO: "more than 70" as of Aug 2025.
+
+## 7. Numbers that differ across sources
+
+We always cite the source alongside the number.
+
+| Indicator | Values found | Why they differ |
+|---|---|---|
+| Girls out of secondary school | 2.2M; 2.4M; 2.6M+ (UNESCO/UNICEF) | Accumulated cohorts and methodology |
+| Decrees targeting women | 70+ (UNESCO); 136 (Femena); 166 (Georgetown); 191 (Afghan Witness) | Definition of "restriction" and period |
+| Maternal mortality | 521 per 100,000 (MMEIG, 2023); 638 (scenario baseline in Razai et al., 2026) | Both modeled |
+| Female labor force participation | 5.1% (ILO); 24% (UN Women) | Model vs. survey with a broad definition of work |
+| Female employment after 2021 | Inactivity from 86% to 57% (World Bank AWMS) vs. employment 25% lower (ILO) | Phone survey with proxy respondent vs. rapid assessment |
+| Child marriage | 28.7% (MICS 2022–23) vs. "one in two" (attributed to UNICEF by an Afghan outlet) | The second is inconsistent with MICS |
+
+## 8. Data
+
+### Primary datasets
+
+| Dataset | Collected by | Access | Granularity | Period | Status |
+|---|---|---|---|---|---|
+| **MICS6 Afghanistan 2022–23** | UNICEF + NSIA | mics.unicef.org (free registration; SPSS) | Woman, household, child; 34 provinces | Sep 2022–Feb 2023 | Free download |
+| **AfDHS 2015** | CSO + Ministry of Public Health + ICF | dhsprogram.com (access request, 24–48 business hours) | Woman, man, household, births; 34 provinces | Jun 2015–Feb 2016 | **Request submitted on Nov 30, 2026** |
+| **MICS4 Afghanistan 2010–11** | CSO + UNICEF | mics.unicef.org; World Bank Microdata (catalog 1912) | Woman, household; regional only | Oct 2010–May 2011 | Free download |
+
+### Optional and validation sources
+
+| Source | Use in the project |
+|---|---|
+| ALCS 2016–17 (NSIA) | Optional: employment and decision-making before the Taliban; check license |
+| AWMS / AGMS (World Bank, phone survey) | Triangulation with published tables |
+| UN Women — 2024 Gender Index and 2025–2026 surveys | Context and external validation |
+| Gallup World Poll | Context (well-being aggregated by sex) |
+| MMEIG (WHO/UN) | Modeled maternal mortality series |
+| UNESCO/UNICEF — Education Situation Report | Education context |
+| *Lancet Global Health* (Elnakib et al., 2026) | Scenarios for the final simulation |
+
+### Datasets we cannot use
+
+- ***Survey of the Afghan People* (Asia Foundation):** microdata locked since 2021 due to "new risks", with no option to request access.
+- **Afghan Witness:** the dataset of restrictions and incidents is not public; only the reports are.
+
+### "Before × after" map
+
+| Indicator (women) | MICS4 2010–11 | AfDHS 2015 | MICS6 2022–23 |
+|---|---|---|---|
+| Skilled / institutional delivery | Yes | Yes | Yes |
+| Antenatal care | Yes | Yes | Yes |
+| Age at marriage / child marriage | Yes | Yes | Yes |
+| Education / literacy | Yes | Yes | Yes |
+| Fertility | Yes | Yes | Yes |
+| Woman's phone / internet use | To confirm | To confirm | Yes |
+| Attitudes toward domestic violence | Yes | Yes | **Missing** |
+| Experience of domestic violence | No | Yes | No |
+| Household decisions / autonomy | No | Yes | No |
+| Contraception | Yes | Yes | **Missing** |
+| Well-being / mental health | — | — | **Missing** |
+
+- MICS4 only supports regional estimates; the province-level comparison is **AfDHS 2015 × MICS6 2022–23**.
+- MICS6 used a new sampling frame (2019, based on satellite imagery). Small differences between rounds may be design artifacts.
+- MICS6 was collected **before** the midwifery training ban (Dec 2024); it measures the regime's early effects, not that ban's effects.
+
+### Initial variable mapping
+
+| Concept | DHS 2015 (standard recode) | MICS 2022–23 / 2010–11 |
+|---|---|---|
+| Province | v024 | HH module (confirm in dictionary) |
+| Urban/rural | v025 | HH module |
+| Wealth quintile | v190 | wealth index |
+| Education | v106 | woman's education level |
+| Literacy | v155 | literacy module |
+| Age at first marriage | v511 | marriage module (MA) |
+| Skilled birth attendance | m3a–m3n | maternal health module (MN) |
+| Sampling weight | v005 | wmweight |
+| Cluster | v021 | cluster identifier |
+
+## 9. Provenance and reliability
+
+### MICS6 2022–23 (UNICEF + NSIA)
+
+- **Collected by:** NSIA, the statistics office under the de facto authorities, with UNICEF. Protocol approved by NSIA's technical committee (Jul 2022); questionnaire customized "in consultation with the NSIA team"; report reviewed by UNICEF's regional office and headquarters.
+- **Size:** 23,213 households (99.8% response) and 44,341 of 44,874 eligible women (98.8%).
+- **Fieldwork:** Sep 2022–Feb 2023, with a 6-week suspension for security reasons. 10 of 982 enumeration areas not visited.
+- **Teams:** 34 teams. Each female team member was accompanied by a *mahram*. There were female interviewers, which is essential in the Afghan context.
+- **Missing modules:** attitudes toward domestic violence, contraception, victimization and life satisfaction. UNICEF does not explain the absence; we say "missing", never "censored".
+- **Risks:** social desirability and fear; response rates near 100% may reflect difficulty refusing; self-report.
+- **Verdict:** good for factual indicators (delivery, schooling, age at marriage, phone); weak for attitudes.
+
+### AfDHS 2015
+
+- 29,461 women, 10,760 men, 24,395 households in 956 clusters. The only one with experience of domestic violence.
+- The DHS Program was terminated by the U.S. government in Feb 2025 and reopened with a 3-year Gates Foundation grant (Jul 2025, through 2028). Delays are possible.
+
+### MICS4 2010–11
+
+- 13,314 households and 21,290 women. 67 areas not visited due to insecurity (bias against areas under Taliban influence). Regional only.
+
+### Modeled estimates
+
+- Maternal mortality and labor force participation are mostly **modeled** for Afghanistan. We do not treat them as observed data.
+
+## 10. Data quality audit
+
+This is part of the project itself. Our answer to "how do you know this data is reliable?" is: **we don't assume it; we test it.**
+
+1. **Age heaping:** Whipple and Myers indices by province and round, compared with Appendix D of the UNICEF report.
+2. **Date completeness:** share of complete birth and marriage dates, by province.
+3. **Interviewer effect:** variance of sensitive answers across interviewers within the same province.
+4. **Non-response and coverage:** rates by province and unvisited areas.
+5. **Internal consistency:** age at first birth lower than age at marriage; sex ratio at birth outside 1.03–1.07.
+6. **Temporal plausibility (placebos):** variables that should not change much (housing materials, household size) should be stable between 2015 and 2022.
+7. **Triangulation:** comparing indicators across MICS6, AWMS, UN Women and modeled estimates.
+
+## 11. Methodology
+
+1. **Harmonization:** dictionary of variables with identical or near-identical wording across the three surveys; sampling weights.
+2. **Audit** (section 10).
+3. **Supervised models:** KNN, Decision Tree, Logistic/Linear Regression and MLP, all as pipelines (`ColumnTransformer` + model). Train on 2015, test on 2022–23. Cluster-based validation.
+4. **Change analysis:** performance drop per target; error by subgroup (rural/urban, wealth quintile, education, province); placebos.
+5. **Clustering:** provinces by their 2015 and 2022 profiles; which ones switched groups.
+6. **Genetic algorithm:** binary chromosome (which features are included); fitness = F1 in both periods, penalized by the number of features. Optional: resource allocation across provinces.
+7. **Final simulation (optional):** apply the *Lancet Global Health* scenarios to the highest-risk women.
+
+**Plan B:** if AfDHS 2015 access is not granted by day 4, compare MICS4 2010–11 × MICS6 2022–23 (regional level) and keep the rest.
+
+## 12. Timeline (13 days)
+
+- **Day 1:** access (AfDHS 2015 — already requested; MICS4 and MICS6); MICS6 questionnaires and report with Appendix D.
+- **Days 2–3:** harmonization and sampling weights.
+- **Days 4–5:** data quality audit.
+- **Days 6–8:** supervised models, train on 2015 and test on 2022.
+- **Days 9–10:** province clustering and genetic algorithm.
+- **Days 11–12:** simulation and triangulation table.
+- **Day 13:** report, slides and rehearsal of tough questions.
+
+**Suggested split (4 people):** (1) access and harmonization; (2) audit and descriptive statistics; (3) supervised models and metrics; (4) clustering, genetic algorithm and simulation.
+
+## 13. Data use rules and ethics
+
+- **DHS terms:** use the data only for this project; do not share it with unauthorized people (teammates must be listed as co-researchers on the DHS project or have their own account); store it securely; make no attempt to identify individuals, households or areas; do not redistribute the microdata; send a copy of the final report to references@dhsprogram.com.
+- **Repository:** raw data **never** goes into Git. The data folder is in `.gitignore` from the first commit; only code, documentation and aggregated results are committed.
+- **Results:** aggregated or province-level only; no maps finer than the province.
+- **Model use:** the models are not a tool for screening individual women.
+- **Contested sources:** when citing Gallup and UN Women, note that the de facto government disputes these figures.
+
+## 14. Caveats
+
+- There is no documentary evidence of Taliban vetoes on MICS6 questions; the missing modules are a fact, the reason is not.
+- The MICS6 Appendix D values need to be extracted from the PDF by the team.
+- Variables marked "to confirm" must be checked in the data dictionaries.
+- The model describes and predicts; it does not estimate causation. The regime's effect cannot be separated from the economic crisis.
+- Projections (*Lancet*, UN Women, UNESCO) are conditional scenarios, not facts.
+- Surveys conducted under the Taliban may carry social desirability and coverage bias.
+- There is no public individual-level microdata after MICS 2022–23.
+
+## 15. Sources
+
+### Microdata and documentation
+
+- UNICEF — Afghanistan MICS 2022–23 report: https://mics.unicef.org/sites/mics/files/2024-08/Afghanistan%202022-23%20MICS_English.pdf
+- UNICEF Afghanistan — MICS 2023 report: https://www.unicef.org/afghanistan/media/8426/file/MICS%20report%202023_v4_May%2011_compressed.pdf
+- MICS — Afghanistan profile: https://mics.unicef.org/country-profiles/afghanistan/3746
+- UNICEF — Afghanistan MICS 2010–11 report: https://mics.unicef.org/sites/mics/files/Afghanistan%202010-11%20MICS_English.pdf
+- World Bank Microdata Library — MICS 2010–11 (catalog 1912): https://microdata.worldbank.org/index.php/catalog/1912
+- GHDx — Afghanistan DHS 2015–2016: https://ghdx.healthdata.org/record/afghanistan-demographic-and-health-survey-2015-2016
+- GHDx — Afghanistan MICS 2022–2023: https://ghdx.healthdata.org/record/afghanistan-multiple-indicator-cluster-survey-2022-2023
+- GHDx — Afghanistan Living Conditions Survey 2016–2017: https://ghdx.healthdata.org/record/afghanistan-living-conditions-survey-2016-2017
+- IHSN — ALCS: https://catalog.ihsn.org/index.php/catalog/8014
+- DHS Program — Access instructions: https://dhsprogram.com/data/Access-Instructions.cfm
+- DHS Program — News: https://dhsprogram.com/Who-we-are/News-about-the-DHS-Program.cfm
+- IPUMS — DHS data again available to new users: https://blog.popdata.org/dhs-data-again-available-to-new-users/
+- Australian Data Archive — Survey of the Afghan People: https://dataverse.ada.edu.au/dataset.xhtml?persistentId=doi:10.26193/VDDO0X
+
+### Reports and studies
+
+- UN Women — Five years on: Afghan women's futures at a crossroads: https://asiapacific.unwomen.org/sites/default/files/2026-09/af-20260505838-thematic-brief_five-years-on-afghan-womens-futures-at-a-crossroads_03.pdf
+- UN Women — 2024 Gender Index: https://www.unwomen.org/sites/default/files/2025-06/gender-index-2024-afghanistan-en.pdf
+- UN Women — Gender Alert (Aug 2025): https://www.unwomen.org/sites/default/files/2025-08/afghanistan-gender-alert-2025-08-en.pdf
+- UNESCO — Five years on, full restoration of right to education: https://www.unesco.org/en/articles/five-years-unesco-calls-full-restoration-right-education-afghan-girls-and-women
+- UNESCO — Afghanistan Education Situation Report 2025: https://articles.unesco.org/sites/default/files/medias/fichiers/2025/10/Afghanistan-eduction-situation-report-2025.pdf
+- UNAMA — Human rights update Apr–Jun 2025: https://unama.unmissions.org/sites/default/files/english_-_unama_hrs_update_on_human_rights_in_afghanistan_april-june_2025_final.pdf
+- OHCHR — Afghanistan's human rights situation (Mar 2026): https://www.ohchr.org/en/stories/2026/03/report-afghanistans-human-rights-situation-continues-deteriorate-dramatically
+- UN News (Nov 2026): https://news.un.org/en/story/2026/11/1168844
+- WHO — Trends in maternal mortality: https://iris.who.int/server/api/core/bitstreams/134361d5-5d49-45b4-a9dc-217520c7e79a/content
+- World Bank — Afghanistan Welfare Monitoring Survey 3: https://thedocs.worldbank.org/en/doc/975d25c52634db31c504a2c6bee44d22-0310012023/original/Afghanistan-Welfare-Monitoring-Survey-3.pdf
+- World Bank — Gender Data Portal, Afghanistan: https://genderdata.worldbank.org/en/economies/afghanistan
+- UNHCR — Afghanistan situation: https://data.unhcr.org/en/situations/afghanistan
+- Afghan Witness — Variation in the Taliban's implementation of restrictions (Aug 2026): https://www.info-res.org/app/uploads/2026/08/AW-Deep-Dive-Investigation-Variation-in-the-Talibans-Implementation-of-Restrictions-on-Women-and-the-Media-03-08-2026-Web.pdf
+- Georgetown GIWPS — Taliban normalization and gender apartheid: https://giwps.georgetown.edu/2026/06/25/taliban-normalization-gender-apartheid-international-failure/
+- Gallup — Freedom fades, suffering remains for women in Afghanistan: https://news.gallup.com/poll/514232/freedom-fades-suffering-remains-women-afghanistan.aspx
+- Gallup — Suffering reaches unprecedented levels in Afghanistan: https://news.gallup.com/poll/391406/suffering-reaches-unprecedented-levels-afghanistan.aspx
+- IODA — Taliban expands moral crackdown: https://ioda.inetintel.cc.gatech.edu/reports/taliban-expands-moral-crackdown-in-afghanistan-from-localized-internet-shutdowns-to-nationwide-shutdown/
+- Reproductive Health (2026): https://link.springer.com/article/10.1186/s12978-026-02301-4
+- BMC Medicine (2025): https://bmcmedicine.biomedcentral.com/articles/10.1186/s12916-025-04062-6
