@@ -1,0 +1,7 @@
+pandas
+pyreadstat
+scikit-learn
+matplotlib
+seaborn
+deap
+nbstripout

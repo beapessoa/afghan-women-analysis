@@ -1,12 +1,20 @@
-# Raw and processed microdata (DHS/MICS terms: never commit or redistribute)
-data/
+# Microdata (DHS/MICS terms: never commit or redistribute).
+# Everything under data/ is ignored except its README.
+data/*
+!data/README.md
 
-# Common survey data formats, in case they end up outside data/
-*.sav
+# Survey data formats, in case they end up outside data/
+*.zip
 *.dta
+*.DTA
+*.sav
 *.sas7bdat
 *.DAT
-*.zip
+
+# Documentation PDFs stay out of the repo (links go in docs/references.md).
+# Exception: our own context document.
+*.pdf
+!docs/contexto_afghan-women-analysis_PT.pdf
 
 # Python
 __pycache__/

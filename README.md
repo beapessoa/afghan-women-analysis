@@ -6,20 +6,42 @@ We study how the lives of women in Afghanistan changed before and after the Tali
 
 ## Documentation
 
-- [docs/context.md](docs/context.md): full project context (research question, targets, datasets, data quality audit, methodology, timeline, ethics).
+- [docs/context.md](docs/context.md): full project context (research question, targets, datasets, data quality audit, methodology, timeline, ethics). Read this first.
 - [docs/contexto_afghan-women-analysis_PT.pdf](docs/contexto_afghan-women-analysis_PT.pdf): Portuguese version of the context document.
-- [docs/data.md](docs/data.md): where the data is, who may access it and how to set it up locally.
+- [data/README.md](data/README.md): how to get the data, who may access it, expected layout, key variables and harmonization pitfalls.
+- [docs/references.md](docs/references.md): survey reports and DHS/MICS documentation.
 
-## Data
+## Repository layout
 
-The microdata is **not** in this repository. It is in a restricted Google Drive folder, shared only with team members authorized by the DHS Program:
+```
+data/               raw and processed microdata (ignored by Git, except data/README.md)
+docs/               context and references
+scripts/
+  setup_data.py     extracts the survey zips into data/raw/ and checks the files
+src/
+  load.py           load_dhs(recode), load_mics6(file), load_mics4(file), with labels
+  harmonize.py      one standardized women-level dataframe per survey
+requirements.txt
+```
 
-https://drive.google.com/drive/folders/1rlC46vTGBkrXiycUngaVDfC5LVIrSpu_
+## Getting started
 
-To get started:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+nbstripout --install
+```
 
-1. Get access to the Drive folder (you must be authorized for the AfDHS 2015 data).
-2. Download the datasets into `data/raw/afdhs_2015/`, `data/raw/mics6_2022_23/` and `data/raw/mics4_2010_11/`.
-3. Read the rules in [docs/data.md](docs/data.md) before working with the files.
+Then get the data and run `scripts/setup_data.py` as described in [data/README.md](data/README.md). In Python:
 
-Key rules: never commit data to Git (`data/` is in `.gitignore`), never change the Drive sharing to "Anyone with the link", do not redistribute the files, and publish only aggregated, province-level results.
+```python
+from src.harmonize import harmonize_all, ever_married_only, weighted_mean
+
+df = harmonize_all()            # AfDHS 2015 + MICS6 2022-23 + MICS4 2010-11
+comparable = ever_married_only(df)
+```
+
+## Data rules
+
+The microdata is **not** in this repository and never will be. In short: no data files or individual rows in Git (including notebook outputs), only aggregated national or province-level results, AfDHS 2015 data only for the authorized team members, and each person downloads the MICS data with their own registration. The full rules are in [data/README.md](data/README.md).
