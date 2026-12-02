@@ -50,19 +50,55 @@ These follow the DHS terms of use and the project's ethics rules ([context.md](c
 
 4. Check that your files match the reference versions (see the next section).
 
-## File checksums
+## AfDHS 2015 files
 
-To make sure everyone works with exactly the same files, record the SHA-256 hash of each raw file here once the Drive folder is final. To compute them:
+The DHS download is a single zip (`AF_2015_DHS_12022026_930_266989.zip`, Stata format, recode phase 7). Unzip it into `data/raw/afdhs_2015/`:
 
 ```bash
-shasum -a 256 data/raw/*/*
+unzip AF_2015_DHS_12022026_930_266989.zip -d data/raw/afdhs_2015
 ```
+
+This creates one folder per recode file. Each folder has the data (`.DTA`) plus documentation: Stata dictionary and label files (`.DCT`, `.DO`), variable map (`.MAP`), frequencies (`.FRQ`, `.FRW`) and, for the women's file, a recode manual (`.DOC`).
+
+| Folder | Recode | Unit of analysis | Main use in the project |
+|---|---|---|---|
+| `AFIR71DT/` | IR — Individual (women) | Woman aged 15–49 | Main file: education, literacy, age at marriage, phone (to confirm), weights |
+| `AFBR71DT/` | BR — Births | Birth | Birth histories |
+| `AFKR71DT/` | KR — Children | Child under 5 | Skilled birth attendance (`m3a`–`m3n`) for recent births |
+| `AFHR71DT/` | HR — Household | Household | Housing, wealth, household size (placebos) |
+| `AFPR71DT/` | PR — Household members | Person in the household | Household roster |
+| `AFCR71DT/` | CR — Couples | Couple | Not planned |
+| `AFFW71DT/` | FW — Fieldworkers | Interviewer | Interviewer effect (audit) |
+
+The men's recode (MR) is not part of this download.
+
+## File checksums
+
+To make sure everyone works with exactly the same files, compare your SHA-256 hashes with the table below:
+
+```bash
+shasum -a 256 path/to/AF_2015_DHS_12022026_930_266989.zip
+(cd data/raw/afdhs_2015 && shasum -a 256 */*.DTA)
+```
+
+### AfDHS 2015
 
 | File | SHA-256 |
 |---|---|
-| *(to be filled in)* | |
+| `AF_2015_DHS_12022026_930_266989.zip` | `7d230dff25d5b1d9e381eda84da02bb68ee406f0dc40e832be7b96efaf55cb4b` |
+| `AFBR71DT/AFBR71FL.DTA` | `874171ed48fde1d31993660eb5478932e44aa3105f50a74b5ebc5c48ce8a791a` |
+| `AFCR71DT/AFCR71FL.DTA` | `f8f2be6a1b076374318cffa6733f158b7ad201e717b7216b55e1d05afcc1805d` |
+| `AFFW71DT/AFFW71FL.DTA` | `9d541eec44a02601fad0ba8b2d93e61f6e00e8699e1c4c3093e1244f812f790f` |
+| `AFHR71DT/AFHR71FL.DTA` | `01145e96a549e44aa481a9e47ca9598afbaeb34200ea631c87de4e3be1819b5f` |
+| `AFIR71DT/AFIR71FL.DTA` | `2dc126862bf7b77af484445b00af6f797ef2db45df75ae5a69f7149e5e1e640b` |
+| `AFKR71DT/AFKR71FL.DTA` | `7a09c8112c58ccdbb90cad2dc028a0d80f54bdaf606cf28cab41f749415126f7` |
+| `AFPR71DT/AFPR71FL.DTA` | `899a559c28e5568573cebfb1bbf17c7ee39f400c9de170099edbf89287dc407f` |
 
-If your hashes differ from this table, download the files again from the Drive folder.
+### MICS6 2022–23 and MICS4 2010–11
+
+*(to be filled in once the files are downloaded)*
+
+If your hashes differ from these tables, download the files again from the Drive folder.
 
 ## If you do not have DHS access yet
 
