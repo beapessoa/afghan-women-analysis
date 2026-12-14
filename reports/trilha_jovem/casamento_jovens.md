@@ -60,4 +60,4 @@ Para a apresentação, o eixo casamento fica com três peças:
 2. **O primeiro ano depois de agosto de 2021**, pelo calendário do MICS6: o resultado mais direto sobre o período do Talibã que estes dados permitem.
 3. **Poligamia e diferença de idade** (Etapa 2), como retrato do casamento das mulheres de 25-49.
 
-Ainda falta conferir os números do quadro 1 com os relatórios oficiais (MICS4, AfDHS 2015 FR323 e MICS6). Os percentuais publicados usam as mesmas definições.
+**Conferido com os números oficiais** (DHS Program, UNICEF e UNFPA): os indicadores do quadro 1 batem com os publicados para 2015 e 2022, e ficam dentro de 0,4 ponto do citado para 2010. Detalhes em [../casamento/conferencia_oficial.csv](../casamento/conferencia_oficial.csv).
