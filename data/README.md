@@ -124,7 +124,7 @@ Each time: open the notebook, check the setting below, *Runtime → Run all*, an
 
 In every notebook, tick *Edit → Notebook settings → Omit code cell output when saving this notebook* before running anything, and never untick it. New notebooks start with it off.
 
-A GitHub check ([`scripts/check_repo.py`](../scripts/check_repo.py)) runs on every push and fails if a notebook has saved outputs or a data file was committed. It only catches a slip after the push: if it fails, tell the team at once, because the rows must then be removed from the Git history.
+A GitHub check ([`scripts/check_repo.py`](../scripts/check_repo.py)) runs on every push and fails if a notebook has saved outputs or a data file was committed (aggregated CSVs are allowed only under `config/` and `reports/`, without identifier columns). It only catches a slip after the push: if it fails, tell the team at once, because the rows must then be removed from the Git history.
 
 ## Inventory
 

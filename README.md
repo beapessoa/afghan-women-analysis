@@ -24,13 +24,13 @@ We study how the lives of women in Afghanistan changed before and after the Tali
 
 The microdata is **not** in this repository and never will be (the DHS and MICS terms forbid redistribution).
 
-- **Never commit data:** no `.zip`, `.dta`, `.sav`, `.csv` or other files with one row per person.
+- **Never commit data:** no `.zip`, `.dta`, `.sav`, `.parquet` or other files with one row per person. CSVs are allowed only for **aggregated tables** (recipes, prevalences with their n) under `config/` or `reports/`.
 - **Never save notebook outputs:** tables like `df.head()` are microdata.
 - **Publish only aggregated results**, at national or province level.
 - **AfDHS 2015:** only the authorized team members (see [data/README.md](data/README.md#who-may-access-what)), through the restricted Drive folder.
 - **MICS:** each person registers and downloads it with their own account.
 
-A GitHub check ([`scripts/check_repo.py`](scripts/check_repo.py)) fails on every push that contains notebook outputs or data files. If the badge above turns red, tell the team at once.
+A GitHub check ([`scripts/check_repo.py`](scripts/check_repo.py)) fails on every push that contains notebook outputs or data files. It also fails on a CSV outside `config/` and `reports/`, or one with identifier columns (`caseid`, `HH1`, `LN`, cluster and the like) or more than 2,000 rows. If the badge above turns red, tell the team at once.
 
 ## How we work together
 
