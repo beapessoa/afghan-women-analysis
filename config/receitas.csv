@@ -1,0 +1,25 @@
+tema,item,pesquisa,variaveis,regra,parametros,universo,ancora,rotulo_esperado,observacao
+parto,pn_recebeu,MICS4 2010-11,MN1,codigo,sim=1 nao=2,parto_2a,sim,received antenatal care,viu alguém para pré-natal
+parto,pn_recebeu,AfDHS 2015,m2n_1,codigo,sim=0 nao=1,parto_2a,sim,prenatal: no one,invertida: m2n_1 = 1 é sem pré-natal
+parto,pn_recebeu,MICS6 2022-23,MN2,codigo,sim=1 nao=2,parto_2a,sim,received prenatal care,viu alguém para pré-natal
+parto,pn_profissional,MICS4 2010-11,MN2A;MN2B;MN2C;MN2F;MN2G;MN2X,marcado,sim=A;B sem_pn=MN1:2,parto_2a,sim,antenatal care: doctor,médico ou enfermeira/parteira; parteira auxiliar (C) fora: não existe no MICS6
+parto,pn_profissional,AfDHS 2015,m2a_1;m2b_1,algum,sem_pn=m2n_1:1,parto_2a,sim,prenatal: doctor,médico ou enfermeira/parteira; m2c_1 (auxiliar) fora
+parto,pn_profissional,MICS6 2022-23,MN3A;MN3B;MN3F;MN3G;MN3X,marcado,sim=A;B sem_pn=MN2:2,parto_2a,sim,prenatal care provider: doctor,médico ou enfermeira/parteira
+parto,pn_4consultas,MICS4 2010-11,MN3,minimo,min=4 ausente=98;99 sem_pn=MN1:2,parto_2a,sim,times received antenatal care,4 ou mais consultas; não sabe = ausente
+parto,pn_4consultas,AfDHS 2015,m14_1,minimo,min=4 ausente=98 sem_pn=m2n_1:1,parto_2a,sim,number of antenatal visits,4 ou mais consultas; não sabe = ausente
+parto,pn_4consultas,MICS6 2022-23,MN5,minimo,min=4 ausente=98;99 sem_pn=MN2:2,parto_2a,sim,times received prenatal care,4 ou mais consultas; não sabe = ausente
+parto,pn_pressao,MICS4 2010-11,MN4A,codigo,sim=1 nao=2 sem_pn=MN1:2,parto_2a,sim,blood pressure,sem pré-natal = 0
+parto,pn_pressao,AfDHS 2015,m42c_1,codigo,sim=1 nao=0 sem_pn=m2n_1:1,parto_2a,sim,blood pressure taken,sem pré-natal = 0
+parto,pn_pressao,MICS6 2022-23,MN6A,codigo,sim=1 nao=2 sem_pn=MN2:2,parto_2a,sim,blood pressure,sem pré-natal = 0
+parto,pn_urina,MICS4 2010-11,MN4B,codigo,sim=1 nao=2 sem_pn=MN1:2,parto_2a,sim,urine sample,sem pré-natal = 0
+parto,pn_urina,AfDHS 2015,m42d_1,codigo,sim=1 nao=0 sem_pn=m2n_1:1,parto_2a,sim,urine sample taken,sem pré-natal = 0
+parto,pn_urina,MICS6 2022-23,MN6B,codigo,sim=1 nao=2 sem_pn=MN2:2,parto_2a,sim,urine sample,sem pré-natal = 0
+parto,pn_sangue,MICS4 2010-11,MN4C,codigo,sim=1 nao=2 sem_pn=MN1:2,parto_2a,sim,blood sample,sem pré-natal = 0
+parto,pn_sangue,AfDHS 2015,m42e_1,codigo,sim=1 nao=0 sem_pn=m2n_1:1,parto_2a,sim,blood sample taken,sem pré-natal = 0
+parto,pn_sangue,MICS6 2022-23,MN6C,codigo,sim=1 nao=2 sem_pn=MN2:2,parto_2a,sim,blood sample,sem pré-natal = 0
+parto,parto_profissional,MICS4 2010-11,MN17A;MN17B;MN17C;MN17F;MN17G;MN17H;MN17X;MN17Y,marcado,sim=A;B,parto_2a,sim,assistance at delivery: doctor,igual a skilled_birth_strict do harmonize.py
+parto,parto_profissional,AfDHS 2015,m3a_1;m3b_1,algum,,parto_2a,sim,assistance: doctor,igual a skilled_birth_strict do harmonize.py
+parto,parto_profissional,MICS6 2022-23,MN19A;MN19B;MN19F;MN19G;MN19H;MN19X;MN19Y,marcado,sim=A;B,parto_2a,sim,assistance at delivery: doctor,igual a skilled_birth_strict do harmonize.py
+parto,parto_estabelecimento,MICS4 2010-11,MN18,codigo,sim=21-36 nao=11;12;96,parto_2a,sim,place of delivery,público ou privado; outro e casa = 0
+parto,parto_estabelecimento,AfDHS 2015,m15_1,codigo,sim=21-46 nao=11;12;96,parto_2a,sim,place of delivery,"público, ONG ou privado; outro e casa = 0"
+parto,parto_estabelecimento,MICS6 2022-23,MN20,codigo,sim=21-36;76 nao=11;12;96,parto_2a,sim,place of delivery,público ou privado (76 = não sabe se público ou privado); outro e casa = 0
