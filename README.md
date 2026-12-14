@@ -4,7 +4,14 @@
 
 Final project for the Machine Learning course (PAM), Federal University of Paraíba (UFPB), 2026.2.
 
-We study how the lives of women in Afghanistan changed before and after the Taliban returned to power in August 2021, using three household surveys (MICS4 2010–11, AfDHS 2015 and MICS6 2022–23). Models trained on 2015 data are tested on 2022–23 data, and the drop in performance shows where women's situation changed the most.
+We study how the lives of women in Afghanistan changed before and after the Taliban returned to power in August 2021, using three household surveys (MICS4 2010–11, AfDHS 2015 and MICS6 2022–23). The analysis goes axis by axis (childbirth care, education, marriage and others), with the surveys put on the same scale through Item Response Theory where common questions allow it ([docs/context.md](docs/context.md), section 12).
+
+## Team
+
+- Beatriz Guimarães Pessôa
+- Emyle dos Santos Lucena
+- Marcus Vinicius
+- Maria Clara Dantas Torres
 
 ## Documentation
 
@@ -17,13 +24,13 @@ We study how the lives of women in Afghanistan changed before and after the Tali
 
 The microdata is **not** in this repository and never will be (the DHS and MICS terms forbid redistribution).
 
-- **Never commit data:** no `.zip`, `.dta`, `.sav`, `.csv` or other files with one row per person.
+- **Never commit data:** no `.zip`, `.dta`, `.sav`, `.parquet` or other files with one row per person. CSVs are allowed only for **aggregated tables** (recipes, prevalences with their n) under `config/` or `reports/`.
 - **Never save notebook outputs:** tables like `df.head()` are microdata.
 - **Publish only aggregated results**, at national or province level.
 - **AfDHS 2015:** only the authorized team members (see [data/README.md](data/README.md#who-may-access-what)), through the restricted Drive folder.
 - **MICS:** each person registers and downloads it with their own account.
 
-A GitHub check ([`scripts/check_repo.py`](scripts/check_repo.py)) fails on every push that contains notebook outputs or data files. If the badge above turns red, tell the team at once.
+A GitHub check ([`scripts/check_repo.py`](scripts/check_repo.py)) fails on every push that contains notebook outputs or data files. It also fails on a CSV outside `config/` and `reports/`, or one with identifier columns (`caseid`, `HH1`, `LN`, cluster and the like) or more than 2,000 rows. If the badge above turns red, tell the team at once.
 
 ## How we work together
 
@@ -35,8 +42,8 @@ A GitHub check ([`scripts/check_repo.py`](scripts/check_repo.py)) fails on every
 | Final notebooks and results | This GitHub repository | *File → Save a copy in GitHub*, at the end | Everyone (public) |
 
 - **Notebooks live in the shared Drive folder.** Everyone opens and edits them there, and Colab saves automatically. You can leave comments on cells.
-- **Each person runs the code in her own Colab session.** The notebook text and code are shared; the tables you see when you run a cell are only yours. Run the setup cell each time you open a notebook.
-- **Avoid editing the same cell at the same time.** Colab does not merge edits as well as Google Docs. Work in your own notebook or your own section, as split in [docs/context.md](docs/context.md) (section 12).
+- **Each person runs the code in their own Colab session.** The notebook text and code are shared; the tables you see when you run a cell are only yours. Run the setup cell each time you open a notebook.
+- **Avoid editing the same cell at the same time.** Colab does not merge edits as well as Google Docs. Work in your own notebook or your own section, as split in [docs/context.md](docs/context.md) (section 13).
 - **The shared code in `src/` changes only after telling the group** (for example "I'm changing the literacy definition"): it changes everyone's results. Beatriz makes those changes in the repository.
 - **Every notebook must omit outputs when saving** (see below). Inside the restricted folder this is a safety net; on GitHub it is mandatory.
 
@@ -126,6 +133,7 @@ data/               raw and processed microdata (ignored by Git, except data/REA
 docs/               context and references
 notebooks/
   00_browse_data_colab.ipynb   browse the raw and harmonized data in Google Colab
+  01_main.ipynb                main shared analysis notebook (saved from Colab)
 scripts/
   setup_data.py     extracts the survey zips into data/raw/ and checks the files
   check_repo.py     fails if a notebook has saved outputs or a data file is committed (runs on GitHub)
