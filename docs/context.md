@@ -25,7 +25,7 @@ The final project is an end-to-end machine learning pipeline on real data.
 
 ## 2. Research question
 
-> **Revised on December 8 and 13, 2026.** The team moved from a single model trained on 2015 and tested on 2022–23 to rule-based derived features (childbirth care, media, education, marriage and others), compared between AfDHS 2015 and MICS6 2022–23 and explained with regression and clustering. See section 12. The original framing below is kept for reference.
+> **Revised on December 8, 13 and 14, 2026.** The team moved from a single model trained on 2015 and tested on 2022–23 to an analysis by axis (childbirth care, education, marriage and others): the three surveys are put on the same scale with Item Response Theory where common items allow it, and the results are explained with regression and clustering. See section 12. The original framing below is kept for reference.
 
 The project compares **three snapshots** of Afghan women's lives: 2010–11, 2015 and 2022–23.
 
@@ -259,7 +259,7 @@ This is part of the project itself. Our answer to "how do you know this data is 
 
 ## 11. Methodology
 
-> **Revised on December 8 and 13, 2026:** see section 12 for the current approach. Steps 1 (harmonization) and 2 (audit) still apply.
+> **Revised on December 8, 13 and 14, 2026:** see section 12 for the current approach. Steps 1 (harmonization) and 2 (audit) still apply.
 
 1. **Harmonization:** dictionary of variables with identical or near-identical wording across the three surveys; sampling weights.
 2. **Audit** (section 10).
@@ -358,6 +358,52 @@ The presentation plan, the first numbers and the answers to expected questions a
 2. **Maria Clara:** analyze in Colab the overlap of the features with little data and suggest which to use.
 3. **Beatriz:** define how to present the AfDHS 2015-only themes outside the model (done: [temas_so_dhs_PT.pdf](temas_so_dhs_PT.pdf)).
 4. **All:** replace every "to confirm" in the feature recipes with checked codes, and recode the MICS6 multiple-choice items (`MN3*`, `WM11A*`) to 0/1.
+
+### Update (team meeting, December 14, 2026)
+
+Where this update differs from the earlier ones above, **this update prevails**.
+
+**Decisions:**
+
+- The analysis is done **by axis first** (childbirth care, education, marriage, marital control and so on). The main focus of the presentation will be chosen from the results.
+- The three surveys (2010–11, 2015 and 2022–23) are put on the same scale with **Item Response Theory (IRT)**, wherever an axis has common items linking the years. MICS4 2010–11 is therefore back in the analysis by axis.
+- **Media and information** is analyzed for 2015 and 2022 only.
+- The AfDHS 2015-only data on household decisions enter **last**, as an expository portrait of life before the Taliban.
+
+**Why IRT.** The surveys ask different questions about the same theme. IRT works like the ENEM score: it combines the questions of one theme into one score per woman, and the questions common to the surveys (anchor items) link the years. The same score in different years means an equivalent condition. This is the answer to the question the professors will ask: *why can different questions become one column?*
+
+- The meeting counted 93 questions common to the three years. Marcus's anchor analysis (branch `etapa1-parto`, `reports/harmonizacao/itens_comuns/resumo.md`) checks which of them can actually link the surveys, with a bar of 3 anchors per pair of surveys:
+  - **passes in all three pairs:** childbirth care (12 anchors in the three surveys) and marriage (5);
+  - **passes in one pair only:** media (2015 × 2022), norms and violence (2010 × 2015), reproductive health (2010 × 2015);
+  - **does not pass:** access to health care, decision-making autonomy, own resources;
+  - **education** passes by count, but its items are nested thresholds of one variable (attended school > 6 > 9 > 12 years), so an IRT score adds little over the education level itself.
+- Nested items count as one ordinal item (local independence). For childbirth care, the anchors are the core of care (antenatal care, 4+ visits, blood pressure, urine and blood tests, skilled attendant, facility delivery); vaccines and breastfeeding enter as survey-specific items or go to a DIF test.
+- IRT does not solve the fact that AfDHS 2015 interviewed only ever-married women: **comparisons across years use ever-married women only**. Analyses within one year may include never-married women.
+- Education is the example: school level and attendance include all women and girls (household roster), and another part uses ever-married women aged 25–49. Never-married and married women differ a lot, because early marriage cuts schooling short.
+- Marcus has started the IRT for childbirth care in the three surveys; education, marriage and the other axes come next.
+
+**Cautions for interpretation:**
+
+- Urban and rural women have very different childbirth outcomes. The data have province and urban/rural, so results are shown by both.
+- The ban on training midwives and nurses (December 2024) came after MICS6 2022–23: the data cannot show any effect of it.
+- The final analysis includes the history of the Taliban and Afghan women (Marcus's document and Maria Clara's research on laws, decisions and wars).
+- Open question: whether never-married women have more freedom than married women. Maria Clara warned about Western bias; this needs historical study before comparing profiles. First, check which variables correlate with being married, to see where marital status matters.
+
+**Integrated model vs. analysis by axis:**
+
+- Maria Clara sees a final model that brings everything together (perhaps through clustering), or at least the two most similar surveys (2015 and 2022), as the project's differentiator.
+- Marcus warned that merging everything into a single index loses explainability, and prefers simple models per axis.
+- Avoid overengineering: many of the analyses are plain pandas.
+- Forecasting the next survey is not feasible: three points in time, and the change is not linear.
+- The team's reading is that the professors want the data well explored, even without a complex solution.
+
+**Axes.** Of the 9 axes, 3 (such as violence) are not available in all the surveys, leaving 6. Childbirth care, education, and marriage and marital control have the three years.
+
+**Next steps:**
+
+1. **Marcus Vinicius:** push more tests and context to the `etapa1-parto` branch; send the IRT pipeline plan to the group.
+2. **Maria Clara:** research the historical context (laws, decisions and wars that affected Afghan women); send the meeting transcription to the group.
+3. **All:** each person takes one axis and analyzes it to see how far it goes.
 
 ## 13. Timeline (13 days)
 
