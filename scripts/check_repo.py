@@ -15,6 +15,10 @@ import sys
 
 DATA_SUFFIXES = (".zip", ".dta", ".sav", ".sas7bdat", ".dat", ".csv", ".parquet", ".feather", ".xlsx", ".xls")
 ALLOWED = {"data/README.md"}
+# Aggregated tables and configuration may be CSV, but only in these folders: config/ holds the
+# item recipes and reports/ holds aggregates (counts, weighted percentages). Nothing with one
+# row per person may go there.
+CSV_ALLOWED_DIRS = ("config/", "reports/")
 
 
 def tracked_files() -> list[str]:
@@ -30,6 +34,8 @@ def main() -> int:
             continue
         if low.startswith("data/"):
             problems.append(f"{path}: files under data/ must not be committed")
+        elif low.endswith(".csv") and low.startswith(CSV_ALLOWED_DIRS):
+            continue
         elif low.endswith(DATA_SUFFIXES):
             problems.append(f"{path}: data file type must not be committed")
         elif low.endswith(".ipynb"):
