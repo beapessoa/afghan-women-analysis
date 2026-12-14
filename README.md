@@ -133,6 +133,7 @@ data/               raw and processed microdata (ignored by Git, except data/REA
 docs/               context and references
 notebooks/
   00_browse_data_colab.ipynb   browse the raw and harmonized data in Google Colab
+  01_main.ipynb                main shared analysis notebook (saved from Colab)
 scripts/
   setup_data.py     extracts the survey zips into data/raw/ and checks the files
   check_repo.py     fails if a notebook has saved outputs or a data file is committed (runs on GitHub)
