@@ -1,0 +1,10 @@
+survey,n_completo,alfa_kr20,corr_media,autovalor_1,autovalor_2,var_1o_fator_pct,versao
+MICS4 2010-11,9232,0.058,0.003,1.29,1.0,32.3,4 itens
+AfDHS 2015,20591,0.019,0.003,1.34,1.03,33.5,4 itens
+MICS6 2022-23,20656,0.062,0.009,1.39,1.0,34.6,4 itens
+MICS4 2010-11,9232,0.188,0.096,1.2,0.99,40.1,"3 itens, sem nora"
+AfDHS 2015,20591,0.178,0.103,1.24,1.02,41.4,"3 itens, sem nora"
+MICS6 2022-23,20656,0.236,0.13,1.28,0.99,42.7,"3 itens, sem nora"
+MICS4 2010-11,9278,0.248,0.16,1.16,0.84,58.0,poligamia + dif_idade_10
+AfDHS 2015,20591,0.349,0.229,1.23,0.77,61.4,poligamia + dif_idade_10
+MICS6 2022-23,20656,0.362,0.235,1.23,0.77,61.7,poligamia + dif_idade_10
