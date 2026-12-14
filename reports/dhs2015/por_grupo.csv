@@ -1,0 +1,265 @@
+indicador,grupo,pct,n,poucas,por
+part_tres,15-19,25.5,1811,False,idade
+part_tres,20-24,27.6,6011,False,idade
+part_tres,25-29,29.5,6328,False,idade
+part_tres,30-34,33.9,4398,False,idade
+part_tres,35-39,36.3,4195,False,idade
+part_tres,40-44,39.5,3046,False,idade
+part_tres,45-49,39.5,2872,False,idade
+part_nenhuma,15-19,46.1,1811,False,idade
+part_nenhuma,20-24,44.2,6011,False,idade
+part_nenhuma,25-29,39.1,6328,False,idade
+part_nenhuma,30-34,34.4,4398,False,idade
+part_nenhuma,35-39,29.8,4195,False,idade
+part_nenhuma,40-44,28.8,3046,False,idade
+part_nenhuma,45-49,26.7,2872,False,idade
+part_tres,nenhuma,31.2,24488,False,escolaridade
+part_tres,primário,34.0,1928,False,escolaridade
+part_tres,secundário ou mais,44.9,2245,False,escolaridade
+part_nenhuma,nenhuma,38.1,24488,False,escolaridade
+part_nenhuma,primário,27.5,1928,False,escolaridade
+part_nenhuma,secundário ou mais,24.7,2245,False,escolaridade
+part_tres,Q1 mais pobres,41.2,5491,False,riqueza
+part_tres,Q2,31.8,6555,False,riqueza
+part_tres,Q3,29.3,6182,False,riqueza
+part_tres,Q4,31.3,6104,False,riqueza
+part_tres,Q5 mais ricas,29.3,4329,False,riqueza
+part_nenhuma,Q1 mais pobres,27.8,5491,False,riqueza
+part_nenhuma,Q2,37.7,6555,False,riqueza
+part_nenhuma,Q3,44.8,6182,False,riqueza
+part_nenhuma,Q4,37.2,6104,False,riqueza
+part_nenhuma,Q5 mais ricas,32.9,4329,False,riqueza
+part_tres,rural,32.9,21846,False,area
+part_tres,urbana,31.8,6815,False,area
+part_nenhuma,rural,37.2,21846,False,area
+part_nenhuma,urbana,32.5,6815,False,area
+part_tres,chefe,61.4,66,False,posicao
+part_tres,esposa do chefe,36.6,18796,False,posicao
+part_tres,nora do chefe,22.0,7241,False,posicao
+part_tres,outra,31.2,2558,False,posicao
+part_nenhuma,chefe,10.3,66,False,posicao
+part_nenhuma,esposa do chefe,30.6,18796,False,posicao
+part_nenhuma,nora do chefe,49.8,7241,False,posicao
+part_nenhuma,outra,40.8,2558,False,posicao
+part_tres,antes dos 15,34.6,3967,False,idade_casamento
+part_tres,15-17,33.7,10043,False,idade_casamento
+part_tres,18 ou mais,31.3,14651,False,idade_casamento
+part_nenhuma,antes dos 15,34.0,3967,False,idade_casamento
+part_nenhuma,15-17,35.6,10043,False,idade_casamento
+part_nenhuma,18 ou mais,37.1,14651,False,idade_casamento
+barreira_permissao,15-19,56.1,1827,False,idade
+barreira_permissao,20-24,53.2,6069,False,idade
+barreira_permissao,25-29,53.0,6420,False,idade
+barreira_permissao,30-34,51.5,4470,False,idade
+barreira_permissao,35-39,48.6,4296,False,idade
+barreira_permissao,40-44,48.5,3178,False,idade
+barreira_permissao,45-49,42.7,3120,False,idade
+barreira_sozinha,15-19,76.2,1827,False,idade
+barreira_sozinha,20-24,71.8,6070,False,idade
+barreira_sozinha,25-29,73.4,6421,False,idade
+barreira_sozinha,30-34,70.2,4470,False,idade
+barreira_sozinha,35-39,66.8,4296,False,idade
+barreira_sozinha,40-44,66.5,3178,False,idade
+barreira_sozinha,45-49,62.9,3120,False,idade
+barreira_permissao,nenhuma,54.1,25129,False,escolaridade
+barreira_permissao,primário,39.8,1976,False,escolaridade
+barreira_permissao,secundário ou mais,27.5,2275,False,escolaridade
+barreira_sozinha,nenhuma,72.9,25131,False,escolaridade
+barreira_sozinha,primário,58.5,1976,False,escolaridade
+barreira_sozinha,secundário ou mais,50.6,2275,False,escolaridade
+barreira_permissao,Q1 mais pobres,56.7,5637,False,riqueza
+barreira_permissao,Q2,57.0,6737,False,riqueza
+barreira_permissao,Q3,56.7,6343,False,riqueza
+barreira_permissao,Q4,50.0,6237,False,riqueza
+barreira_permissao,Q5 mais ricas,32.2,4426,False,riqueza
+barreira_sozinha,Q1 mais pobres,78.8,5637,False,riqueza
+barreira_sozinha,Q2,76.1,6738,False,riqueza
+barreira_sozinha,Q3,72.4,6343,False,riqueza
+barreira_sozinha,Q4,68.2,6238,False,riqueza
+barreira_sozinha,Q5 mais ricas,52.8,4426,False,riqueza
+barreira_permissao,rural,55.3,22382,False,area
+barreira_permissao,urbana,35.4,6998,False,area
+barreira_sozinha,rural,74.8,22384,False,area
+barreira_sozinha,urbana,53.5,6998,False,area
+barreira_permissao,chefe,41.4,201,False,posicao
+barreira_permissao,esposa do chefe,50.3,18769,False,posicao
+barreira_permissao,nora do chefe,52.4,7285,False,posicao
+barreira_permissao,outra,49.9,3125,False,posicao
+barreira_sozinha,chefe,64.7,201,False,posicao
+barreira_sozinha,esposa do chefe,68.9,18770,False,posicao
+barreira_sozinha,nora do chefe,72.0,7286,False,posicao
+barreira_sozinha,outra,70.9,3125,False,posicao
+barreira_permissao,antes dos 15,50.5,4099,False,idade_casamento
+barreira_permissao,15-17,51.1,10269,False,idade_casamento
+barreira_permissao,18 ou mais,50.5,15012,False,idade_casamento
+barreira_sozinha,antes dos 15,67.0,4099,False,idade_casamento
+barreira_sozinha,15-17,71.7,10270,False,idade_casamento
+barreira_sozinha,18 ou mais,69.3,15013,False,idade_casamento
+controle_3,15-19,17.9,1060,False,idade
+controle_3,20-24,21.2,3923,False,idade
+controle_3,25-29,23.7,4659,False,idade
+controle_3,30-34,24.9,3517,False,idade
+controle_3,35-39,23.8,3518,False,idade
+controle_3,40-44,23.7,2433,False,idade
+controle_3,45-49,23.6,2214,False,idade
+medo_sempre,15-19,35.2,1052,False,idade
+medo_sempre,20-24,33.3,3903,False,idade
+medo_sempre,25-29,39.3,4645,False,idade
+medo_sempre,30-34,36.5,3498,False,idade
+medo_sempre,35-39,38.5,3504,False,idade
+medo_sempre,40-44,36.6,2416,False,idade
+medo_sempre,45-49,39.8,2200,False,idade
+controle_3,nenhuma,24.3,18159,False,escolaridade
+controle_3,primário,16.0,1460,False,escolaridade
+controle_3,secundário ou mais,17.2,1705,False,escolaridade
+medo_sempre,nenhuma,38.5,18062,False,escolaridade
+medo_sempre,primário,38.6,1457,False,escolaridade
+medo_sempre,secundário ou mais,21.8,1699,False,escolaridade
+controle_3,Q1 mais pobres,22.8,4209,False,riqueza
+controle_3,Q2,21.5,4816,False,riqueza
+controle_3,Q3,22.0,4562,False,riqueza
+controle_3,Q4,23.6,4468,False,riqueza
+controle_3,Q5 mais ricas,25.6,3269,False,riqueza
+medo_sempre,Q1 mais pobres,39.9,4191,False,riqueza
+medo_sempre,Q2,39.6,4790,False,riqueza
+medo_sempre,Q3,38.4,4544,False,riqueza
+medo_sempre,Q4,37.6,4444,False,riqueza
+medo_sempre,Q5 mais ricas,28.9,3249,False,riqueza
+controle_3,rural,22.1,16018,False,area
+controle_3,urbana,26.1,5306,False,area
+medo_sempre,rural,38.7,15947,False,area
+medo_sempre,urbana,31.2,5271,False,area
+controle_3,chefe,21.0,186,False,posicao
+controle_3,esposa do chefe,23.8,15553,False,posicao
+controle_3,nora do chefe,20.3,4134,False,posicao
+controle_3,outra,24.4,1451,False,posicao
+medo_sempre,chefe,36.3,185,False,posicao
+medo_sempre,esposa do chefe,38.4,15489,False,posicao
+medo_sempre,nora do chefe,32.8,4106,False,posicao
+medo_sempre,outra,38.4,1438,False,posicao
+controle_3,não,22.4,19710,False,poligamia
+controle_3,sim,27.5,991,False,poligamia
+medo_sempre,não,36.7,19613,False,poligamia
+medo_sempre,sim,40.7,988,False,poligamia
+fisica_sexual,15-19,30.8,1060,False,idade
+fisica_sexual,20-24,43.8,3923,False,idade
+fisica_sexual,25-29,52.0,4659,False,idade
+fisica_sexual,30-34,53.0,3517,False,idade
+fisica_sexual,35-39,54.9,3518,False,idade
+fisica_sexual,40-44,51.6,2433,False,idade
+fisica_sexual,45-49,62.1,2214,False,idade
+emocional,15-19,23.1,1058,False,idade
+emocional,20-24,32.1,3919,False,idade
+emocional,25-29,40.0,4655,False,idade
+emocional,30-34,38.1,3515,False,idade
+emocional,35-39,39.0,3516,False,idade
+emocional,40-44,39.3,2431,False,idade
+emocional,45-49,44.4,2210,False,idade
+fisica_sexual,nenhuma,53.6,18159,False,escolaridade
+fisica_sexual,primário,42.0,1460,False,escolaridade
+fisica_sexual,secundário ou mais,31.5,1705,False,escolaridade
+emocional,nenhuma,39.1,18143,False,escolaridade
+emocional,primário,28.7,1459,False,escolaridade
+emocional,secundário ou mais,28.8,1702,False,escolaridade
+fisica_sexual,Q1 mais pobres,53.6,4209,False,riqueza
+fisica_sexual,Q2,52.6,4816,False,riqueza
+fisica_sexual,Q3,56.5,4562,False,riqueza
+fisica_sexual,Q4,50.6,4468,False,riqueza
+fisica_sexual,Q5 mais ricas,39.3,3269,False,riqueza
+emocional,Q1 mais pobres,36.6,4206,False,riqueza
+emocional,Q2,37.9,4810,False,riqueza
+emocional,Q3,39.7,4556,False,riqueza
+emocional,Q4,37.0,4465,False,riqueza
+emocional,Q5 mais ricas,35.3,3267,False,riqueza
+fisica_sexual,rural,53.6,16018,False,area
+fisica_sexual,urbana,40.7,5306,False,area
+emocional,rural,37.8,16002,False,area
+emocional,urbana,35.8,5302,False,area
+fisica_sexual,não,35.4,8762,False,pai_batia_grupo
+fisica_sexual,sim,70.3,7650,False,pai_batia_grupo
+emocional,não,27.2,8759,False,pai_batia_grupo
+emocional,sim,50.9,7649,False,pai_batia_grupo
+fisica_sexual,chefe,49.4,186,False,posicao
+fisica_sexual,esposa do chefe,54.3,15553,False,posicao
+fisica_sexual,nora do chefe,42.3,4134,False,posicao
+fisica_sexual,outra,47.9,1451,False,posicao
+emocional,chefe,35.5,186,False,posicao
+emocional,esposa do chefe,39.6,15544,False,posicao
+emocional,nora do chefe,31.9,4129,False,posicao
+emocional,outra,36.0,1445,False,posicao
+trabalha,15-19,8.8,1827,False,idade
+trabalha,20-24,11.0,6059,False,idade
+trabalha,25-29,11.7,6419,False,idade
+trabalha,30-34,10.1,4468,False,idade
+trabalha,35-39,13.5,4291,False,idade
+trabalha,40-44,13.3,3178,False,idade
+trabalha,45-49,12.7,3119,False,idade
+casa,15-19,38.6,1827,False,idade
+casa,20-24,37.2,6068,False,idade
+casa,25-29,39.5,6429,False,idade
+casa,30-34,38.1,4472,False,idade
+casa,35-39,40.8,4297,False,idade
+casa,40-44,39.7,3184,False,idade
+casa,45-49,40.8,3122,False,idade
+trabalha,nenhuma,10.5,25110,False,escolaridade
+trabalha,primário,14.1,1975,False,escolaridade
+trabalha,secundário ou mais,20.9,2276,False,escolaridade
+casa,nenhuma,39.4,25150,False,escolaridade
+casa,primário,38.3,1973,False,escolaridade
+casa,secundário ou mais,36.7,2276,False,escolaridade
+trabalha,Q1 mais pobres,10.1,5640,False,riqueza
+trabalha,Q2,13.9,6740,False,riqueza
+trabalha,Q3,11.4,6327,False,riqueza
+trabalha,Q4,11.0,6234,False,riqueza
+trabalha,Q5 mais ricas,12.3,4420,False,riqueza
+casa,Q1 mais pobres,28.3,5643,False,riqueza
+casa,Q2,45.3,6747,False,riqueza
+casa,Q3,44.8,6341,False,riqueza
+casa,Q4,44.1,6239,False,riqueza
+casa,Q5 mais ricas,32.6,4429,False,riqueza
+trabalha,rural,11.5,22369,False,area
+trabalha,urbana,12.5,6992,False,area
+casa,rural,42.3,22393,False,area
+casa,urbana,28.7,7006,False,area
+controle_3,antes dos 15,26.9,3101,False,idade_casamento
+controle_3,15-17,22.6,7483,False,idade_casamento
+controle_3,18 ou mais,22.2,10740,False,idade_casamento
+fisica_sexual,antes dos 15,49.9,3101,False,idade_casamento
+fisica_sexual,15-17,51.0,7483,False,idade_casamento
+fisica_sexual,18 ou mais,50.8,10740,False,idade_casamento
+fisica_sexual,não,50.3,19710,False,poligamia
+fisica_sexual,sim,55.8,991,False,poligamia
+controle_3,10 anos ou mais,22.6,3461,False,dif_idade
+controle_3,menos de 10,22.9,17278,False,dif_idade
+fisica_sexual,10 anos ou mais,48.2,3461,False,dif_idade
+fisica_sexual,menos de 10,51.2,17278,False,dif_idade
+part_nenhuma,não,35.7,26609,False,poligamia
+part_nenhuma,sim,42.5,1861,False,poligamia
+barreira_permissao,não,50.8,26563,False,poligamia
+barreira_permissao,sim,53.7,1857,False,poligamia
+part_nenhuma,10 anos ou mais,29.4,4510,False,dif_idade
+part_nenhuma,menos de 10,37.4,24010,False,dif_idade
+barreira_permissao,10 anos ou mais,45.0,4501,False,dif_idade
+barreira_permissao,menos de 10,52.3,23981,False,dif_idade
+norma_alguma,antes dos 15,80.8,4124,False,idade_casamento
+norma_alguma,15-17,80.8,10295,False,idade_casamento
+norma_alguma,18 ou mais,79.7,15042,False,idade_casamento
+trabalha,antes dos 15,11.3,4095,False,idade_casamento
+trabalha,15-17,10.8,10263,False,idade_casamento
+trabalha,18 ou mais,12.5,15003,False,idade_casamento
+norma_alguma,não,80.5,26609,False,poligamia
+norma_alguma,sim,82.2,1861,False,poligamia
+trabalha,não,11.2,26546,False,poligamia
+trabalha,sim,15.3,1852,False,poligamia
+norma_alguma,10 anos ou mais,79.9,4510,False,dif_idade
+norma_alguma,menos de 10,80.9,24010,False,dif_idade
+trabalha,10 anos ou mais,11.9,4503,False,dif_idade
+trabalha,menos de 10,11.4,23961,False,dif_idade
+norma_alguma,chefe,67.7,201,False,posicao
+norma_alguma,esposa do chefe,80.7,18813,False,posicao
+norma_alguma,nora do chefe,80.5,7306,False,posicao
+norma_alguma,outra,77.2,3141,False,posicao
+trabalha,chefe,23.2,201,False,posicao
+trabalha,esposa do chefe,11.6,18760,False,posicao
+trabalha,nora do chefe,11.4,7277,False,posicao
+trabalha,outra,12.8,3123,False,posicao

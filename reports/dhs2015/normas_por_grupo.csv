@@ -1,0 +1,21 @@
+indicador,grupo,pct,n,poucas,por,ano
+norma_alguma,nenhuma,94.9,12992,False,escolaridade,2010
+norma_alguma,primário,89.0,841,False,escolaridade,2010
+norma_alguma,secundário ou mais,79.9,1035,False,escolaridade,2010
+norma_alguma,nenhuma,81.0,25201,False,escolaridade,2015
+norma_alguma,primário,79.8,1978,False,escolaridade,2015
+norma_alguma,secundário ou mais,72.7,2282,False,escolaridade,2015
+norma_alguma,rural,95.4,11172,False,area,2010
+norma_alguma,urbana,86.6,3699,False,area,2010
+norma_alguma,rural,82.1,22436,False,area,2015
+norma_alguma,urbana,74.0,7025,False,area,2015
+norma_alguma,Q1 mais pobres,94.8,2710,False,riqueza,2010
+norma_alguma,Q2,96.6,2832,False,riqueza,2010
+norma_alguma,Q3,96.1,2882,False,riqueza,2010
+norma_alguma,Q4,94.8,2895,False,riqueza,2010
+norma_alguma,Q5 mais ricas,86.6,3552,False,riqueza,2010
+norma_alguma,Q1 mais pobres,84.4,5647,False,riqueza,2015
+norma_alguma,Q2,81.2,6756,False,riqueza,2015
+norma_alguma,Q3,80.8,6356,False,riqueza,2015
+norma_alguma,Q4,81.6,6253,False,riqueza,2015
+norma_alguma,Q5 mais ricas,72.7,4449,False,riqueza,2015
