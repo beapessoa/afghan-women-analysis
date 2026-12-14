@@ -405,6 +405,44 @@ Where this update differs from the earlier ones above, **this update prevails**.
 2. **Maria Clara:** research the historical context (laws, decisions and wars that affected Afghan women); send the meeting transcription to the group.
 3. **All:** each person takes one axis and analyzes it to see how far it goes.
 
+### Update (marriage axis, Beatriz, December 14, 2026)
+
+Results of Stages 1 and 2 of Marcus's pipeline ([docs/pipeline_plano.md](pipeline_plano.md)) for the marriage axis, on branch `etapa1-casamento`. Reports: `reports/etapa2/casamento_diagnostico.md` and `reports/trilha_jovem/casamento_jovens.md`. Where this update differs from the December 14 meeting above, it is a **proposal for the team to confirm**.
+
+**Stage 1 (recipes).** Four anchor items in the three surveys, with the same weighted prevalences as Marcus's anchor table: age at first marriage (ordinal: 18+, 15–17, under 15), polygamy, husband 10+ years older, and daughter-in-law of the household head.
+
+**Stage 2 (diagnosis): marriage does not become one IRT score.**
+
+- The four items do not measure one thing: KR-20 of 0.02–0.06 in the three surveys (0.18–0.24 without daughter-in-law). By the plan's own criterion (at least 3 coherent items), the axis **does not go to IRT** and is reported **item by item**, the fallback the plan foresees.
+- Daughter-in-law is a life stage, not marriage disadvantage: about 30% at ages 25–29, about 1% at 45–49.
+- Reported age at marriage drifts across surveys within the same birth cohort: women born 1975–1985 report 53%, 48% and 42% married before 18. Comparisons of age at marriage among women 25–49 across surveys are not reliable (DIF).
+- In AfDHS 2015 the husband's age (`v730`) comes mostly from the household roster (equal to `hv105` in 87% of cases); in MICS the woman reports it (16% "don't know" in 2010).
+- One strong pattern within each year: women whose husband is 10+ years older are 3 to 5 times more likely to be in a polygamous marriage.
+
+**Young women and the year after August 2021** (weighted, 95% cluster-bootstrap intervals in the report):
+
+| Indicator | 2010–11 | 2015 | 2022–23 |
+|---|---|---|---|
+| Married before 18, women 20–24 | 40.3% | 34.8% | 28.7% |
+| Currently married, girls 15–17 | 9.0% | 6.7% | 7.6% |
+| Currently married, girls 15–19 | 19.8% | 16.9% | 16.4% |
+| Polygamy, currently married 25–49 | 8.5% | 7.8% | 10.3% |
+
+- Women 20–24 in 2022 turned 18 in 2016–2020: their marriages happened **before** August 2021.
+- MICS6 marriage calendar: the first-marriage rate of single girls aged 15–17 fell from 53 per 1,000 per year (Aug 2020–Aug 2021) to 40 (Aug 2021–Aug 2022), continuing a decline since 2017. At 18–19 it returned to its 2019 level. One year only, and under-reporting of child marriage cannot be ruled out.
+
+**Proposals for the team:**
+
+1. **Who enters cross-year comparisons.** The December 14 rule (ever-married women only) cannot work for marriage, where "ever married" is always 100% among the ever-married. Proposal: for indicators whose value for never-married women is known (married before 18, currently married), use **all women** of the age group, putting never-married women back in AfDHS 2015 with the all-woman factor `awfactt` (or the household roster), as Marcus's plan proposes. Other axes keep the ever-married rule.
+2. **Marriage stays out of the clustering of profiles by θ** (Flow B), since it has no θ. A regression can still use each item as the outcome.
+3. **What goes where:**
+   - main results, comparable across years: girls 15–17 and 15–19 currently married, married before 18 among women 20–24 (with the measurement caveat), polygamy, the MICS6 calendar, and norms on wife-beating (2010 × 2015 only);
+   - within-year analyses: polygamy × age gap, urban/rural and wealth gaps in child marriage, and Maria Clara's question on what correlates with being married (MICS6);
+   - expository only: the AfDHS 2015 portrait (decisions, autonomy, own resources, violence and marital control), age at marriage among women 25–49 across years (as the example of why we do not compare it), daughter-in-law by age.
+4. **In the presentation,** state that the marriage items were tested and do not form one comparable measure, and why. This is a result, not a gap.
+
+**Next steps (Beatriz):** check the young-women figures against the official reports (MICS4, AfDHS 2015 FR323, MICS6); urban/rural and wealth gaps in marriage before 18; the five norms items 2010 × 2015; the AfDHS 2015 expository table; Maria Clara's question.
+
 ## 13. Timeline (13 days)
 
 - **Day 1:** access (AfDHS 2015 — already requested; MICS4 and MICS6); MICS6 questionnaires and report with Appendix D.
