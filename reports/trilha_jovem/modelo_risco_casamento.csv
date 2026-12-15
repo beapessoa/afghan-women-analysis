@@ -1,0 +1,126 @@
+termo,razao_taxas,lo,hi,modelo
+"(base, por mês)",0.002,0.001,0.002,A. sem tendência
+post,0.829,0.735,0.922,A. sem tendência
+rural,1.241,1.097,1.428,A. sem tendência
+pobre,1.249,1.117,1.382,A. sem tendência
+age_16,1.772,1.519,2.16,A. sem tendência
+age_17,2.42,2.064,2.916,A. sem tendência
+age_18,3.588,3.14,4.208,A. sem tendência
+age_19,4.091,3.524,4.912,A. sem tendência
+HH7_10,0.784,0.59,1.072,A. sem tendência
+HH7_11,1.318,0.885,1.817,A. sem tendência
+HH7_12,1.6,1.088,2.206,A. sem tendência
+HH7_13,0.483,0.306,0.705,A. sem tendência
+HH7_14,1.347,1.056,1.676,A. sem tendência
+HH7_15,1.111,0.801,1.478,A. sem tendência
+HH7_16,2.183,1.588,2.95,A. sem tendência
+HH7_17,1.532,1.063,2.096,A. sem tendência
+HH7_18,0.878,0.6,1.207,A. sem tendência
+HH7_19,1.176,0.789,1.621,A. sem tendência
+HH7_2,0.647,0.459,0.845,A. sem tendência
+HH7_20,1.648,1.235,2.179,A. sem tendência
+HH7_21,0.706,0.452,0.969,A. sem tendência
+HH7_22,1.447,1.054,1.969,A. sem tendência
+HH7_23,2.371,1.652,3.134,A. sem tendência
+HH7_24,1.372,1.038,1.794,A. sem tendência
+HH7_25,1.097,0.823,1.409,A. sem tendência
+HH7_26,1.816,1.38,2.398,A. sem tendência
+HH7_27,1.575,1.209,2.005,A. sem tendência
+HH7_28,0.875,0.599,1.196,A. sem tendência
+HH7_29,1.65,1.248,2.101,A. sem tendência
+HH7_3,1.089,0.782,1.41,A. sem tendência
+HH7_30,1.48,1.139,1.906,A. sem tendência
+HH7_31,2.877,2.169,3.755,A. sem tendência
+HH7_32,2.34,1.769,3.048,A. sem tendência
+HH7_33,1.791,1.382,2.261,A. sem tendência
+HH7_34,2.244,1.714,2.849,A. sem tendência
+HH7_4,0.763,0.541,0.992,A. sem tendência
+HH7_5,0.78,0.5,1.093,A. sem tendência
+HH7_6,0.828,0.627,1.069,A. sem tendência
+HH7_7,0.988,0.692,1.384,A. sem tendência
+HH7_8,0.569,0.34,0.889,A. sem tendência
+HH7_9,0.746,0.447,1.076,A. sem tendência
+"(base, por mês)",0.002,0.002,0.002,B. com tendência
+post,1.017,0.882,1.223,B. com tendência
+tendencia,0.918,0.872,0.97,B. com tendência
+rural,1.241,1.098,1.429,B. com tendência
+pobre,1.256,1.124,1.39,B. com tendência
+age_16,1.791,1.545,2.193,B. com tendência
+age_17,2.439,2.075,2.947,B. com tendência
+age_18,3.623,3.176,4.264,B. com tendência
+age_19,4.126,3.56,4.94,B. com tendência
+HH7_10,0.784,0.591,1.07,B. com tendência
+HH7_11,1.32,0.889,1.812,B. com tendência
+HH7_12,1.607,1.085,2.223,B. com tendência
+HH7_13,0.482,0.304,0.704,B. com tendência
+HH7_14,1.349,1.057,1.683,B. com tendência
+HH7_15,1.116,0.801,1.481,B. com tendência
+HH7_16,2.179,1.585,2.936,B. com tendência
+HH7_17,1.527,1.058,2.087,B. com tendência
+HH7_18,0.881,0.6,1.214,B. com tendência
+HH7_19,1.181,0.791,1.625,B. com tendência
+HH7_2,0.646,0.462,0.841,B. com tendência
+HH7_20,1.637,1.236,2.165,B. com tendência
+HH7_21,0.701,0.451,0.967,B. com tendência
+HH7_22,1.441,1.049,1.963,B. com tendência
+HH7_23,2.371,1.654,3.117,B. com tendência
+HH7_24,1.37,1.037,1.793,B. com tendência
+HH7_25,1.102,0.828,1.418,B. com tendência
+HH7_26,1.822,1.382,2.396,B. com tendência
+HH7_27,1.571,1.201,1.998,B. com tendência
+HH7_28,0.874,0.598,1.206,B. com tendência
+HH7_29,1.643,1.242,2.1,B. com tendência
+HH7_3,1.088,0.78,1.404,B. com tendência
+HH7_30,1.482,1.138,1.908,B. com tendência
+HH7_31,2.871,2.169,3.74,B. com tendência
+HH7_32,2.347,1.769,3.049,B. com tendência
+HH7_33,1.806,1.41,2.287,B. com tendência
+HH7_34,2.249,1.708,2.856,B. com tendência
+HH7_4,0.765,0.546,0.993,B. com tendência
+HH7_5,0.778,0.498,1.089,B. com tendência
+HH7_6,0.83,0.627,1.072,B. com tendência
+HH7_7,0.989,0.693,1.39,B. com tendência
+HH7_8,0.564,0.338,0.885,B. com tendência
+HH7_9,0.745,0.444,1.082,B. com tendência
+"(base, por mês)",0.003,0.003,0.004,C. com tendência e interações
+post,1.038,0.757,1.356,C. com tendência e interações
+tendencia,0.925,0.881,0.976,C. com tendência e interações
+rural,1.279,1.094,1.501,C. com tendência e interações
+pobre,1.315,1.152,1.45,C. com tendência e interações
+idade_18_19,2.103,1.876,2.376,C. com tendência e interações
+HH7_10,0.794,0.601,1.085,C. com tendência e interações
+HH7_11,1.322,0.888,1.831,C. com tendência e interações
+HH7_12,1.593,1.088,2.186,C. com tendência e interações
+HH7_13,0.49,0.308,0.716,C. com tendência e interações
+HH7_14,1.348,1.061,1.683,C. com tendência e interações
+HH7_15,1.115,0.81,1.48,C. com tendência e interações
+HH7_16,2.175,1.596,2.91,C. com tendência e interações
+HH7_17,1.518,1.051,2.074,C. com tendência e interações
+HH7_18,0.887,0.606,1.223,C. com tendência e interações
+HH7_19,1.176,0.795,1.633,C. com tendência e interações
+HH7_2,0.651,0.46,0.85,C. com tendência e interações
+HH7_20,1.644,1.237,2.181,C. com tendência e interações
+HH7_21,0.715,0.461,0.982,C. com tendência e interações
+HH7_22,1.458,1.066,1.975,C. com tendência e interações
+HH7_23,2.328,1.639,3.049,C. com tendência e interações
+HH7_24,1.372,1.027,1.805,C. com tendência e interações
+HH7_25,1.105,0.835,1.421,C. com tendência e interações
+HH7_26,1.816,1.373,2.395,C. com tendência e interações
+HH7_27,1.566,1.207,1.996,C. com tendência e interações
+HH7_28,0.873,0.596,1.185,C. com tendência e interações
+HH7_29,1.641,1.244,2.114,C. com tendência e interações
+HH7_3,1.092,0.788,1.413,C. com tendência e interações
+HH7_30,1.491,1.149,1.921,C. com tendência e interações
+HH7_31,2.827,2.14,3.645,C. com tendência e interações
+HH7_32,2.319,1.756,2.967,C. com tendência e interações
+HH7_33,1.783,1.369,2.25,C. com tendência e interações
+HH7_34,2.232,1.706,2.797,C. com tendência e interações
+HH7_4,0.769,0.547,0.998,C. com tendência e interações
+HH7_5,0.785,0.502,1.104,C. com tendência e interações
+HH7_6,0.837,0.632,1.077,C. com tendência e interações
+HH7_7,0.987,0.699,1.371,C. com tendência e interações
+HH7_8,0.578,0.345,0.906,C. com tendência e interações
+HH7_9,0.746,0.453,1.071,C. com tendência e interações
+post x idade_18_19,1.535,1.227,1.922,C. com tendência e interações
+post x rural,0.842,0.636,1.165,C. com tendência e interações
+post x pobre,0.753,0.608,0.965,C. com tendência e interações

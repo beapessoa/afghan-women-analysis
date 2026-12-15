@@ -109,4 +109,4 @@ Para a apresentação, o eixo casamento fica com quatro peças:
 3. **Desigualdade** dentro de cada ano, por área e riqueza.
 4. **Poligamia e diferença de idade** (Etapa 2), como retrato do casamento das mulheres de 25-49.
 
-O que só o DHS 2015 mediu (decisões, controle, violência, normas) está em [../dhs2015/dhs2015_exploracao.md](../dhs2015/dhs2015_exploracao.md).
+A regressão do calendário, as curvas por geração e a relação entre escola e casamento estão em [casamento_modelos.md](casamento_modelos.md). O que só o DHS 2015 mediu (decisões, controle, violência, normas) está em [../dhs2015/dhs2015_exploracao.md](../dhs2015/dhs2015_exploracao.md).
