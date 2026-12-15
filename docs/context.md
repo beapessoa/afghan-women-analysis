@@ -2,7 +2,7 @@
 
 ## Project context document
 
-*Final project for the Machine Learning course (PAM), Federal University of Paraíba (UFPB), Brazil, 2026.2. Version of December 1, 2026.*
+*Final project for the Machine Learning course (PAM), Federal University of Paraíba (UFPB), Brazil, 2026.2. Version of December 14, 2026.*
 
 This document gathers the context for this repository: why the project exists, what question it asks, which data we use, how reliable that data is, how each course concept fits into the work, and the rules we follow when handling the data.
 
@@ -24,6 +24,8 @@ The final project is an end-to-end machine learning pipeline on real data.
 **Our goal** is to apply the concepts learned in the course to research a relevant and timely topic: **how the lives of women in Afghanistan changed before and after the Taliban returned to power in August 2021**. We want the project to be technically sound and to treat data quality honestly, since the data was collected under severe restrictions.
 
 ## 2. Research question
+
+> **Revised on December 8, 13 and 14, 2026.** The team moved from a single model trained on 2015 and tested on 2022–23 to an analysis by axis (childbirth care, education, marriage and others): the three surveys are put on the same scale with Item Response Theory where common items allow it, and the results are explained with regression and clustering. See section 12. The original framing below is kept for reference.
 
 The project compares **three snapshots** of Afghan women's lives: 2010–11, 2015 and 2022–23.
 
@@ -257,6 +259,8 @@ This is part of the project itself. Our answer to "how do you know this data is 
 
 ## 11. Methodology
 
+> **Revised on December 8, 13 and 14, 2026:** see section 12 for the current approach. Steps 1 (harmonization) and 2 (audit) still apply.
+
 1. **Harmonization:** dictionary of variables with identical or near-identical wording across the three surveys; sampling weights.
 2. **Audit** (section 10).
 3. **Supervised models:** KNN, Decision Tree, Logistic/Linear Regression and MLP, all as pipelines (`ColumnTransformer` + model). Train on 2015, test on 2022–23. Cluster-based validation.
@@ -267,27 +271,200 @@ This is part of the project itself. Our answer to "how do you know this data is 
 
 **Plan B:** if AfDHS 2015 access is not granted by day 4, compare MICS4 2010–11 × MICS6 2022–23 (regional level) and keep the rest.
 
-## 12. Timeline (13 days)
+## 12. Roadmap (team meeting, December 8, 2026)
+
+This section records what the team decided after exploring the data. Where it differs from sections 2, 3, 5 and 11, **this section prevails**.
+
+### Where the data stands
+
+- Three surveys: two from UNICEF (MICS4 2010–11 and MICS6 2022–23) and one from the DHS Program (AfDHS 2015).
+- MICS6 has about 5,000 raw variables across its files, and about 3,000 of them are completely empty. Removing the near-empty columns brought it down to about 2,000; further cleaning brought it to about 422.
+- **Low fill is not bad data.** Most sparse columns belong to conditional blocks: birth questions only for women with a birth in the last 2 years, marriage questions only for ever-married women, schooling questions only for women who attended school. The relevant conditional columns are kept.
+- Multiple-choice questions (for example `MN19A`–`MN19Y`, who assisted at delivery) are stored as text and look 100% filled, because an option not mentioned is an empty string. Their fill rate does not mean much.
+- **Variables of interest:** age at first marriage; frequency of watching TV, reading newspapers or magazines and listening to the radio; phone access; menstrual hygiene (MICS6 only).
+- **Dropped from MICS6** (women's file):
+  - computer and spreadsheet skills (`MT5`, `MT6A`–`MT6I`; about 0.7% filled);
+  - area-specific wealth indices (`windex5u`, `windex10u`, `wscoreu`), since the national index covers them;
+  - questions already summarized by derived variables (`MA5`, `MA6`, `MA11`, `WB6A`, `WB6B`, `WB7`, covered by `MSTATUS`, `WAGEM` and `welevel`).
+
+  Dropping means not loading these columns in the analysis; the raw `.sav` files are never changed.
+
+### Approach
+
+- **Goal:** compare the control exercised over women before and after the Taliban returned to power.
+- **Narrative backing:** the historical context (section 6) frames the results. For example, falling phone access together with more early marriage points to more control.
+- **One pipeline per dataset.** Each survey gets its own training pipeline, and the three outputs are compared at the end.
+- **Derived factors.** Each dataset produces derived variables, such as *freedom of access to media* (internet + TV + phone), *quality of life* and *access to health*.
+  - A variable that exists in only one survey may enter that survey's index without existing in the others (for example, menstrual hygiene in MICS6).
+  - The three datasets are normalized with the same parameters, not necessarily with the same columns.
+- **Supervised step** (dropped on December 13, see the update below). The team hand-labels about 1,000 rows per dataset with the factor, trains the model on them, and the model predicts the factor for the remaining rows (20,000+ per dataset).
+- **Final comparison:** charts of the factors across the survey rounds (2010–11, 2015 and 2022–23).
+
+### Next steps
+
+1. **Define the factors to derive from each dataset** (freedom, quality of life, media access, health access and so on) before moving on to the model.
+2. **Finish the variable selection in MICS6:** review the columns in doubt before dropping them, and keep the relevant conditional ones.
+3. **Check the final presentation requirements with the professor.** No document was found; the current guidance is to use what was taught in class.
+
+### Update (team meeting, December 13, 2026)
+
+Where this update differs from the December 8 roadmap above, **this update prevails**.
+
+**Decisions:**
+
+- The model is trained on **AfDHS 2015 and MICS6 2022–23** only. MICS4 2010–11 does not enter the model.
+- Features without an equivalent in the other survey **stay out of the model** and appear only in the exploratory analysis, as context.
+
+**Features.** The group's feature proposal (December 9) lists 9 derived features. Each one is an index built from several columns with a fixed, documented rule: each component becomes 0 or 1, and the feature is the mean of the components available in that survey (0 to 1).
+
+| Feature | 2010 | 2015 | 2022 | Use |
+|---|---|---|---|---|
+| 1. Childbirth care | yes | yes | yes | Level and inequality |
+| 2. Access to health care | — | yes | little | Inequality; may merge into 1 |
+| 3. Media and information | — | yes | yes | Level and inequality |
+| 4. Education | yes | yes | yes | Level and inequality |
+| 5. Marriage and marital control | yes | yes | yes | Level and inequality |
+| 6. Decision-making autonomy | — | yes | — | Portrait of 2015 |
+| 7. Own resources | — | yes | little | Portrait |
+| 8. Norms and violence | yes | yes | — | Trend before the Taliban |
+| 9. Reproductive health | little | yes | little | Partial |
+
+- The proposal suggests features 1, 3, 4 and 5 to measure the change between 2015 and 2022; 6 and 8 as a portrait of before; phone and internet as a portrait of after.
+- MICS6 has little data on health access, own resources and reproductive health, so perhaps only one or two of these will be used. A feature built from columns filled for less than half of the women is hard to use.
+- In 2022, age at marriage and the education of adult women reflect events before the Taliban. To capture the post-2021 period, these features look at the youngest women or at recent events (births after August 2021).
+- The comparison across years uses only the **core** version of each feature (items present in both surveys). The extended version (core plus survey-specific items) enriches the analysis of each year.
+- Normalizing each survey separately (z-score) would set every year's mean to 0 and erase the change over time. Features stay on the fixed 0–1 scale.
+
+**Models.** Since each feature is calculated by rule for every row, the hand-labeling of about 1,000 rows per survey (December 8) is dropped: a model trained on those labels would only relearn the labelers' rule. Machine learning comes in to explain and to group:
+
+- **Who has a higher or lower feature:** multiple linear regression (feature ~ age, education, wealth, urban/rural, province), one model per survey, comparing the coefficients between 2015 and 2022.
+- **Which profiles of women exist:** clustering of women by their features, in each year. The method to compare clusters across years is still open.
+- **Whether the feature changed:** weighted means by year and by group, in charts.
+
+**AfDHS 2015-only themes (outside the model).** Decisions, the husband's control, violence by the husband, norms on wife-beating, barriers to health care and own resources exist only in 2015 (norms also in 2010). They are shown as a portrait of life before 2021:
+
+- weighted percentages only, nationally and by urban/rural, wealth, education and age group; violence is not shown by province;
+- the violence and control questions use their own weight (`d005`), since they went to one woman per household, interviewed in private; estimates based on fewer than 25 women are hidden;
+- norms are the only trend: MICS4 and the DHS ask the same 5 questions, and acceptance of wife-beating for at least one reason fell from 93.9% (2010–11, ever-married women) to 80.6% (2015); MICS6 did not ask it;
+- bridge to the model: in 2015, women with less education reported more violence by the husband (57.8% with no education vs. 40.3% with secondary or more) and more often needed permission to see a doctor (54.1% vs. 27.5%).
+
+The presentation plan, the first numbers and the answers to expected questions are in [temas_so_dhs_PT.pdf](temas_so_dhs_PT.pdf) (Portuguese). The numbers still need to be checked against the AfDHS 2015 report (FR323).
+
+**Presentation to the professors.** Planned for Tuesday, possibly online; the team may ask to move it to December 16. The professors expect the data treatment to be justified: the team must explain why a survey is left out of the model and why it is still analyzed. The academic, documented origin of the data (UNICEF and the DHS Program) is worth highlighting.
+
+**Next steps:**
+
+1. **Marcus Vinicius:** design the model structure for AfDHS 2015 and MICS6 2022–23.
+2. **Maria Clara:** analyze in Colab the overlap of the features with little data and suggest which to use.
+3. **Beatriz:** define how to present the AfDHS 2015-only themes outside the model (done: [temas_so_dhs_PT.pdf](temas_so_dhs_PT.pdf)).
+4. **All:** replace every "to confirm" in the feature recipes with checked codes, and recode the MICS6 multiple-choice items (`MN3*`, `WM11A*`) to 0/1.
+
+### Update (team meeting, December 14, 2026)
+
+Where this update differs from the earlier ones above, **this update prevails**.
+
+**Decisions:**
+
+- The analysis is done **by axis first** (childbirth care, education, marriage, marital control and so on). The main focus of the presentation will be chosen from the results.
+- The three surveys (2010–11, 2015 and 2022–23) are put on the same scale with **Item Response Theory (IRT)**, wherever an axis has common items linking the years. MICS4 2010–11 is therefore back in the analysis by axis.
+- **Media and information** is analyzed for 2015 and 2022 only.
+- The AfDHS 2015-only data on household decisions enter **last**, as an expository portrait of life before the Taliban.
+
+**Why IRT.** The surveys ask different questions about the same theme. IRT works like the ENEM score: it combines the questions of one theme into one score per woman, and the questions common to the surveys (anchor items) link the years. The same score in different years means an equivalent condition. This is the answer to the question the professors will ask: *why can different questions become one column?*
+
+- The meeting counted 93 questions common to the three years. Marcus's anchor analysis (branch `etapa1-parto`, `reports/harmonizacao/itens_comuns/resumo.md`) checks which of them can actually link the surveys, with a bar of 3 anchors per pair of surveys:
+  - **passes in all three pairs:** childbirth care (12 anchors in the three surveys) and marriage (5);
+  - **passes in one pair only:** media (2015 × 2022), norms and violence (2010 × 2015), reproductive health (2010 × 2015);
+  - **does not pass:** access to health care, decision-making autonomy, own resources;
+  - **education** passes by count, but its items are nested thresholds of one variable (attended school > 6 > 9 > 12 years), so an IRT score adds little over the education level itself.
+- Nested items count as one ordinal item (local independence). For childbirth care, the anchors are the core of care (antenatal care, 4+ visits, blood pressure, urine and blood tests, skilled attendant, facility delivery); vaccines and breastfeeding enter as survey-specific items or go to a DIF test.
+- IRT does not solve the fact that AfDHS 2015 interviewed only ever-married women: **comparisons across years use ever-married women only**. Analyses within one year may include never-married women.
+- Education is the example: school level and attendance include all women and girls (household roster), and another part uses ever-married women aged 25–49. Never-married and married women differ a lot, because early marriage cuts schooling short.
+- Marcus has started the IRT for childbirth care in the three surveys; education, marriage and the other axes come next.
+
+**Cautions for interpretation:**
+
+- Urban and rural women have very different childbirth outcomes. The data have province and urban/rural, so results are shown by both.
+- The ban on training midwives and nurses (December 2024) came after MICS6 2022–23: the data cannot show any effect of it.
+- The final analysis includes the history of the Taliban and Afghan women (Marcus's document and Maria Clara's research on laws, decisions and wars).
+- Open question: whether never-married women have more freedom than married women. Maria Clara warned about Western bias; this needs historical study before comparing profiles. First, check which variables correlate with being married, to see where marital status matters.
+
+**Integrated model vs. analysis by axis:**
+
+- Maria Clara sees a final model that brings everything together (perhaps through clustering), or at least the two most similar surveys (2015 and 2022), as the project's differentiator.
+- Marcus warned that merging everything into a single index loses explainability, and prefers simple models per axis.
+- Avoid overengineering: many of the analyses are plain pandas.
+- Forecasting the next survey is not feasible: three points in time, and the change is not linear.
+- The team's reading is that the professors want the data well explored, even without a complex solution.
+
+**Axes.** Of the 9 axes, 3 (such as violence) are not available in all the surveys, leaving 6. Childbirth care, education, and marriage and marital control have the three years.
+
+**Next steps:**
+
+1. **Marcus Vinicius:** push more tests and context to the `etapa1-parto` branch; send the IRT pipeline plan to the group.
+2. **Maria Clara:** research the historical context (laws, decisions and wars that affected Afghan women); send the meeting transcription to the group.
+3. **All:** each person takes one axis and analyzes it to see how far it goes.
+
+### Update (marriage axis, Beatriz, December 14, 2026)
+
+Results of Stages 1 and 2 of Marcus's pipeline ([docs/pipeline_plano.md](pipeline_plano.md)) for the marriage axis, on branch `etapa1-casamento`. Reports: `reports/etapa2/casamento_diagnostico.md` and `reports/trilha_jovem/casamento_jovens.md`. Where this update differs from the December 14 meeting above, it is a **proposal for the team to confirm**.
+
+**Stage 1 (recipes).** Four anchor items in the three surveys, with the same weighted prevalences as Marcus's anchor table: age at first marriage (ordinal: 18+, 15–17, under 15), polygamy, husband 10+ years older, and daughter-in-law of the household head.
+
+**Stage 2 (diagnosis): marriage does not become one IRT score.**
+
+- The four items do not measure one thing: KR-20 of 0.02–0.06 in the three surveys (0.18–0.24 without daughter-in-law). By the plan's own criterion (at least 3 coherent items), the axis **does not go to IRT** and is reported **item by item**, the fallback the plan foresees.
+- Daughter-in-law is a life stage, not marriage disadvantage: about 30% at ages 25–29, about 1% at 45–49.
+- Reported age at marriage drifts across surveys within the same birth cohort: women born 1975–1985 report 53%, 48% and 42% married before 18. Comparisons of age at marriage among women 25–49 across surveys are not reliable (DIF).
+- In AfDHS 2015 the husband's age (`v730`) comes mostly from the household roster (equal to `hv105` in 87% of cases); in MICS the woman reports it (16% "don't know" in 2010).
+- One strong pattern within each year: women whose husband is 10+ years older are 3 to 5 times more likely to be in a polygamous marriage.
+
+**Young women and the year after August 2021** (weighted, 95% cluster-bootstrap intervals in the report):
+
+| Indicator | 2010–11 | 2015 | 2022–23 |
+|---|---|---|---|
+| Married before 18, women 20–24 | 40.3% | 34.8% | 28.7% |
+| Currently married, girls 15–17 | 9.0% | 6.7% | 7.6% |
+| Currently married, girls 15–19 | 19.8% | 16.9% | 16.4% |
+| Polygamy, currently married 25–49 | 8.5% | 7.8% | 10.3% |
+
+- Women 20–24 in 2022 turned 18 in 2016–2020: their marriages happened **before** August 2021.
+- MICS6 marriage calendar: the first-marriage rate of single girls aged 15–17 fell from 53 per 1,000 per year (Aug 2020–Aug 2021) to 40 (Aug 2021–Aug 2022), continuing a decline since 2017. At 18–19 it returned to its 2019 level. One year only, and under-reporting of child marriage cannot be ruled out.
+
+**Proposals for the team:**
+
+1. **Who enters cross-year comparisons.** The December 14 rule (ever-married women only) cannot work for marriage, where "ever married" is always 100% among the ever-married. Proposal: for indicators whose value for never-married women is known (married before 18, currently married), use **all women** of the age group, putting never-married women back in AfDHS 2015 with the all-woman factor `awfactt` (or the household roster), as Marcus's plan proposes. Other axes keep the ever-married rule.
+2. **Marriage stays out of the clustering of profiles by θ** (Flow B), since it has no θ. A regression can still use each item as the outcome.
+3. **What goes where:**
+   - main results, comparable across years: girls 15–17 and 15–19 currently married, married before 18 among women 20–24 (with the measurement caveat), polygamy, the MICS6 calendar, and norms on wife-beating (2010 × 2015 only);
+   - within-year analyses: polygamy × age gap, urban/rural and wealth gaps in child marriage, and Maria Clara's question on what correlates with being married (MICS6);
+   - expository only: the AfDHS 2015 portrait (decisions, autonomy, own resources, violence and marital control), age at marriage among women 25–49 across years (as the example of why we do not compare it), daughter-in-law by age.
+4. **In the presentation,** state that the marriage items were tested and do not form one comparable measure, and why. This is a result, not a gap.
+
+**Next steps (Beatriz):** check the young-women figures against the official reports (MICS4, AfDHS 2015 FR323, MICS6); urban/rural and wealth gaps in marriage before 18; the five norms items 2010 × 2015; the AfDHS 2015 expository table; Maria Clara's question.
+
+## 13. Timeline (13 days)
 
 - **Day 1:** access (AfDHS 2015 — already requested; MICS4 and MICS6); MICS6 questionnaires and report with Appendix D.
 - **Days 2–3:** harmonization and sampling weights.
 - **Days 4–5:** data quality audit.
-- **Days 6–8:** supervised models, train on 2015 and test on 2022.
+- **Days 6–8:** models on AfDHS 2015 and MICS6 2022–23: regression and clustering on the derived features (see section 12).
 - **Days 9–10:** province clustering and genetic algorithm.
 - **Days 11–12:** simulation and triangulation table.
 - **Day 13:** report, slides and rehearsal of tough questions.
 
 **Suggested split (4 people):** (1) access and harmonization; (2) audit and descriptive statistics; (3) supervised models and metrics; (4) clustering, genetic algorithm and simulation.
 
-## 13. Data use rules and ethics
+## 14. Data use rules and ethics
 
 - **DHS terms:** use the data only for this project; do not share it with unauthorized people (teammates must be listed as co-researchers on the DHS project or have their own account); store it securely; make no attempt to identify individuals, households or areas; do not redistribute the microdata; send a copy of the final report to references@dhsprogram.com.
 - **Repository:** raw data **never** goes into Git. The data folder is in `.gitignore` from the first commit; only code, documentation and aggregated results are committed.
+- **Hand-labeled rows:** the files with the manual labels (section 12) are individual-level data. They stay in the restricted Drive folder and never go into Git.
 - **Results:** aggregated or province-level only; no maps finer than the province.
 - **Model use:** the models are not a tool for screening individual women.
 - **Contested sources:** when citing Gallup and UN Women, note that the de facto government disputes these figures.
 
-## 14. Caveats
+## 15. Caveats
 
 - There is no documentary evidence of Taliban vetoes on MICS6 questions; the missing modules are a fact, the reason is not.
 - The MICS6 Appendix D values need to be extracted from the PDF by the team.
@@ -297,7 +474,7 @@ This is part of the project itself. Our answer to "how do you know this data is 
 - Surveys conducted under the Taliban may carry social desirability and coverage bias.
 - There is no public individual-level microdata after MICS 2022–23.
 
-## 15. Sources
+## 16. Sources
 
 ### Microdata and documentation
 
