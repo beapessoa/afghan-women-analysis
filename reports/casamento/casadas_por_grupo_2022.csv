@@ -1,0 +1,23 @@
+idade,caracteristica,grupo,pct,lo,hi,n
+15-19,total,todas,16.4,15.3,17.4,11981
+15-19,area,rural,17.6,16.2,19.0,9926
+15-19,area,urbana,13.1,11.1,14.9,2055
+15-19,riqueza,Q1 (mais pobres),21.1,18.3,23.7,2291
+15-19,riqueza,Q2,18.3,15.9,20.8,2705
+15-19,riqueza,Q3,16.7,15.0,18.5,2854
+15-19,riqueza,Q4,13.0,10.8,15.3,2438
+15-19,riqueza,Q5 (mais ricas),13.7,11.6,15.6,1693
+15-19,escolaridade,nenhuma,21.1,19.6,22.6,6918
+15-19,escolaridade,primário,15.2,12.2,17.7,1962
+15-19,escolaridade,secundário ou mais,9.4,8.0,10.5,3101
+20-24,total,todas,56.9,55.2,58.4,9334
+20-24,area,rural,59.8,58.2,61.5,7715
+20-24,area,urbana,48.9,45.8,52.8,1619
+20-24,riqueza,Q1 (mais pobres),67.2,64.2,70.0,1619
+20-24,riqueza,Q2,63.5,60.7,66.5,1892
+20-24,riqueza,Q3,56.4,53.9,59.2,2218
+20-24,riqueza,Q4,53.0,50.2,56.0,1997
+20-24,riqueza,Q5 (mais ricas),49.4,46.0,52.6,1608
+20-24,escolaridade,nenhuma,63.8,61.9,65.8,5857
+20-24,escolaridade,primário,57.8,54.3,61.6,1096
+20-24,escolaridade,secundário ou mais,43.1,40.4,45.5,2380

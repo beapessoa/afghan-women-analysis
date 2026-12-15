@@ -1,0 +1,13 @@
+survey,item,item_resto
+MICS4 2010-11,idade_casamento,0.051
+MICS4 2010-11,poligamia,0.064
+MICS4 2010-11,dif_idade_10,0.117
+MICS4 2010-11,nora_do_chefe,-0.138
+AfDHS 2015,idade_casamento,0.031
+AfDHS 2015,poligamia,0.043
+AfDHS 2015,dif_idade_10,0.102
+AfDHS 2015,nora_do_chefe,-0.131
+MICS6 2022-23,idade_casamento,0.056
+MICS6 2022-23,poligamia,0.087
+MICS6 2022-23,dif_idade_10,0.143
+MICS6 2022-23,nora_do_chefe,-0.163

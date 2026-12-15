@@ -102,8 +102,25 @@ def main() -> int:
             got = [prev.loc[(prev["item"] == item) & (prev["survey"] == s), "prev_pct"].item() for s in SURVEY_ORDER]
             exp = cand.loc[item, ["prev_2010", "prev_2015", "prev_2022"]].to_numpy(float)
             check(f"{item} = itens_candidatos.csv (%)", got, exp)
+        # Marriage: the ordinal item gives "before 18" (>=1) and "before 15" (>=2).
+        prev = pd.read_csv(REPORTS_DIR / "casamento_prevalencias.csv")
+        prev = prev[prev["populacao"] == "universo"]
+        names = {"idade_casamento>=1": "casou_antes_18", "idade_casamento>=2": "casou_antes_15"}
+        for item in dict.fromkeys(prev["item"]):
+            cand_item = names.get(item, item)
+            got = [prev.loc[(prev["item"] == item) & (prev["survey"] == s), "prev_pct"].item() for s in SURVEY_ORDER]
+            exp = cand.loc[cand_item, ["prev_2010", "prev_2015", "prev_2022"]].to_numpy(float)
+            check(f"{item} = itens_candidatos.csv {cand_item} (%)", got, exp)
     else:
         print(f"[pulado] {CANDIDATES.relative_to(REPO_ROOT)} não existe")
+
+    # Marriage answers only from ever-married women aged 25-49.
+    cas = r[r["tema"] == "casamento"].merge(m[["id_mulher", "casada_25_49"]], on="id_mulher")
+    check("respostas de casamento fora das casadas 25-49", (~cas["casada_25_49"]).sum(), 0)
+    atual = r[r["item"].isin(["poligamia", "dif_idade_10", "nora_do_chefe"])].merge(
+        m[["id_mulher", "atual_casada_25_49"]], on="id_mulher")
+    check("respostas fora das atualmente casadas 25-49", (~atual["atual_casada_25_49"]).sum(), 0)
+    check("atualmente casadas 25-49 (n)", by_survey(m[m["atual_casada_25_49"]], len), [10767, 20839, 20722])
 
     after = m[(m["survey"] == "MICS6 2022-23") & (m["univ_parto"])]
     share = 100 * np.average(after["parto_pos_ago2021"], weights=after["weight"])

@@ -19,6 +19,10 @@ Common rules for every theme:
 - Gates (`sem_pn=VAR:code`, `nunca=VAR:code` force 0; `forca_sim=VAR:code` forces 1) handle
   questionnaire skips (e.g. no antenatal care, never attended school, or secondary+ literacy).
 - MICS ticked answers: '' = not ticked, letter = ticked, '?' = no answer (NaN).
+- Ordinal items (rule `faixas`) take 0, 1, 2...; the prevalence table reports the % at or
+  above each level (`idade_casamento>=1` = married before 18, `>=2` = before 15).
+- A variable written `hl.HL3` comes from the MICS household roster (hl file), joined to the
+  woman by cluster, household and line number.
 - `rotulo_esperado` must appear in the first variable's label: variables are paired by
   their question text, never by their code (WB4 is education in MICS4 and age in MICS6).
 
@@ -120,6 +124,16 @@ UNIVERSE_VARS = {
         "AfDHS 2015": ["v008", "b3_01", "midx_1"],
         "MICS6 2022-23": ["CM17"],
     },
+    "casada_25_49": {  # ever married, 25-49 (same as harmonize.py: MSTATUS / v502 and age)
+        "MICS4 2010-11": ["MSTATUS", "WB2"],
+        "AfDHS 2015": ["v502", "v012"],
+        "MICS6 2022-23": ["MSTATUS", "WB4"],
+    },
+    "atual_casada_25_49": {  # currently married, 25-49
+        "MICS4 2010-11": ["MSTATUS", "WB2"],
+        "AfDHS 2015": ["v502", "v012"],
+        "MICS6 2022-23": ["MSTATUS", "WB4"],
+    },
     "todas": {s: [] for s in SURVEY_ORDER},
     **{
         name: {
@@ -130,6 +144,14 @@ UNIVERSE_VARS = {
         for name in _ROSTER_AGE_BANDS
     },
 }
+
+MARRIAGE = {  # marital status variable, codes for (ever married, currently married), age
+    "MICS4 2010-11": ("MSTATUS", (1, 2), (1,), "WB2"),
+    "AfDHS 2015": ("v502", (1, 2), (1,), "v012"),
+    "MICS6 2022-23": ("MSTATUS", (1, 2), (1,), "WB4"),
+}
+
+ROSTER_PREFIX = "hl."  # MICS household roster variables, joined by HH1, HH2, LN = HL1
 
 # MICS6 dates are Shamsi CMC with base 1200: cmc = (year - 1200) * 12 + month.
 # The Taliban took Kabul on 15 August 2021 (24 Asad 1400); births from Sunbula 1400
@@ -146,6 +168,10 @@ def universe(raw: pd.DataFrame, survey: str, name: str) -> pd.Series:
             return raw["CM17"] == 1
         if survey == "AfDHS 2015":  # same window as harmonize.py
             return ((raw["v008"] - raw["b3_01"]) < 24) & (raw["midx_1"] == 1)
+    if name in ("casada_25_49", "atual_casada_25_49"):
+        status, ever, current, age = MARRIAGE[survey]
+        codes = ever if name == "casada_25_49" else current
+        return raw[status].isin(codes) & raw[age].between(25, 49)
     if name == "todas":  # all interviewed women (caveat: AfDHS 2015 is ever-married only)
         return pd.Series(True, index=raw.index)
     if name in _ROSTER_AGE_BANDS:
@@ -255,6 +281,24 @@ def _rule_algum(raw, variables, params):
     return out
 
 
+def _rule_faixas(raw, variables, params):
+    """One age (or count): ordinal item = how many cut-offs it is below.
+    'cortes=18;15 valido=5-49' -> 0 if >= 18, 1 if 15-17, 2 if < 15; NaN outside valido."""
+    (var,) = variables
+    x = raw[var].where(raw[var].isin(_codes(params["valido"])))
+    out = sum((x < float(c)).astype(float) for c in params["cortes"])
+    return out.where(x.notna())
+
+
+def _rule_diferenca(raw, variables, params):
+    """Two variables A;B: 1 if A - B >= min, 0 if below; NaN if A is in ausente or missing.
+    Used for the husband's age minus the woman's age."""
+    a, b = variables
+    x = raw[a].where(~raw[a].isin(_codes(params.get("ausente", [])))) - raw[b]
+    out = (x >= float(params["min"][0])).astype(float)
+    return out.where(x.notna())
+
+
 def _anos_completos(raw: pd.DataFrame, variables: list[str], params: dict[str, list[str]]) -> tuple[pd.Series, pd.Series]:
     """Derive (attended_primary_plus, completed_years) from level + grade (+ completion flag)."""
     if len(variables) == 2:
@@ -335,6 +379,8 @@ def _rule_frequencia(raw, variables, params):
 
 RULES = {
     "codigo": _rule_codigo,
+    "faixas": _rule_faixas,
+    "diferenca": _rule_diferenca,
     "minimo": _rule_minimo,
     "marcado": _rule_marcado,
     "algum": _rule_algum,
@@ -383,7 +429,7 @@ def _needed_columns(rec: pd.DataFrame, survey: str, arquivo: str = "mulheres") -
             cols.append(s["de_jure"])
     sub = rec[(rec["pesquisa"] == survey) & (rec["arquivo"] == arquivo)]
     for _, row in sub.iterrows():
-        cols += _split(row["variaveis"])
+        cols += [v for v in _split(row["variaveis"]) if not v.startswith(ROSTER_PREFIX)]
         for var, _, _ in _gates(parse_params(row["parametros"])):
             cols.append(var)
         cols += UNIVERSE_VARS[row["universo"]][survey]
@@ -406,6 +452,16 @@ def load_raw(survey: str, rec: pd.DataFrame, arquivo: str = "mulheres") -> tuple
     if s["completed"] is not None:
         var, code = s["completed"]
         raw = raw[raw[var] == code].reset_index(drop=True)
+    if arquivo == "mulheres":
+        roster = sorted({v for v in rec.loc[(rec["pesquisa"] == survey) & (rec["arquivo"] == "mulheres"), "variaveis"]
+                         .map(_split).sum() if v.startswith(ROSTER_PREFIX)})
+        if roster:
+            hl, _ = s["loader"]("hl", columns=["HH1", "HH2", "HL1"] + [v[len(ROSTER_PREFIX):] for v in roster])
+            hl = hl.rename(columns={"HL1": "LN", **{v[len(ROSTER_PREFIX):]: v for v in roster}})
+            n = len(raw)
+            raw = raw.merge(hl, on=["HH1", "HH2", "LN"], how="left", validate="one_to_one")
+            if len(raw) != n:
+                raise ValueError(f"{survey}: roster join changed the number of women")
     id_col = "id_mulher" if arquivo == "mulheres" else "id_pessoa"
     raw[id_col] = make_id(raw, survey, arquivo=arquivo)
     if raw[id_col].duplicated().any():
@@ -423,7 +479,10 @@ def check_recipes(rec: pd.DataFrame) -> list[str]:
                 continue
             s = SURVEY_FILES[arquivo][survey]
             _, meta = s["loader"](s["file"], metadata_only=True)
-            labels = meta.column_names_to_labels
+            labels = dict(meta.column_names_to_labels)
+            if arquivo == "mulheres" and sub["variaveis"].str.contains(ROSTER_PREFIX, regex=False).any():
+                _, hl_meta = s["loader"]("hl", metadata_only=True)
+                labels.update({ROSTER_PREFIX + k: v for k, v in hl_meta.column_names_to_labels.items()})
             for _, row in sub.iterrows():
                 variables = _split(row["variaveis"])
                 gate_vars = [v for v, _, _ in _gates(parse_params(row["parametros"]))]
@@ -525,7 +584,7 @@ def build_mulheres() -> pd.DataFrame:
     for survey in SURVEY_ORDER:
         s = SURVEYS[survey]
         cols = list(s["keys"]) + [s["completed"][0], s["cluster"], s["weight"]] + list(s["extra"])
-        cols += UNIVERSE_VARS["parto_2a"][survey]
+        cols += UNIVERSE_VARS["parto_2a"][survey] + UNIVERSE_VARS["atual_casada_25_49"][survey]
         raw, _ = s["loader"](s["file"], columns=list(dict.fromkeys(cols)))
         var, code = s["completed"]
         raw = raw[raw[var] == code].reset_index(drop=True)
@@ -533,6 +592,8 @@ def build_mulheres() -> pd.DataFrame:
         out["_cluster"] = raw[s["cluster"]].to_numpy()
         out["_weight"] = (raw["v005"] / 1e6 if survey == "AfDHS 2015" else raw["wmweight"]).to_numpy()
         out["univ_parto"] = universe(raw, survey, "parto_2a").to_numpy()
+        out["univ_casada"] = universe(raw, survey, "casada_25_49").to_numpy()
+        out["atual_casada_25_49"] = universe(raw, survey, "atual_casada_25_49").to_numpy()
         out["fator_todas"] = raw["awfactt"].to_numpy() / 100 if "awfactt" in raw else np.nan
         if "WDOBLC" in raw:
             after = (raw["WDOBLC"] >= MICS6_CMC_AFTER_TAKEOVER).astype(float).where(raw["WDOBLC"].notna())
@@ -549,6 +610,9 @@ def build_mulheres() -> pd.DataFrame:
     df.insert(0, "id_mulher", ids["id_mulher"])
     df["univ_parto"] = ids["univ_parto"].to_numpy()
     df["casada_25_49"] = (df["ever_married"] == 1) & df["age"].between(25, 49)
+    if not (df["casada_25_49"].to_numpy() == ids["univ_casada"].to_numpy()).all():
+        raise ValueError("casada_25_49 from harmonize.py differs from the casada_25_49 universe")
+    df["atual_casada_25_49"] = ids["atual_casada_25_49"].to_numpy()
     df["parto_pos_ago2021"] = ids["parto_pos_ago2021"].to_numpy()
     df["fator_todas"] = ids["fator_todas"].to_numpy()
     return df
@@ -569,13 +633,17 @@ def prevalences(wide: pd.DataFrame, mulheres: pd.DataFrame, rec: pd.DataFrame) -
             if survey not in set(sub_rec["pesquisa"]):
                 continue
             g = d[d["survey"] == survey]
+            ordinal = d[item].max() > 1
+            levels = range(1, int(d[item].max()) + 1) if ordinal else [None]
             for pop, mask in [("universo", np.ones(len(g), bool)), ("casadas_25_49", g["casada_25_49"].to_numpy())]:
                 x = g.loc[mask, item]
-                rows.append({
-                    "tema": tema, "item": item, "survey": survey, "populacao": pop,
-                    "n": int(x.notna().sum()),
-                    "prev_pct": round(100 * _wmean(x, g.loc[mask, "weight"]), 1),
-                })
+                for k in levels:
+                    y = x if k is None else (x >= k).astype(float).where(x.notna())
+                    rows.append({
+                        "tema": tema, "item": item if k is None else f"{item}>={k}", "survey": survey,
+                        "populacao": pop, "n": int(y.notna().sum()),
+                        "prev_pct": round(100 * _wmean(y, g.loc[mask, "weight"]), 1),
+                    })
     return pd.DataFrame(rows)
 
 

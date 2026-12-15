@@ -1,0 +1,16 @@
+survey,item,n,prev_pct,fora_5_95
+MICS4 2010-11,idade_casamento>=1,10711,50.4,False
+MICS4 2010-11,idade_casamento>=2,10711,20.5,False
+MICS4 2010-11,poligamia,10751,8.5,False
+MICS4 2010-11,dif_idade_10,9285,30.1,False
+MICS4 2010-11,nora_do_chefe,10767,10.4,False
+AfDHS 2015,idade_casamento>=1,20839,46.4,False
+AfDHS 2015,idade_casamento>=2,20839,14.2,False
+AfDHS 2015,poligamia,20686,7.8,False
+AfDHS 2015,dif_idade_10,20737,20.1,False
+AfDHS 2015,nora_do_chefe,20839,15.9,False
+MICS6 2022-23,idade_casamento>=1,20722,46.1,False
+MICS6 2022-23,idade_casamento>=2,20722,17.7,False
+MICS6 2022-23,poligamia,20700,10.3,False
+MICS6 2022-23,dif_idade_10,20678,25.0,False
+MICS6 2022-23,nora_do_chefe,20722,13.8,False

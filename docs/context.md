@@ -407,7 +407,7 @@ Where this update differs from the earlier ones above, **this update prevails**.
 
 ### Update (marriage axis, Beatriz, December 14, 2026)
 
-Results of Stages 1 and 2 of Marcus's pipeline ([docs/pipeline_plano.md](pipeline_plano.md)) for the marriage axis, on branch `etapa1-casamento`. Reports: `reports/etapa2/casamento_diagnostico.md` and `reports/trilha_jovem/casamento_jovens.md`. Where this update differs from the December 14 meeting above, it is a **proposal for the team to confirm**.
+Results of Stages 1 and 2 of Marcus's pipeline ([docs/pipeline_plano.md](pipeline_plano.md)) for the marriage axis, on branch `etapa1-casamento`. Reports: `reports/etapa2/casamento_diagnostico.md` (the IRT test) and `reports/casamento/casamento.md` (the axis results). Where this update differs from the December 14 meeting above, it is a **proposal for the team to confirm**.
 
 **Stage 1 (recipes).** Four anchor items in the three surveys, with the same weighted prevalences as Marcus's anchor table: age at first marriage (ordinal: 18+, 15–17, under 15), polygamy, husband 10+ years older, and daughter-in-law of the household head.
 
@@ -442,6 +442,33 @@ Results of Stages 1 and 2 of Marcus's pipeline ([docs/pipeline_plano.md](pipelin
 4. **In the presentation,** state that the marriage items were tested and do not form one comparable measure, and why. This is a result, not a gap.
 
 **Next steps (Beatriz):** check the young-women figures against the official reports (MICS4, AfDHS 2015 FR323, MICS6); urban/rural and wealth gaps in marriage before 18; the five norms items 2010 × 2015; the AfDHS 2015 expository table; Maria Clara's question.
+
+### Update (marriage axis consolidated, Beatriz, December 14, 2026)
+
+The marriage axis is **complementary** to the childbirth model, which is the main work. It now lives in **one notebook**, `notebooks/02_casamento.ipynb` (runs in about 30 seconds), with its report in `reports/casamento/casamento.md`:
+
+- **Part A, marriage across the three surveys:** young women's indicators (married before 18 and 15 among women 20–24, currently married at 15–17 and 15–19), married before 18 by urban/rural and wealth, and who is currently married in 2022 by area, wealth and education (Maria Clara's question).
+- **Part B, the AfDHS 2015 portrait:** norms on wife-beating 2010 → 2015, who decides, barriers to health care, marital control, violence (types, by group, help-seeking), work and assets, marriage characteristics against all of these, and a correlation map.
+
+**Archived and removed.** The IRT test notebook moved to `notebooks/arquivo/etapa2_casamento_tri.ipynb` (its report stays in `reports/etapa2/`). The separate notebooks for young women, the AfDHS 2015 exploration and the marriage-timing models were merged or dropped; the last versions are in commit `bde5637` on branch `etapa1-casamento`, with `src/hazard.py` (person-period data, weighted Poisson rate regression, cluster bootstrap, weighted Kaplan-Meier).
+
+**What the dropped analyses found** (MICS6, weighted, 95% cluster-bootstrap intervals). They stay out of the notebook because they add little to the axis, but the results hold:
+
+- **First year after August 2021 (rate regression).** Girls 15–19 single, months at risk from August 2017 to August 2022 (515,651 person-months, 3,160 first marriages), with age, urban/rural, poorest 40% and province:
+  - without a trend term, the year after the takeover had a 17% lower first-marriage rate (rate ratio 0.83, 0.74–0.92);
+  - the rate was already falling about 8% a year (0.92 per year, 0.87–0.97); with the trend, the post-takeover year shows **no change** (1.02, 0.88–1.22);
+  - with interactions, the fall at 15–17 was larger among rural poor girls (0.66, 0.53–0.88) and the rate at 18–19 rose among urban non-poor women (1.59, 1.10–2.16). Several comparisons at once: read as hints;
+  - rural and poorest 40% each raise the rate by about 25% in all years;
+  - area and wealth are measured at interview, after marriage (a married girl may live with her in-laws). Household head's education was dropped for the same reason: it gave a spurious protective effect.
+- **Birth cohorts (Kaplan-Meier, MICS6).** Married before 18: 42.5% of women born 1978–82, 50.0% (1988–92), 41.1% (1993–97), 29.3% (1998–2002) and 19.0% (2003–07). Median age at marriage rose from about 18–19 to 21 for women born 1998–2002. The same cohorts in MICS4 2010–11 report different curves in **both** directions (born 1978–82: 54% before 18 in 2010, 43% in 2022; born 1988–92: 36% and 50%). This confirms that age at marriage is not comparable across surveys.
+- **School and marriage (MICS6, girls 15–19).** School attendance fell by about half from school year 1400 (March 2021) to 1401 (March 2022), the first full year of the secondary-school ban: at age 15, 23.8% → 13.4%; at 17, 19.4% → 9.2%; at 19, 13.3% → 5.6%. Among girls single in August 2021:
+  - 8.6% of those out of school in 1400 married afterwards;
+  - 5.2% of those in secondary in 1400 who were out in 1401, against 1.7% of those who stayed in school;
+  - with controls, girls who stayed in secondary had a 68% lower rate from March 2022 (0.32, 0.08–0.66), while girls who left were like girls already out of school (0.86, 0.41–1.52);
+  - this is association, not proof: a girl may leave school because she is going to marry, and girls who stayed may come from provinces or schools that stayed open. These results belong to the **education axis**.
+- Calendar dates: MICS6 months are Shamsi CMC with base 1200 (Sunbula 1400 = 2406, Hamal 1401 = 2413); interviews ran CMC 2419–2424. School-year questions WB9–WB12A are asked only of women up to 24 who ever attended school.
+
+**Possible bridge with the childbirth model:** marriage before 18 leads to early first births, so it could enter the childbirth model as a covariate. Permission to seek care and not wanting to go alone (51% and 70% in 2015) are the other direct bridge.
 
 ## 13. Timeline (13 days)
 

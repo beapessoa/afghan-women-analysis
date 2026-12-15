@@ -1,0 +1,43 @@
+bloco,indicador,descricao,universo,pct,lo,hi,n
+decisões,part_saude,Participa da decisão sobre a própria saúde,casadas,47.6,45.1,49.8,28661
+decisões,part_compras,Participa da decisão sobre compras grandes,casadas,42.1,40.2,43.9,28661
+decisões,part_visitas,Participa da decisão sobre visitas à família,casadas,53.7,51.5,55.8,28661
+decisões,part_dinheiro_marido,Participa da decisão sobre o dinheiro do marido,casadas,32.8,30.8,34.9,27607
+decisões,part_tres,"Participa das três decisões (saúde, compras, visitas)",casadas,32.6,30.9,34.4,28661
+decisões,part_nenhuma,Não participa de nenhuma das três,casadas,36.1,33.6,38.9,28661
+decisões,decide_proprio_dinheiro,Participa da decisão sobre o próprio salário,ganha,75.4,70.3,81.7,2009
+barreiras,barreira_permissao,Precisar de permissão para ir ao médico,todas,50.7,47.5,53.1,29380
+barreiras,barreira_dinheiro,Conseguir dinheiro para o tratamento,todas,67.0,63.2,69.5,29381
+barreiras,barreira_distancia,Distância até o serviço de saúde,todas,67.4,65.4,69.1,29382
+barreiras,barreira_sozinha,Não querer ir sozinha,todas,69.8,67.9,71.9,29382
+barreiras,barreira_alguma,Pelo menos uma dessas é um grande problema,todas,88.8,87.4,90.1,29382
+controle,ciume,Tem ciúme se ela fala com outros homens,violencia,60.2,58.5,61.8,21302
+controle,infidelidade,Acusa de infidelidade,violencia,25.0,23.4,26.4,21291
+controle,amigas,Não deixa ver as amigas,violencia,19.7,17.7,21.6,21282
+controle,familia,Limita o contato com a família dela,violencia,11.1,9.8,12.6,21285
+controle,onde_esta,Insiste em saber onde ela está,violencia,35.2,33.2,37.1,21286
+controle,controle_3,Três ou mais desses comportamentos,violencia,23.0,21.1,24.9,21324
+controle,medo,Tem medo do marido (às vezes ou quase sempre),violencia,88.7,87.8,89.7,21218
+controle,medo_sempre,Tem medo do marido quase sempre,violencia,37.1,35.2,39.4,21218
+violência,emocional,Violência emocional,violencia,37.4,35.7,38.9,21304
+violência,fisica,Violência física,violencia,50.5,48.8,52.3,21324
+violência,fisica_grave,"Violência física grave (chutes, estrangulamento, arma)",violencia,17.8,16.4,19.1,21287
+violência,sexual,Violência sexual,violencia,7.4,6.5,8.4,21273
+violência,fisica_sexual,Violência física ou sexual,violencia,50.8,49.1,52.6,21324
+violência,qualquer,Qualquer violência do marido,violencia,55.5,53.6,57.5,21324
+violência,emocional_12m,"Violência emocional, últimos 12 meses",violencia,34.4,32.8,36.2,21324
+violência,fisica_sexual_12m,"Violência física ou sexual, últimos 12 meses",violencia,46.0,44.3,48.1,21324
+violência,pai_batia,O pai dela batia na mãe,violencia,38.5,37.1,40.1,21243
+depois da violência,lesao,"Teve lesão (machucado, queimadura, fratura)",violencia_fs,26.1,23.7,28.5,9955
+depois da violência,buscou_ajuda,Buscou ajuda de alguém,violencia_fs,21.2,18.9,23.3,9820
+depois da violência,contou,Contou para alguém,violencia_fs,20.0,17.6,23.0,7821
+trabalho e bens,trabalha,Trabalha atualmente,todas,11.7,10.2,13.4,29361
+trabalho e bens,trabalha_dinheiro,Trabalha e recebe em dinheiro,todas,7.9,6.6,9.3,29361
+trabalho e bens,casa,Tem casa (sozinha ou junto),todas,39.1,37.2,40.7,29399
+trabalho e bens,terra,Tem terra (sozinha ou junto),todas,25.4,23.8,27.0,29367
+normas,norma_sai sem avisar,Justifica bater se ela sai sem avisar,todas,66.9,65.4,68.3,29461
+normas,norma_descuida dos filhos,Justifica bater se ela descuida dos filhos,todas,48.4,46.7,50.1,29461
+normas,norma_discute com o marido,Justifica bater se ela discute com o marido,todas,59.2,57.1,61.1,29461
+normas,norma_recusa sexo,Justifica bater se ela recusa sexo,todas,33.4,32.0,34.7,29461
+normas,norma_queima a comida,Justifica bater se ela queima a comida,todas,18.2,16.8,19.7,29461
+normas,norma_alguma,Justifica bater em pelo menos uma situação,todas,80.2,78.9,81.4,29461
