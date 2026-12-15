@@ -129,17 +129,32 @@ Details in [data/README.md](data/README.md).
 ## Repository layout
 
 ```
+config/
+  receitas.csv      item recipes: which variables become each 0/1 or ordinal item, per survey and file
 data/               raw and processed microdata (ignored by Git, except data/README.md)
 docs/               context and references
 notebooks/
   00_browse_data_colab.ipynb   browse the raw and harmonized data in Google Colab
-  01_main.ipynb                main shared analysis notebook (saved from Colab)
+  01_main.ipynb                copy of 00 saved from Colab
+  01_etapa1_parto.ipynb        Stage 1: childbirth-care items from the recipes
+  qualidade_do_parto.ipynb     core model: childbirth-care items, IRT score and regression
+  02_casamento.ipynb           marriage axis (complementary)
+  03_educacao.ipynb            education axis (complementary)
+  arquivo/                     archived notebooks (IRT test for marriage, Stage 1 education)
+reports/            aggregated tables, figures and write-ups only, one folder per axis or stage
 scripts/
   setup_data.py     extracts the survey zips into data/raw/ and checks the files
   check_repo.py     fails if a notebook has saved outputs or a data file is committed (runs on GitHub)
+  check_etapa1.py   checks the childbirth and marriage items against verified prevalences
+  check_etapa1_educacao.py   same for the education items
 src/
   colab_data.py     get_zips() and extract() for Colab: Drive API, Drive mount or upload
   load.py           load_dhs(recode), load_mics6(file), load_mics4(file), with labels
   harmonize.py      one standardized women-level dataframe per survey
+  recipes.py        applies config/receitas.csv; writes data/processed/ (python -m src.recipes)
+  estimates.py      weighted percentages and ratios with cluster bootstrap
+  diagnostics.py    Stage 2 checks of a theme's items (prevalence, coherence, one dimension, order)
+  dhs_context.py    AfDHS 2015-only themes (decisions, control, violence, barriers, work)
+  edu_analysis.py   harmonized household roster for the education axis
 requirements.txt
 ```

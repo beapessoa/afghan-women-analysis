@@ -447,10 +447,10 @@ Results of Stages 1 and 2 of Marcus's pipeline ([docs/pipeline_plano.md](pipelin
 
 The marriage axis is **complementary** to the childbirth model, which is the main work. It now lives in **one notebook**, `notebooks/02_casamento.ipynb` (runs in about 30 seconds), with its report in `reports/casamento/casamento.md`:
 
-- **Part A, marriage across the three surveys:** young women's indicators (married before 18 and 15 among women 20–24, currently married at 15–17 and 15–19), married before 18 by urban/rural and wealth, and who is currently married in 2022 by area, wealth and education (Maria Clara's question).
+- **Part A, marriage across the three surveys:** young women's indicators (married before 18 and 15 among women 20–24, currently married at 15–17 and 15–19), married before 18 by urban/rural and wealth, and who is currently married in 2022 by area, wealth and education.
 - **Part B, the AfDHS 2015 portrait:** norms on wife-beating 2010 → 2015, who decides, barriers to health care, marital control, violence (types, by group, help-seeking), work and assets, marriage characteristics against all of these, and a correlation map.
 
-**Archived and removed.** The IRT test notebook moved to `notebooks/arquivo/etapa2_casamento_tri.ipynb` (its report stays in `reports/etapa2/`). The separate notebooks for young women, the AfDHS 2015 exploration and the marriage-timing models were merged or dropped; the last versions are in commit `bde5637` on branch `etapa1-casamento`, with `src/hazard.py` (person-period data, weighted Poisson rate regression, cluster bootstrap, weighted Kaplan-Meier).
+**Archived and removed.** The IRT test notebook moved to `notebooks/arquivo/etapa2_casamento_tri.ipynb` (its report stays in `reports/etapa2/`). The separate notebooks for young women, the AfDHS 2015 exploration and the marriage-timing models were merged or dropped; the last versions are in commit `bde5637` (in the history of `main`), with `src/hazard.py` (person-period data, weighted Poisson rate regression, cluster bootstrap, weighted Kaplan-Meier).
 
 **What the dropped analyses found** (MICS6, weighted, 95% cluster-bootstrap intervals). They stay out of the notebook because they add little to the axis, but the results hold:
 
@@ -469,6 +469,41 @@ The marriage axis is **complementary** to the childbirth model, which is the mai
 - Calendar dates: MICS6 months are Shamsi CMC with base 1200 (Sunbula 1400 = 2406, Hamal 1401 = 2413); interviews ran CMC 2419–2424. School-year questions WB9–WB12A are asked only of women up to 24 who ever attended school.
 
 **Possible bridge with the childbirth model:** marriage before 18 leads to early first births, so it could enter the childbirth model as a covariate. Permission to seek care and not wanting to go alone (51% and 70% in 2015) are the other direct bridge.
+
+### Update (three axes merged into main, December 15, 2026)
+
+**What is in `main`.** Three pull requests were merged in this order, each with a merge commit so every author keeps their commits:
+
+1. #2, Emyle: `notebooks/qualidade_do_parto.ipynb`, the **core model** (childbirth-care items → 2PL IRT score θ on one scale for 2010, 2015 and 2022 → regression of θ on the mother's profile, trained on 2010–2015 and tested on 2022). Care rises by about +0.73 SD from 2010 to 2022.
+2. #3, Marcus: `notebooks/03_educacao.ipynb`, the **education axis** (schooling by cohort and sex, attendance, and a difference-in-differences estimate of the secondary-school ban: −6.4 points for girls 13–18), with tables and figures in `reports/educacao/` and `src/edu_analysis.py` for the household roster.
+3. #1, Beatriz: `notebooks/02_casamento.ipynb`, the **marriage axis**, with `reports/casamento/`.
+
+All feature branches were deleted after the merge. Work now starts from a new branch off `main`.
+
+**Shared item recipes.** `config/receitas.csv` and `src/recipes.py` hold the recipes of all three themes. Each row has an `arquivo` column: `mulheres` (women's file) or `roster` (household members, used by education). A women's-file recipe can also read one roster variable written `hl.HL3`, joined by cluster, household and line number (used by "daughter-in-law of the head"). After `python -m src.recipes`, `scripts/check_etapa1.py` (childbirth and marriage) and `scripts/check_etapa1_educacao.py` must both print "Tudo certo".
+
+**Childbirth notebook: review points still open** (checked on December 15; only the `head()` cell was removed):
+
+- the "after the Taliban" test (section 32, conclusion 4) uses every MICS6 mother, but 3,456 of about 12,000 (29%) gave birth before August 2021: restrict it to births from CMC 2406 or call them "2022 mothers";
+- the bootstrap uses a coarser model (21 grid points, B = 60) than the estimate (41 points), so the interval sits below the estimate (2022: 0.73, interval 0.64–0.76). Use 41 points and B ≈ 200;
+- "slower 2010–15 (0.05/yr), faster after (0.07/yr)" sits next to "no evidence of a departure from the trend": soften the first;
+- `RODAR_PYMC = True` by default installs PyMC and slows Run All;
+- nothing is saved to `reports/`, so tables and figures vanish when nbstripout strips outputs: save the aggregates to `reports/parto/`;
+- the file name has no number (suggest `01_qualidade_do_parto.ipynb`); the section 31 coefficients use only the 80% training set.
+
+**Browse notebooks.** `01_main.ipynb` is a Colab copy of `00_browse_data_colab.ipynb`: same cells, plus an "Open in Colab" badge with a wrong path (the file is in `notebooks/`) and a cell ending in a bare `df`, which would show individual rows if saved from Colab with outputs. Recommendation: keep `00_browse_data_colab.ipynb` and delete `01_main.ipynb`.
+
+**Open decision (Marcus):** five descriptive education items (`edu_frequentou`, `edu_6anos`, `edu_9anos`, `edu_12anos`, `edu_secundario`) still go to `respostas.parquet` with `ancora=nao`. Education is not planned for IRT, so they can stay or be dropped.
+
+**Pandemic (caveat for every axis that uses MICS6 recall questions).** AfDHS 2015 and MICS4 are before COVID-19, and MICS6 fieldwork (October 2022 – February 2023) came after its worst phase. But MICS6 questions look back:
+
+- childbirth: last birth in the two years before the interview, September 2020 – February 2023, which covers COVID waves in late 2020 and mid-2021, the takeover (August 2021) and the cut in health aid in late 2021. By birth quarter, births with a skilled attendant were 62–69% before the takeover and 65–71% after; the spread before is about as large as the change, so a small "after" gain may be recovery from the pandemic as much as anything else;
+- marriage: the calendar year August 2020 – August 2021 is low at both ages, and the rise at 18–19 after August 2021 may include weddings postponed during the pandemic;
+- education: schools were closed for over 7 months in 2020–2021, so school year 1400 was already disrupted (the education summary notes this).
+
+With a single survey after 2021, the effects of the pandemic, the change of regime and the aid cut cannot be separated. Comparisons over long periods (for example marriage before 18 among women 20–24, whose marriages happened in 2012–2020) are barely affected.
+
+**Final notebook (proposal).** Each axis keeps its full notebook and saves aggregated tables (CSV) and figures (PNG) to `reports/<axis>/` with stable names. The final notebook reads only those files and tells the story: childbirth first (core), then marriage and education. It needs no microdata, runs in seconds and avoids clashing variable names between notebooks. For this to work, agree on: the same chart style; "after the Taliban" = births or events from September 2021 (MICS6 CMC 2406); survey weights always; 95% intervals by cluster bootstrap; one summary sentence per axis.
 
 ## 13. Timeline (13 days)
 
@@ -500,6 +535,7 @@ The marriage axis is **complementary** to the childbirth model, which is the mai
 - Projections (*Lancet*, UN Women, UNESCO) are conditional scenarios, not facts.
 - Surveys conducted under the Taliban may carry social desirability and coverage bias.
 - There is no public individual-level microdata after MICS 2022–23.
+- MICS6 childbirth, marriage and school-year questions cover 2020–2022, a period with the COVID-19 pandemic, the change of regime and the aid cut; one survey cannot separate them (see the update of December 15, 2026 in section 12).
 
 ## 16. Sources
 
