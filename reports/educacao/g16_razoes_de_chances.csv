@@ -1,0 +1,10 @@
+termo,rotulo,or_antes,ic_inf_antes,ic_sup_antes,or_2022,ic_inf_2022,ic_sup_2022,razao_2022_antes,variacao_rel_pct
+menina,"Menina (base, 7-12 anos)",0.39,0.37,0.42,0.53,0.5,0.58,1.37,37.17
+menina_13mais,Menina × 13-18 anos (veto),0.65,0.59,0.72,0.29,0.26,0.32,0.45,-54.89
+faixa_13mais,Idade 13-18 (meninos vs. 7-12),0.72,0.67,0.79,0.67,0.63,0.73,0.93,-7.25
+rel_conjuge_nora,Esposa/nora do chefe (vs. demais),0.09,0.07,0.13,0.18,0.12,0.3,1.86,86.46
+mulher_adulta_esc,Mulher adulta (20+) escolarizada na casa,2.04,1.88,2.19,1.68,1.52,1.84,0.83,-17.41
+chefe_esc,Chefe escolarizado (primário+),1.74,1.66,1.85,1.59,1.47,1.72,0.91,-8.75
+chefe_mulher,Domicílio chefiado por mulher,1.49,1.05,2.07,1.41,1.21,1.6,0.95,-5.45
+urban,Urbano (vs. rural),1.99,1.78,2.33,1.15,1.01,1.31,0.58,-42.24
+wealth_q,Quintil de riqueza (+1 quintil),1.31,1.25,1.36,1.39,1.33,1.46,1.07,6.63
