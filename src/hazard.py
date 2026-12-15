@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import PoissonRegressor
 
 NEVER = 10**9  # "marriage month" for never-married women
 
@@ -56,10 +55,23 @@ def design(pp: pd.DataFrame, numeric: list[str], categorical: dict[str, str],
     return X
 
 
-def _fit(X: np.ndarray, rate: np.ndarray, weight: np.ndarray) -> np.ndarray:
-    model = PoissonRegressor(alpha=0.0, max_iter=3000, tol=1e-8)
-    model.fit(X, rate, sample_weight=weight)
-    return np.r_[model.intercept_, model.coef_]
+def _fit(X: np.ndarray, rate: np.ndarray, weight: np.ndarray, start: np.ndarray | None = None,
+         max_iter: int = 50, tol: float = 1e-9) -> np.ndarray:
+    """Weighted Poisson regression by Newton-Raphson (IRLS) with an intercept. Same estimates as
+    an unpenalized PoissonRegressor, much faster; `start` warm-starts the bootstrap fits."""
+    Xc = np.column_stack([np.ones(len(X)), X])
+    b = np.zeros(Xc.shape[1]) if start is None else start.copy()
+    if start is None:
+        b[0] = np.log(np.average(rate, weights=weight))
+    for _ in range(max_iter):
+        mu = np.exp(np.clip(Xc @ b, -50, 50))
+        grad = Xc.T @ (weight * (rate - mu))
+        hess = (Xc * (weight * mu)[:, None]).T @ Xc
+        step = np.linalg.lstsq(hess + 1e-10 * np.eye(len(b)), grad, rcond=None)[0]
+        b += step
+        if np.max(np.abs(step)) < tol:
+            break
+    return b
 
 
 def rate_model(pp: pd.DataFrame, X: pd.DataFrame, weight: str, cluster: str, strata: str | None,
@@ -74,16 +86,16 @@ def rate_model(pp: pd.DataFrame, X: pd.DataFrame, weight: str, cluster: str, str
     rng = np.random.default_rng(seed)
     cl = pp[cluster].to_numpy()
     st = pp[strata].to_numpy() if strata else np.zeros(len(pp))
-    units = pd.DataFrame({"st": st, "cl": cl}).drop_duplicates()
+    unit = pd.MultiIndex.from_arrays([st, cl])
+    codes, uniq = pd.factorize(unit)  # one code per cluster (within stratum)
+    strata_of = pd.factorize(uniq.get_level_values(0))[0]
+    by_stratum = [np.flatnonzero(strata_of == s) for s in range(strata_of.max() + 1)]
     boots = []
     for _ in range(n_boot):
-        mult = {}
-        for _, g in units.groupby("st"):
-            draw = rng.choice(g["cl"].to_numpy(), size=len(g), replace=True)
-            for c, k in zip(*np.unique(draw, return_counts=True)):
-                mult[(g["st"].iat[0], c)] = k
-        w_mult = np.array([mult.get(key, 0) for key in zip(st, cl)])
-        boots.append(_fit(Xv, rate, base_w * w_mult))
+        mult = np.zeros(len(uniq))
+        for units in by_stratum:  # draw clusters with replacement within each stratum
+            np.add.at(mult, rng.choice(units, size=len(units), replace=True), 1)
+        boots.append(_fit(Xv, rate, base_w * mult[codes], start=coef))
     boots = np.array(boots)
     names = ["(base, por mês)"] + list(X.columns)
     lo, hi = np.percentile(boots, [2.5, 97.5], axis=0)
