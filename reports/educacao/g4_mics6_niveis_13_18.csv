@@ -1,11 +1,11 @@
-pesquisa,grupo,sexo,nivel_1401,n_nao_ponderado,n_no_nivel,n_menor_25,%_ponderado,ic_inf,ic_sup,pct_entre_frequentam,ic_inf_entre_frequentam,ic_sup_entre_frequentam,pct_nas_6_excecoes
-MICS6 2022-23,Meninas|Primário (1ª–6ª),Meninas,Primário (1ª–6ª),15147,1035,False,7.19,6.46,7.84,50.3,46.72,53.13,23.3
-MICS6 2022-23,Meninas|Secundário inferior (7ª–9ª),Meninas,Secundário inferior (7ª–9ª),15147,536,False,4.04,3.55,4.53,28.25,25.68,31.11,70.3
-MICS6 2022-23,Meninas|Secundário superior (10ª–12ª),Meninas,Secundário superior (10ª–12ª),15147,332,False,2.58,2.16,2.98,18.03,15.87,20.32,67.9
-MICS6 2022-23,Meninas|Ensino islâmico formal,Meninas,Ensino islâmico formal,15147,84,False,0.37,0.25,0.47,2.62,1.79,3.32,8.6
-MICS6 2022-23,Meninas|Superior / outro,Meninas,Superior / outro,15147,18,False,0.12,0.05,0.19,0.81,0.35,1.36,16.4
-MICS6 2022-23,Meninos|Primário (1ª–6ª),Meninos,Primário (1ª–6ª),14543,1883,False,13.43,12.51,14.34,29.61,27.65,31.66,18.8
-MICS6 2022-23,Meninos|Secundário inferior (7ª–9ª),Meninos,Secundário inferior (7ª–9ª),14543,2639,False,18.12,17.02,19.12,39.94,38.27,41.65,18.0
-MICS6 2022-23,Meninos|Secundário superior (10ª–12ª),Meninos,Secundário superior (10ª–12ª),14543,1657,False,11.89,10.84,13.0,26.2,24.11,28.1,17.0
-MICS6 2022-23,Meninos|Ensino islâmico formal,Meninos,Ensino islâmico formal,14543,244,False,1.61,1.22,1.96,3.55,2.68,4.34,1.3
-MICS6 2022-23,Meninos|Superior / outro,Meninos,Superior / outro,14543,44,False,0.32,0.2,0.43,0.7,0.44,0.94,3.1
+sexo,nivel_1401,n_nao_ponderado,pct,ic_inf,ic_sup,pct_entre_frequentam,pct_nas_6_excecoes
+Meninas,Primário (1ª-6ª),15147,7.19,6.46,7.84,50.3,23.25
+Meninas,Secundário inferior (7ª-9ª),15147,4.04,3.55,4.53,28.25,70.32
+Meninas,Secundário superior (10ª-12ª),15147,2.58,2.16,2.98,18.03,67.95
+Meninas,Ensino islâmico formal,15147,0.37,0.25,0.47,2.62,8.65
+Meninas,Superior / outro,15147,0.12,0.05,0.19,0.81,16.35
+Meninos,Primário (1ª-6ª),14543,13.43,12.51,14.34,29.61,18.81
+Meninos,Secundário inferior (7ª-9ª),14543,18.12,17.02,19.12,39.94,18.0
+Meninos,Secundário superior (10ª-12ª),14543,11.89,10.84,13.0,26.2,16.97
+Meninos,Ensino islâmico formal,14543,1.61,1.22,1.96,3.55,1.33
+Meninos,Superior / outro,14543,0.32,0.2,0.43,0.7,3.1

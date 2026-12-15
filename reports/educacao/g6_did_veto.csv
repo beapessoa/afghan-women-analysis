@@ -1,15 +1,15 @@
-pesquisa,grupo,especificacao,especificacao_rotulo,componente,n_nao_ponderado,n_menor_25,%_ponderado,ic_inf,ic_sup,ep_wls_cluster
-MICS6 2022-23,meninos_13_18|Δ Meninas 13–18 (1401−1400),meninos_13_18,Controle: Meninos 13–18,Δ Meninas 13–18 (1401−1400),15147,False,-9.69,-11.12,-8.69,
-MICS6 2022-23,meninos_13_18|Δ Meninos 13–18 (1401−1400),meninos_13_18,Controle: Meninos 13–18,Δ Meninos 13–18 (1401−1400),14543,False,-3.71,-4.54,-2.83,
-MICS6 2022-23,meninos_13_18|DiD MICS6 (Tratadas − Controle),meninos_13_18,Controle: Meninos 13–18,DiD MICS6 (Tratadas − Controle),29690,False,-5.98,-7.24,-4.85,0.94
-MICS4 2010-11,meninos_13_18|Δ Meninas 13–18 (Placebo),meninos_13_18,Controle: Meninos 13–18,Δ Meninas 13–18 (Placebo),7937,False,-0.76,-1.03,-0.52,
-MICS4 2010-11,meninos_13_18|Δ Meninos 13–18 (Placebo),meninos_13_18,Controle: Meninos 13–18,Δ Meninos 13–18 (Placebo),8310,False,-1.2,-1.59,-0.84,
-MICS4 2010-11,meninos_13_18|DiD MICS4 Placebo (Tratadas − Controle),meninos_13_18,Controle: Meninos 13–18,DiD MICS4 Placebo (Tratadas − Controle),16247,False,0.43,-0.0,0.82,0.24
-MICS6 − MICS4,meninos_13_18|DDD: Efeito líquido do veto (MICS6 − Placebo),meninos_13_18,Controle: Meninos 13–18,DDD: Efeito líquido do veto (MICS6 − Placebo),45937,False,-6.42,-7.74,-5.08,0.97
-MICS6 2022-23,meninas_7_12|Δ Meninas 13–18 (1401−1400),meninas_7_12,Controle: Meninas 7–12,Δ Meninas 13–18 (1401−1400),15147,False,-9.69,-11.12,-8.69,
-MICS6 2022-23,meninas_7_12|Δ Meninas 7–12 (1401−1400),meninas_7_12,Controle: Meninas 7–12,Δ Meninas 7–12 (1401−1400),18303,False,7.55,6.59,8.54,
-MICS6 2022-23,meninas_7_12|DiD MICS6 (Tratadas − Controle),meninas_7_12,Controle: Meninas 7–12,DiD MICS6 (Tratadas − Controle),33450,False,-17.24,-18.71,-15.95,0.97
-MICS4 2010-11,meninas_7_12|Δ Meninas 13–18 (Placebo),meninas_7_12,Controle: Meninas 7–12,Δ Meninas 13–18 (Placebo),7937,False,-0.76,-1.03,-0.52,
-MICS4 2010-11,meninas_7_12|Δ Meninas 7–12 (Placebo),meninas_7_12,Controle: Meninas 7–12,Δ Meninas 7–12 (Placebo),8922,False,3.93,3.3,4.5,
-MICS4 2010-11,meninas_7_12|DiD MICS4 Placebo (Tratadas − Controle),meninas_7_12,Controle: Meninas 7–12,DiD MICS4 Placebo (Tratadas − Controle),16859,False,-4.69,-5.42,-4.12,0.38
-MICS6 − MICS4,meninas_7_12|DDD: Efeito líquido do veto (MICS6 − Placebo),meninas_7_12,Controle: Meninas 7–12,DDD: Efeito líquido do veto (MICS6 − Placebo),50309,False,-12.55,-14.14,-11.14,1.04
+controle,pesquisa,componente,n_nao_ponderado,pct,ic_inf,ic_sup
+Meninos 13-18,MICS6 2022-23,Δ meninas 13-18,15147.0,-9.69,-11.12,-8.69
+Meninos 13-18,MICS6 2022-23,Δ meninos 13-18,14543.0,-3.71,-4.54,-2.83
+Meninos 13-18,MICS6 2022-23,diferença (meninas − controle),29690.0,-5.98,-7.24,-4.85
+Meninos 13-18,MICS4 2010-11,Δ meninas 13-18,7937.0,-0.76,-1.03,-0.52
+Meninos 13-18,MICS4 2010-11,Δ meninos 13-18,8310.0,-1.2,-1.59,-0.84
+Meninos 13-18,MICS4 2010-11,diferença (meninas − controle),16247.0,0.43,-0.0,0.82
+Meninos 13-18,MICS6 − MICS4,efeito do veto,,-6.42,-7.74,-5.08
+Meninas 7-12,MICS6 2022-23,Δ meninas 13-18,15147.0,-9.69,-11.12,-8.69
+Meninas 7-12,MICS6 2022-23,Δ meninas 7-12,18303.0,7.55,6.59,8.54
+Meninas 7-12,MICS6 2022-23,diferença (meninas − controle),33450.0,-17.24,-18.71,-15.95
+Meninas 7-12,MICS4 2010-11,Δ meninas 13-18,7937.0,-0.76,-1.03,-0.52
+Meninas 7-12,MICS4 2010-11,Δ meninas 7-12,8922.0,3.93,3.3,4.5
+Meninas 7-12,MICS4 2010-11,diferença (meninas − controle),16859.0,-4.69,-5.42,-4.12
+Meninas 7-12,MICS6 − MICS4,efeito do veto,,-12.55,-14.14,-11.14

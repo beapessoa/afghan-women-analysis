@@ -1,117 +1,117 @@
-pesquisa,grupo,indicador,indicador_rotulo,sexo,coorte,coorte_inicio,coorte_completa,n_nao_ponderado,n_menor_25,%_ponderado,ic_inf,ic_sup
-MICS4 2010-11,ja_frequentou|Mulheres|1950-1954,ja_frequentou,Já frequentou escola (primário+),Mulheres,1950-1954,1950,True,753,False,2.37,1.35,3.48
-MICS4 2010-11,ja_frequentou|Homens|1950-1954,ja_frequentou,Já frequentou escola (primário+),Homens,1950-1954,1950,True,1323,False,24.8,21.74,28.24
-MICS4 2010-11,ja_frequentou|Mulheres|1955-1959,ja_frequentou,Já frequentou escola (primário+),Mulheres,1955-1959,1955,True,1090,False,4.63,3.34,6.04
-MICS4 2010-11,ja_frequentou|Homens|1955-1959,ja_frequentou,Já frequentou escola (primário+),Homens,1955-1959,1955,True,1017,False,29.87,26.51,33.01
-MICS4 2010-11,ja_frequentou|Mulheres|1960-1964,ja_frequentou,Já frequentou escola (primário+),Mulheres,1960-1964,1960,True,1744,False,5.71,4.48,6.7
-MICS4 2010-11,ja_frequentou|Homens|1960-1964,ja_frequentou,Já frequentou escola (primário+),Homens,1960-1964,1960,True,1562,False,30.79,27.25,33.0
-MICS4 2010-11,ja_frequentou|Mulheres|1965-1969,ja_frequentou,Já frequentou escola (primário+),Mulheres,1965-1969,1965,True,1482,False,7.64,5.92,9.1
-MICS4 2010-11,ja_frequentou|Homens|1965-1969,ja_frequentou,Já frequentou escola (primário+),Homens,1965-1969,1965,True,1583,False,34.74,31.39,37.66
-MICS4 2010-11,ja_frequentou|Mulheres|1970-1974,ja_frequentou,Já frequentou escola (primário+),Mulheres,1970-1974,1970,True,2285,False,8.5,7.15,9.72
-MICS4 2010-11,ja_frequentou|Homens|1970-1974,ja_frequentou,Já frequentou escola (primário+),Homens,1970-1974,1970,True,2311,False,32.7,30.38,35.11
-MICS4 2010-11,ja_frequentou|Mulheres|1975-1979,ja_frequentou,Já frequentou escola (primário+),Mulheres,1975-1979,1975,True,2319,False,7.97,6.49,9.36
-MICS4 2010-11,ja_frequentou|Homens|1975-1979,ja_frequentou,Já frequentou escola (primário+),Homens,1975-1979,1975,True,2340,False,36.08,33.07,39.04
-MICS4 2010-11,ja_frequentou|Mulheres|1980-1984,ja_frequentou,Já frequentou escola (primário+),Mulheres,1980-1984,1980,True,3411,False,10.54,9.06,12.0
-MICS4 2010-11,ja_frequentou|Homens|1980-1984,ja_frequentou,Já frequentou escola (primário+),Homens,1980-1984,1980,True,3482,False,38.97,36.14,41.85
-MICS4 2010-11,ja_frequentou|Mulheres|1985-1989,ja_frequentou,Já frequentou escola (primário+),Mulheres,1985-1989,1985,True,4112,False,15.52,13.86,17.31
-MICS4 2010-11,ja_frequentou|Homens|1985-1989,ja_frequentou,Já frequentou escola (primário+),Homens,1985-1989,1985,True,4311,False,48.8,45.42,52.22
-MICS4 2010-11,ja_frequentou|Mulheres|1990-1994,ja_frequentou,Já frequentou escola (primário+),Mulheres,1990-1994,1990,False,2061,False,19.28,17.29,21.75
-MICS4 2010-11,ja_frequentou|Homens|1990-1994,ja_frequentou,Já frequentou escola (primário+),Homens,1990-1994,1990,False,2076,False,52.08,48.37,54.92
-MICS4 2010-11,seis_anos_mais|Mulheres|1950-1954,seis_anos_mais,6+ anos de estudo completos,Mulheres,1950-1954,1950,True,753,False,1.46,0.73,2.43
-MICS4 2010-11,seis_anos_mais|Homens|1950-1954,seis_anos_mais,6+ anos de estudo completos,Homens,1950-1954,1950,True,1323,False,19.49,16.51,23.02
-MICS4 2010-11,seis_anos_mais|Mulheres|1955-1959,seis_anos_mais,6+ anos de estudo completos,Mulheres,1955-1959,1955,True,1090,False,2.82,2.02,4.01
-MICS4 2010-11,seis_anos_mais|Homens|1955-1959,seis_anos_mais,6+ anos de estudo completos,Homens,1955-1959,1955,True,1017,False,25.03,22.07,28.08
-MICS4 2010-11,seis_anos_mais|Mulheres|1960-1964,seis_anos_mais,6+ anos de estudo completos,Mulheres,1960-1964,1960,True,1744,False,3.89,2.8,4.76
-MICS4 2010-11,seis_anos_mais|Homens|1960-1964,seis_anos_mais,6+ anos de estudo completos,Homens,1960-1964,1960,True,1561,False,25.0,21.92,27.33
-MICS4 2010-11,seis_anos_mais|Mulheres|1965-1969,seis_anos_mais,6+ anos de estudo completos,Mulheres,1965-1969,1965,True,1482,False,6.04,4.59,7.45
-MICS4 2010-11,seis_anos_mais|Homens|1965-1969,seis_anos_mais,6+ anos de estudo completos,Homens,1965-1969,1965,True,1582,False,27.7,24.69,30.69
-MICS4 2010-11,seis_anos_mais|Mulheres|1970-1974,seis_anos_mais,6+ anos de estudo completos,Mulheres,1970-1974,1970,True,2285,False,5.84,4.87,6.83
-MICS4 2010-11,seis_anos_mais|Homens|1970-1974,seis_anos_mais,6+ anos de estudo completos,Homens,1970-1974,1970,True,2310,False,25.08,23.03,27.2
-MICS4 2010-11,seis_anos_mais|Mulheres|1975-1979,seis_anos_mais,6+ anos de estudo completos,Mulheres,1975-1979,1975,True,2319,False,5.74,4.56,6.92
-MICS4 2010-11,seis_anos_mais|Homens|1975-1979,seis_anos_mais,6+ anos de estudo completos,Homens,1975-1979,1975,True,2339,False,27.11,24.33,29.67
-MICS4 2010-11,seis_anos_mais|Mulheres|1980-1984,seis_anos_mais,6+ anos de estudo completos,Mulheres,1980-1984,1980,True,3411,False,7.04,5.86,8.14
-MICS4 2010-11,seis_anos_mais|Homens|1980-1984,seis_anos_mais,6+ anos de estudo completos,Homens,1980-1984,1980,True,3479,False,30.66,27.7,33.53
-MICS4 2010-11,seis_anos_mais|Mulheres|1985-1989,seis_anos_mais,6+ anos de estudo completos,Mulheres,1985-1989,1985,True,4112,False,11.18,9.86,12.73
-MICS4 2010-11,seis_anos_mais|Homens|1985-1989,seis_anos_mais,6+ anos de estudo completos,Homens,1985-1989,1985,True,4310,False,40.18,37.29,42.83
-MICS4 2010-11,seis_anos_mais|Mulheres|1990-1994,seis_anos_mais,6+ anos de estudo completos,Mulheres,1990-1994,1990,False,2061,False,14.06,12.49,16.07
-MICS4 2010-11,seis_anos_mais|Homens|1990-1994,seis_anos_mais,6+ anos de estudo completos,Homens,1990-1994,1990,False,2076,False,44.29,40.62,47.43
-AfDHS 2015,ja_frequentou|Mulheres|1950-1954,ja_frequentou,Já frequentou escola (primário+),Mulheres,1950-1954,1950,True,963,False,3.72,1.89,6.16
-AfDHS 2015,ja_frequentou|Homens|1950-1954,ja_frequentou,Já frequentou escola (primário+),Homens,1950-1954,1950,True,1441,False,28.07,23.69,32.91
-AfDHS 2015,ja_frequentou|Mulheres|1955-1959,ja_frequentou,Já frequentou escola (primário+),Mulheres,1955-1959,1955,True,1912,False,3.8,1.99,6.03
-AfDHS 2015,ja_frequentou|Homens|1955-1959,ja_frequentou,Já frequentou escola (primário+),Homens,1955-1959,1955,True,2362,False,30.06,27.16,32.96
-AfDHS 2015,ja_frequentou|Mulheres|1960-1964,ja_frequentou,Já frequentou escola (primário+),Mulheres,1960-1964,1960,True,2802,False,5.74,4.04,7.96
-AfDHS 2015,ja_frequentou|Homens|1960-1964,ja_frequentou,Já frequentou escola (primário+),Homens,1960-1964,1960,True,2252,False,35.25,32.27,38.44
-AfDHS 2015,ja_frequentou|Mulheres|1965-1969,ja_frequentou,Já frequentou escola (primário+),Mulheres,1965-1969,1965,True,2906,False,8.87,6.56,11.84
-AfDHS 2015,ja_frequentou|Homens|1965-1969,ja_frequentou,Já frequentou escola (primário+),Homens,1965-1969,1965,True,2896,False,41.1,38.23,44.57
-AfDHS 2015,ja_frequentou|Mulheres|1970-1974,ja_frequentou,Já frequentou escola (primário+),Mulheres,1970-1974,1970,True,2861,False,9.68,7.86,11.91
-AfDHS 2015,ja_frequentou|Homens|1970-1974,ja_frequentou,Já frequentou escola (primário+),Homens,1970-1974,1970,True,3035,False,38.65,35.94,41.52
-AfDHS 2015,ja_frequentou|Mulheres|1975-1979,ja_frequentou,Já frequentou escola (primário+),Mulheres,1975-1979,1975,True,4446,False,10.02,8.83,11.44
-AfDHS 2015,ja_frequentou|Homens|1975-1979,ja_frequentou,Já frequentou escola (primário+),Homens,1975-1979,1975,True,4388,False,43.83,41.8,46.69
-AfDHS 2015,ja_frequentou|Mulheres|1980-1984,ja_frequentou,Já frequentou escola (primário+),Mulheres,1980-1984,1980,True,4194,False,12.47,10.57,14.39
-AfDHS 2015,ja_frequentou|Homens|1980-1984,ja_frequentou,Já frequentou escola (primário+),Homens,1980-1984,1980,True,4455,False,46.16,42.99,50.28
-AfDHS 2015,ja_frequentou|Mulheres|1985-1989,ja_frequentou,Já frequentou escola (primário+),Mulheres,1985-1989,1985,True,7051,False,15.51,13.87,17.52
-AfDHS 2015,ja_frequentou|Homens|1985-1989,ja_frequentou,Já frequentou escola (primário+),Homens,1985-1989,1985,True,7218,False,52.81,50.57,55.68
-AfDHS 2015,ja_frequentou|Mulheres|1990-1994,ja_frequentou,Já frequentou escola (primário+),Mulheres,1990-1994,1990,True,8725,False,29.9,27.29,33.13
-AfDHS 2015,ja_frequentou|Homens|1990-1994,ja_frequentou,Já frequentou escola (primário+),Homens,1990-1994,1990,True,8583,False,67.59,64.82,70.56
-AfDHS 2015,ja_frequentou|Mulheres|1995-1999,ja_frequentou,Já frequentou escola (primário+),Mulheres,1995-1999,1995,False,3342,False,38.23,33.19,43.8
-AfDHS 2015,ja_frequentou|Homens|1995-1999,ja_frequentou,Já frequentou escola (primário+),Homens,1995-1999,1995,False,3132,False,69.54,66.72,72.83
-AfDHS 2015,seis_anos_mais|Mulheres|1950-1954,seis_anos_mais,6+ anos de estudo completos,Mulheres,1950-1954,1950,True,963,False,2.7,0.94,5.04
-AfDHS 2015,seis_anos_mais|Homens|1950-1954,seis_anos_mais,6+ anos de estudo completos,Homens,1950-1954,1950,True,1441,False,21.13,17.86,24.6
-AfDHS 2015,seis_anos_mais|Mulheres|1955-1959,seis_anos_mais,6+ anos de estudo completos,Mulheres,1955-1959,1955,True,1912,False,1.69,0.85,2.69
-AfDHS 2015,seis_anos_mais|Homens|1955-1959,seis_anos_mais,6+ anos de estudo completos,Homens,1955-1959,1955,True,2362,False,24.07,21.35,26.84
-AfDHS 2015,seis_anos_mais|Mulheres|1960-1964,seis_anos_mais,6+ anos de estudo completos,Mulheres,1960-1964,1960,True,2802,False,3.28,2.26,4.74
-AfDHS 2015,seis_anos_mais|Homens|1960-1964,seis_anos_mais,6+ anos de estudo completos,Homens,1960-1964,1960,True,2252,False,27.52,24.58,30.89
-AfDHS 2015,seis_anos_mais|Mulheres|1965-1969,seis_anos_mais,6+ anos de estudo completos,Mulheres,1965-1969,1965,True,2906,False,5.29,3.63,6.89
-AfDHS 2015,seis_anos_mais|Homens|1965-1969,seis_anos_mais,6+ anos de estudo completos,Homens,1965-1969,1965,True,2896,False,27.85,25.61,30.38
-AfDHS 2015,seis_anos_mais|Mulheres|1970-1974,seis_anos_mais,6+ anos de estudo completos,Mulheres,1970-1974,1970,True,2861,False,4.94,3.65,6.54
-AfDHS 2015,seis_anos_mais|Homens|1970-1974,seis_anos_mais,6+ anos de estudo completos,Homens,1970-1974,1970,True,3035,False,26.44,23.91,29.57
-AfDHS 2015,seis_anos_mais|Mulheres|1975-1979,seis_anos_mais,6+ anos de estudo completos,Mulheres,1975-1979,1975,True,4446,False,6.38,5.39,7.55
-AfDHS 2015,seis_anos_mais|Homens|1975-1979,seis_anos_mais,6+ anos de estudo completos,Homens,1975-1979,1975,True,4388,False,33.48,31.36,36.45
-AfDHS 2015,seis_anos_mais|Mulheres|1980-1984,seis_anos_mais,6+ anos de estudo completos,Mulheres,1980-1984,1980,True,4194,False,7.82,6.45,9.17
-AfDHS 2015,seis_anos_mais|Homens|1980-1984,seis_anos_mais,6+ anos de estudo completos,Homens,1980-1984,1980,True,4455,False,34.13,31.77,37.46
-AfDHS 2015,seis_anos_mais|Mulheres|1985-1989,seis_anos_mais,6+ anos de estudo completos,Mulheres,1985-1989,1985,True,7051,False,10.28,8.82,11.63
-AfDHS 2015,seis_anos_mais|Homens|1985-1989,seis_anos_mais,6+ anos de estudo completos,Homens,1985-1989,1985,True,7218,False,41.6,39.23,44.13
-AfDHS 2015,seis_anos_mais|Mulheres|1990-1994,seis_anos_mais,6+ anos de estudo completos,Mulheres,1990-1994,1990,True,8725,False,22.94,20.72,26.05
-AfDHS 2015,seis_anos_mais|Homens|1990-1994,seis_anos_mais,6+ anos de estudo completos,Homens,1990-1994,1990,True,8583,False,56.63,53.89,59.16
-AfDHS 2015,seis_anos_mais|Mulheres|1995-1999,seis_anos_mais,6+ anos de estudo completos,Mulheres,1995-1999,1995,False,3342,False,30.68,25.86,36.63
-AfDHS 2015,seis_anos_mais|Homens|1995-1999,seis_anos_mais,6+ anos de estudo completos,Homens,1995-1999,1995,False,3132,False,61.0,58.12,64.19
-MICS6 2022-23,ja_frequentou|Mulheres|1950-1954,ja_frequentou,Já frequentou escola (primário+),Mulheres,1950-1954,1950,True,820,False,1.07,0.29,2.32
-MICS6 2022-23,ja_frequentou|Homens|1950-1954,ja_frequentou,Já frequentou escola (primário+),Homens,1950-1954,1950,True,1360,False,22.38,19.12,25.17
-MICS6 2022-23,ja_frequentou|Mulheres|1955-1959,ja_frequentou,Já frequentou escola (primário+),Mulheres,1955-1959,1955,True,1029,False,3.25,1.78,5.21
-MICS6 2022-23,ja_frequentou|Homens|1955-1959,ja_frequentou,Já frequentou escola (primário+),Homens,1955-1959,1955,True,1210,False,35.16,30.41,39.25
-MICS6 2022-23,ja_frequentou|Mulheres|1960-1964,ja_frequentou,Já frequentou escola (primário+),Mulheres,1960-1964,1960,True,1801,False,5.21,3.31,6.72
-MICS6 2022-23,ja_frequentou|Homens|1960-1964,ja_frequentou,Já frequentou escola (primário+),Homens,1960-1964,1960,True,2034,False,29.95,27.06,33.0
-MICS6 2022-23,ja_frequentou|Mulheres|1965-1969,ja_frequentou,Já frequentou escola (primário+),Mulheres,1965-1969,1965,True,2193,False,5.53,3.56,7.84
-MICS6 2022-23,ja_frequentou|Homens|1965-1969,ja_frequentou,Já frequentou escola (primário+),Homens,1965-1969,1965,True,1937,False,32.97,29.95,35.9
-MICS6 2022-23,ja_frequentou|Mulheres|1970-1974,ja_frequentou,Já frequentou escola (primário+),Mulheres,1970-1974,1970,True,3375,False,5.75,4.54,7.07
-MICS6 2022-23,ja_frequentou|Homens|1970-1974,ja_frequentou,Já frequentou escola (primário+),Homens,1970-1974,1970,True,2668,False,28.94,26.38,31.45
-MICS6 2022-23,ja_frequentou|Mulheres|1975-1979,ja_frequentou,Já frequentou escola (primário+),Mulheres,1975-1979,1975,True,2762,False,8.3,6.61,9.65
-MICS6 2022-23,ja_frequentou|Homens|1975-1979,ja_frequentou,Já frequentou escola (primário+),Homens,1975-1979,1975,True,2479,False,34.57,31.44,37.52
-MICS6 2022-23,ja_frequentou|Mulheres|1980-1984,ja_frequentou,Já frequentou escola (primário+),Mulheres,1980-1984,1980,True,3666,False,9.05,7.46,10.59
-MICS6 2022-23,ja_frequentou|Homens|1980-1984,ja_frequentou,Já frequentou escola (primário+),Homens,1980-1984,1980,True,3580,False,35.8,33.34,37.92
-MICS6 2022-23,ja_frequentou|Mulheres|1985-1989,ja_frequentou,Já frequentou escola (primário+),Mulheres,1985-1989,1985,True,4299,False,11.08,9.4,12.43
-MICS6 2022-23,ja_frequentou|Homens|1985-1989,ja_frequentou,Já frequentou escola (primário+),Homens,1985-1989,1985,True,4185,False,45.2,42.85,47.66
-MICS6 2022-23,ja_frequentou|Mulheres|1990-1994,ja_frequentou,Já frequentou escola (primário+),Mulheres,1990-1994,1990,True,6004,False,23.77,21.69,25.75
-MICS6 2022-23,ja_frequentou|Homens|1990-1994,ja_frequentou,Já frequentou escola (primário+),Homens,1990-1994,1990,True,5560,False,55.26,53.15,57.45
-MICS6 2022-23,ja_frequentou|Mulheres|1995-1999,ja_frequentou,Já frequentou escola (primário+),Mulheres,1995-1999,1995,True,8073,False,38.52,36.29,40.62
-MICS6 2022-23,ja_frequentou|Homens|1995-1999,ja_frequentou,Já frequentou escola (primário+),Homens,1995-1999,1995,True,6963,False,63.67,61.84,65.74
-MICS6 2022-23,seis_anos_mais|Mulheres|1950-1954,seis_anos_mais,6+ anos de estudo completos,Mulheres,1950-1954,1950,True,820,False,0.42,0.07,0.84
-MICS6 2022-23,seis_anos_mais|Homens|1950-1954,seis_anos_mais,6+ anos de estudo completos,Homens,1950-1954,1950,True,1360,False,18.37,15.19,20.91
-MICS6 2022-23,seis_anos_mais|Mulheres|1955-1959,seis_anos_mais,6+ anos de estudo completos,Mulheres,1955-1959,1955,True,1029,False,1.61,0.61,2.83
-MICS6 2022-23,seis_anos_mais|Homens|1955-1959,seis_anos_mais,6+ anos de estudo completos,Homens,1955-1959,1955,True,1210,False,27.64,23.9,31.5
-MICS6 2022-23,seis_anos_mais|Mulheres|1960-1964,seis_anos_mais,6+ anos de estudo completos,Mulheres,1960-1964,1960,True,1801,False,2.89,1.71,4.2
-MICS6 2022-23,seis_anos_mais|Homens|1960-1964,seis_anos_mais,6+ anos de estudo completos,Homens,1960-1964,1960,True,2029,False,22.73,19.81,25.08
-MICS6 2022-23,seis_anos_mais|Mulheres|1965-1969,seis_anos_mais,6+ anos de estudo completos,Mulheres,1965-1969,1965,True,2193,False,3.45,2.17,4.74
-MICS6 2022-23,seis_anos_mais|Homens|1965-1969,seis_anos_mais,6+ anos de estudo completos,Homens,1965-1969,1965,True,1936,False,23.85,20.44,27.29
-MICS6 2022-23,seis_anos_mais|Mulheres|1970-1974,seis_anos_mais,6+ anos de estudo completos,Mulheres,1970-1974,1970,True,3375,False,3.08,2.24,3.96
-MICS6 2022-23,seis_anos_mais|Homens|1970-1974,seis_anos_mais,6+ anos de estudo completos,Homens,1970-1974,1970,True,2666,False,20.41,18.08,22.54
-MICS6 2022-23,seis_anos_mais|Mulheres|1975-1979,seis_anos_mais,6+ anos de estudo completos,Mulheres,1975-1979,1975,True,2761,False,5.09,3.7,6.22
-MICS6 2022-23,seis_anos_mais|Homens|1975-1979,seis_anos_mais,6+ anos de estudo completos,Homens,1975-1979,1975,True,2474,False,24.4,21.72,27.23
-MICS6 2022-23,seis_anos_mais|Mulheres|1980-1984,seis_anos_mais,6+ anos de estudo completos,Mulheres,1980-1984,1980,True,3666,False,4.78,3.65,5.77
-MICS6 2022-23,seis_anos_mais|Homens|1980-1984,seis_anos_mais,6+ anos de estudo completos,Homens,1980-1984,1980,True,3571,False,26.37,23.83,28.61
-MICS6 2022-23,seis_anos_mais|Mulheres|1985-1989,seis_anos_mais,6+ anos de estudo completos,Mulheres,1985-1989,1985,True,4298,False,6.84,5.64,7.85
-MICS6 2022-23,seis_anos_mais|Homens|1985-1989,seis_anos_mais,6+ anos de estudo completos,Homens,1985-1989,1985,True,4177,False,34.11,32.06,36.45
-MICS6 2022-23,seis_anos_mais|Mulheres|1990-1994,seis_anos_mais,6+ anos de estudo completos,Mulheres,1990-1994,1990,True,6003,False,15.7,14.07,17.25
-MICS6 2022-23,seis_anos_mais|Homens|1990-1994,seis_anos_mais,6+ anos de estudo completos,Homens,1990-1994,1990,True,5551,False,45.03,42.69,47.22
-MICS6 2022-23,seis_anos_mais|Mulheres|1995-1999,seis_anos_mais,6+ anos de estudo completos,Mulheres,1995-1999,1995,True,8072,False,28.56,26.46,30.5
-MICS6 2022-23,seis_anos_mais|Homens|1995-1999,seis_anos_mais,6+ anos de estudo completos,Homens,1995-1999,1995,True,6955,False,52.72,50.84,54.61
+pesquisa,indicador,coorte,coorte_inicio,completa,sexo,n_nao_ponderado,pct,ic_inf,ic_sup
+MICS4 2010-11,ja_frequentou,1950-1954,1950,True,Mulheres,753,2.37,1.35,3.48
+MICS4 2010-11,ja_frequentou,1950-1954,1950,True,Homens,1323,24.8,21.74,28.24
+MICS4 2010-11,ja_frequentou,1955-1959,1955,True,Mulheres,1090,4.63,3.34,6.04
+MICS4 2010-11,ja_frequentou,1955-1959,1955,True,Homens,1017,29.87,26.51,33.01
+MICS4 2010-11,ja_frequentou,1960-1964,1960,True,Mulheres,1744,5.71,4.48,6.7
+MICS4 2010-11,ja_frequentou,1960-1964,1960,True,Homens,1562,30.79,27.25,33.0
+MICS4 2010-11,ja_frequentou,1965-1969,1965,True,Mulheres,1482,7.64,5.92,9.1
+MICS4 2010-11,ja_frequentou,1965-1969,1965,True,Homens,1583,34.74,31.39,37.66
+MICS4 2010-11,ja_frequentou,1970-1974,1970,True,Mulheres,2285,8.5,7.15,9.72
+MICS4 2010-11,ja_frequentou,1970-1974,1970,True,Homens,2311,32.7,30.38,35.11
+MICS4 2010-11,ja_frequentou,1975-1979,1975,True,Mulheres,2319,7.97,6.49,9.36
+MICS4 2010-11,ja_frequentou,1975-1979,1975,True,Homens,2340,36.08,33.07,39.04
+MICS4 2010-11,ja_frequentou,1980-1984,1980,True,Mulheres,3411,10.54,9.06,12.0
+MICS4 2010-11,ja_frequentou,1980-1984,1980,True,Homens,3482,38.97,36.14,41.85
+MICS4 2010-11,ja_frequentou,1985-1989,1985,True,Mulheres,4112,15.52,13.86,17.31
+MICS4 2010-11,ja_frequentou,1985-1989,1985,True,Homens,4311,48.8,45.42,52.22
+MICS4 2010-11,ja_frequentou,1990-1994,1990,False,Mulheres,2061,19.28,17.29,21.75
+MICS4 2010-11,ja_frequentou,1990-1994,1990,False,Homens,2076,52.08,48.37,54.92
+MICS4 2010-11,seis_anos_mais,1950-1954,1950,True,Mulheres,753,1.46,0.73,2.43
+MICS4 2010-11,seis_anos_mais,1950-1954,1950,True,Homens,1323,19.49,16.51,23.02
+MICS4 2010-11,seis_anos_mais,1955-1959,1955,True,Mulheres,1090,2.82,2.02,4.01
+MICS4 2010-11,seis_anos_mais,1955-1959,1955,True,Homens,1017,25.03,22.07,28.08
+MICS4 2010-11,seis_anos_mais,1960-1964,1960,True,Mulheres,1744,3.89,2.8,4.76
+MICS4 2010-11,seis_anos_mais,1960-1964,1960,True,Homens,1561,25.0,21.92,27.33
+MICS4 2010-11,seis_anos_mais,1965-1969,1965,True,Mulheres,1482,6.04,4.59,7.45
+MICS4 2010-11,seis_anos_mais,1965-1969,1965,True,Homens,1582,27.7,24.69,30.69
+MICS4 2010-11,seis_anos_mais,1970-1974,1970,True,Mulheres,2285,5.84,4.87,6.83
+MICS4 2010-11,seis_anos_mais,1970-1974,1970,True,Homens,2310,25.08,23.03,27.2
+MICS4 2010-11,seis_anos_mais,1975-1979,1975,True,Mulheres,2319,5.74,4.56,6.92
+MICS4 2010-11,seis_anos_mais,1975-1979,1975,True,Homens,2339,27.11,24.33,29.67
+MICS4 2010-11,seis_anos_mais,1980-1984,1980,True,Mulheres,3411,7.04,5.86,8.14
+MICS4 2010-11,seis_anos_mais,1980-1984,1980,True,Homens,3479,30.66,27.7,33.53
+MICS4 2010-11,seis_anos_mais,1985-1989,1985,True,Mulheres,4112,11.18,9.86,12.73
+MICS4 2010-11,seis_anos_mais,1985-1989,1985,True,Homens,4310,40.18,37.29,42.83
+MICS4 2010-11,seis_anos_mais,1990-1994,1990,False,Mulheres,2061,14.06,12.49,16.07
+MICS4 2010-11,seis_anos_mais,1990-1994,1990,False,Homens,2076,44.29,40.62,47.43
+AfDHS 2015,ja_frequentou,1950-1954,1950,True,Mulheres,963,3.72,1.89,6.16
+AfDHS 2015,ja_frequentou,1950-1954,1950,True,Homens,1441,28.07,23.69,32.91
+AfDHS 2015,ja_frequentou,1955-1959,1955,True,Mulheres,1912,3.8,1.99,6.03
+AfDHS 2015,ja_frequentou,1955-1959,1955,True,Homens,2362,30.06,27.16,32.96
+AfDHS 2015,ja_frequentou,1960-1964,1960,True,Mulheres,2802,5.74,4.04,7.96
+AfDHS 2015,ja_frequentou,1960-1964,1960,True,Homens,2252,35.25,32.27,38.44
+AfDHS 2015,ja_frequentou,1965-1969,1965,True,Mulheres,2906,8.87,6.56,11.84
+AfDHS 2015,ja_frequentou,1965-1969,1965,True,Homens,2896,41.1,38.23,44.57
+AfDHS 2015,ja_frequentou,1970-1974,1970,True,Mulheres,2861,9.68,7.86,11.91
+AfDHS 2015,ja_frequentou,1970-1974,1970,True,Homens,3035,38.65,35.94,41.52
+AfDHS 2015,ja_frequentou,1975-1979,1975,True,Mulheres,4446,10.02,8.83,11.44
+AfDHS 2015,ja_frequentou,1975-1979,1975,True,Homens,4388,43.83,41.8,46.69
+AfDHS 2015,ja_frequentou,1980-1984,1980,True,Mulheres,4194,12.47,10.57,14.39
+AfDHS 2015,ja_frequentou,1980-1984,1980,True,Homens,4455,46.16,42.99,50.28
+AfDHS 2015,ja_frequentou,1985-1989,1985,True,Mulheres,7051,15.51,13.87,17.52
+AfDHS 2015,ja_frequentou,1985-1989,1985,True,Homens,7218,52.81,50.57,55.68
+AfDHS 2015,ja_frequentou,1990-1994,1990,True,Mulheres,8725,29.9,27.29,33.13
+AfDHS 2015,ja_frequentou,1990-1994,1990,True,Homens,8583,67.59,64.82,70.56
+AfDHS 2015,ja_frequentou,1995-1999,1995,False,Mulheres,3342,38.23,33.19,43.8
+AfDHS 2015,ja_frequentou,1995-1999,1995,False,Homens,3132,69.54,66.72,72.83
+AfDHS 2015,seis_anos_mais,1950-1954,1950,True,Mulheres,963,2.7,0.94,5.04
+AfDHS 2015,seis_anos_mais,1950-1954,1950,True,Homens,1441,21.13,17.86,24.6
+AfDHS 2015,seis_anos_mais,1955-1959,1955,True,Mulheres,1912,1.69,0.85,2.69
+AfDHS 2015,seis_anos_mais,1955-1959,1955,True,Homens,2362,24.07,21.35,26.84
+AfDHS 2015,seis_anos_mais,1960-1964,1960,True,Mulheres,2802,3.28,2.26,4.74
+AfDHS 2015,seis_anos_mais,1960-1964,1960,True,Homens,2252,27.52,24.58,30.89
+AfDHS 2015,seis_anos_mais,1965-1969,1965,True,Mulheres,2906,5.29,3.63,6.89
+AfDHS 2015,seis_anos_mais,1965-1969,1965,True,Homens,2896,27.85,25.61,30.38
+AfDHS 2015,seis_anos_mais,1970-1974,1970,True,Mulheres,2861,4.94,3.65,6.54
+AfDHS 2015,seis_anos_mais,1970-1974,1970,True,Homens,3035,26.44,23.91,29.57
+AfDHS 2015,seis_anos_mais,1975-1979,1975,True,Mulheres,4446,6.38,5.39,7.55
+AfDHS 2015,seis_anos_mais,1975-1979,1975,True,Homens,4388,33.48,31.36,36.45
+AfDHS 2015,seis_anos_mais,1980-1984,1980,True,Mulheres,4194,7.82,6.45,9.17
+AfDHS 2015,seis_anos_mais,1980-1984,1980,True,Homens,4455,34.13,31.77,37.46
+AfDHS 2015,seis_anos_mais,1985-1989,1985,True,Mulheres,7051,10.28,8.82,11.63
+AfDHS 2015,seis_anos_mais,1985-1989,1985,True,Homens,7218,41.6,39.23,44.13
+AfDHS 2015,seis_anos_mais,1990-1994,1990,True,Mulheres,8725,22.94,20.72,26.05
+AfDHS 2015,seis_anos_mais,1990-1994,1990,True,Homens,8583,56.63,53.89,59.16
+AfDHS 2015,seis_anos_mais,1995-1999,1995,False,Mulheres,3342,30.68,25.86,36.63
+AfDHS 2015,seis_anos_mais,1995-1999,1995,False,Homens,3132,61.0,58.12,64.19
+MICS6 2022-23,ja_frequentou,1950-1954,1950,True,Mulheres,820,1.07,0.29,2.32
+MICS6 2022-23,ja_frequentou,1950-1954,1950,True,Homens,1360,22.38,19.12,25.17
+MICS6 2022-23,ja_frequentou,1955-1959,1955,True,Mulheres,1029,3.25,1.78,5.21
+MICS6 2022-23,ja_frequentou,1955-1959,1955,True,Homens,1210,35.16,30.41,39.25
+MICS6 2022-23,ja_frequentou,1960-1964,1960,True,Mulheres,1801,5.21,3.31,6.72
+MICS6 2022-23,ja_frequentou,1960-1964,1960,True,Homens,2034,29.95,27.06,33.0
+MICS6 2022-23,ja_frequentou,1965-1969,1965,True,Mulheres,2193,5.53,3.56,7.84
+MICS6 2022-23,ja_frequentou,1965-1969,1965,True,Homens,1937,32.97,29.95,35.9
+MICS6 2022-23,ja_frequentou,1970-1974,1970,True,Mulheres,3375,5.75,4.54,7.07
+MICS6 2022-23,ja_frequentou,1970-1974,1970,True,Homens,2668,28.94,26.38,31.45
+MICS6 2022-23,ja_frequentou,1975-1979,1975,True,Mulheres,2762,8.3,6.61,9.65
+MICS6 2022-23,ja_frequentou,1975-1979,1975,True,Homens,2479,34.57,31.44,37.52
+MICS6 2022-23,ja_frequentou,1980-1984,1980,True,Mulheres,3666,9.05,7.46,10.59
+MICS6 2022-23,ja_frequentou,1980-1984,1980,True,Homens,3580,35.8,33.34,37.92
+MICS6 2022-23,ja_frequentou,1985-1989,1985,True,Mulheres,4299,11.08,9.4,12.43
+MICS6 2022-23,ja_frequentou,1985-1989,1985,True,Homens,4185,45.2,42.85,47.66
+MICS6 2022-23,ja_frequentou,1990-1994,1990,True,Mulheres,6004,23.77,21.69,25.75
+MICS6 2022-23,ja_frequentou,1990-1994,1990,True,Homens,5560,55.26,53.15,57.45
+MICS6 2022-23,ja_frequentou,1995-1999,1995,True,Mulheres,8073,38.52,36.29,40.62
+MICS6 2022-23,ja_frequentou,1995-1999,1995,True,Homens,6963,63.67,61.84,65.74
+MICS6 2022-23,seis_anos_mais,1950-1954,1950,True,Mulheres,820,0.42,0.07,0.84
+MICS6 2022-23,seis_anos_mais,1950-1954,1950,True,Homens,1360,18.37,15.19,20.91
+MICS6 2022-23,seis_anos_mais,1955-1959,1955,True,Mulheres,1029,1.61,0.61,2.83
+MICS6 2022-23,seis_anos_mais,1955-1959,1955,True,Homens,1210,27.64,23.9,31.5
+MICS6 2022-23,seis_anos_mais,1960-1964,1960,True,Mulheres,1801,2.89,1.71,4.2
+MICS6 2022-23,seis_anos_mais,1960-1964,1960,True,Homens,2029,22.73,19.81,25.08
+MICS6 2022-23,seis_anos_mais,1965-1969,1965,True,Mulheres,2193,3.45,2.17,4.74
+MICS6 2022-23,seis_anos_mais,1965-1969,1965,True,Homens,1936,23.85,20.44,27.29
+MICS6 2022-23,seis_anos_mais,1970-1974,1970,True,Mulheres,3375,3.08,2.24,3.96
+MICS6 2022-23,seis_anos_mais,1970-1974,1970,True,Homens,2666,20.41,18.08,22.54
+MICS6 2022-23,seis_anos_mais,1975-1979,1975,True,Mulheres,2761,5.09,3.7,6.22
+MICS6 2022-23,seis_anos_mais,1975-1979,1975,True,Homens,2474,24.4,21.72,27.23
+MICS6 2022-23,seis_anos_mais,1980-1984,1980,True,Mulheres,3666,4.78,3.65,5.77
+MICS6 2022-23,seis_anos_mais,1980-1984,1980,True,Homens,3571,26.37,23.83,28.61
+MICS6 2022-23,seis_anos_mais,1985-1989,1985,True,Mulheres,4298,6.84,5.64,7.85
+MICS6 2022-23,seis_anos_mais,1985-1989,1985,True,Homens,4177,34.11,32.06,36.45
+MICS6 2022-23,seis_anos_mais,1990-1994,1990,True,Mulheres,6003,15.7,14.07,17.25
+MICS6 2022-23,seis_anos_mais,1990-1994,1990,True,Homens,5551,45.03,42.69,47.22
+MICS6 2022-23,seis_anos_mais,1995-1999,1995,True,Mulheres,8072,28.56,26.46,30.5
+MICS6 2022-23,seis_anos_mais,1995-1999,1995,True,Homens,6955,52.72,50.84,54.61
