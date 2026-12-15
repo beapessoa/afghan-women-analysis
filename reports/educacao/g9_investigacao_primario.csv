@@ -1,0 +1,127 @@
+pesquisa,grupo,corte,sexo,subgrupo,n_nao_ponderado,n_menor_25,%_ponderado,ic_inf,ic_sup
+MICS4 2010-11,frequenta_7_12|Meninas|Total,frequenta_7_12,Meninas,Total,8922,False,44.13,41.5,46.78
+MICS4 2010-11,ja_frequentou_7_12|Meninas|Total,ja_frequentou_7_12,Meninas,Total,8923,False,45.01,42.35,47.64
+MICS4 2010-11,frequenta_sem_islamico_7_12|Meninas|Total,frequenta_sem_islamico_7_12,Meninas,Total,8922,False,44.13,41.5,46.78
+MICS4 2010-11,islamico_pop_7_12|Meninas|Total,islamico_pop_7_12,Meninas,Total,8922,False,0.0,0.0,0.0
+MICS4 2010-11,frequenta_schage_7_12|Meninas|Total,frequenta_schage_7_12,Meninas,schage 7-12,8588,False,46.49,43.69,49.27
+MICS4 2010-11,clima_7_12|Meninas|Frias,clima_7_12,Meninas,Frias,6939,False,48.01,44.32,50.89
+MICS4 2010-11,clima_7_12|Meninas|Quentes,clima_7_12,Meninas,Quentes,1983,False,30.88,25.43,36.36
+MICS4 2010-11,provincias_comuns_7_12|Meninas|34_provincias,provincias_comuns_7_12,Meninas,34 províncias comuns,8922,False,44.13,41.5,46.78
+MICS4 2010-11,frequenta_7_12|Meninas|Urbano,frequenta_7_12,Meninas,Urbano,2306,False,67.64,63.85,71.24
+MICS4 2010-11,ja_frequentou_7_12|Meninas|Urbano,ja_frequentou_7_12,Meninas,Urbano,2306,False,67.75,63.79,71.12
+MICS4 2010-11,frequenta_sem_islamico_7_12|Meninas|Urbano,frequenta_sem_islamico_7_12,Meninas,Urbano,2306,False,67.64,63.85,71.24
+MICS4 2010-11,frequenta_7_12|Meninas|Rural,frequenta_7_12,Meninas,Rural,6616,False,39.01,35.9,42.0
+MICS4 2010-11,ja_frequentou_7_12|Meninas|Rural,ja_frequentou_7_12,Meninas,Rural,6617,False,40.06,36.76,42.81
+MICS4 2010-11,frequenta_sem_islamico_7_12|Meninas|Rural,frequenta_sem_islamico_7_12,Meninas,Rural,6616,False,39.01,35.9,42.0
+MICS4 2010-11,idade_simples|Meninas|idade_6,idade_simples,Meninas,6,1830,False,9.75,8.09,11.23
+MICS4 2010-11,idade_simples|Meninas|idade_7,idade_simples,Meninas,7,1737,False,30.44,27.03,34.38
+MICS4 2010-11,idade_simples|Meninas|idade_8,idade_simples,Meninas,8,1796,False,42.0,38.47,45.2
+MICS4 2010-11,idade_simples|Meninas|idade_9,idade_simples,Meninas,9,1226,False,51.77,48.26,55.79
+MICS4 2010-11,idade_simples|Meninas|idade_10,idade_simples,Meninas,10,1756,False,47.77,43.81,50.92
+MICS4 2010-11,idade_simples|Meninas|idade_11,idade_simples,Meninas,11,785,False,51.92,47.54,56.85
+MICS4 2010-11,idade_simples|Meninas|idade_12,idade_simples,Meninas,12,1622,False,48.54,45.09,52.1
+MICS4 2010-11,frequenta_7_12|Meninos|Total,frequenta_7_12,Meninos,Total,9826,False,59.09,56.43,61.19
+MICS4 2010-11,ja_frequentou_7_12|Meninos|Total,ja_frequentou_7_12,Meninos,Total,9834,False,59.88,57.21,62.03
+MICS4 2010-11,frequenta_sem_islamico_7_12|Meninos|Total,frequenta_sem_islamico_7_12,Meninos,Total,9826,False,59.09,56.43,61.19
+MICS4 2010-11,islamico_pop_7_12|Meninos|Total,islamico_pop_7_12,Meninos,Total,9826,False,0.0,0.0,0.0
+MICS4 2010-11,frequenta_schage_7_12|Meninos|Total,frequenta_schage_7_12,Meninos,schage 7-12,9358,False,63.05,60.39,65.33
+MICS4 2010-11,clima_7_12|Meninos|Frias,clima_7_12,Meninos,Frias,7572,False,63.54,60.74,66.36
+MICS4 2010-11,clima_7_12|Meninos|Quentes,clima_7_12,Meninos,Quentes,2254,False,44.59,38.51,50.91
+MICS4 2010-11,provincias_comuns_7_12|Meninos|34_provincias,provincias_comuns_7_12,Meninos,34 províncias comuns,9826,False,59.09,56.43,61.19
+MICS4 2010-11,frequenta_7_12|Meninos|Urbano,frequenta_7_12,Meninos,Urbano,2336,False,76.11,73.08,79.58
+MICS4 2010-11,ja_frequentou_7_12|Meninos|Urbano,ja_frequentou_7_12,Meninos,Urbano,2336,False,76.2,73.38,79.19
+MICS4 2010-11,frequenta_sem_islamico_7_12|Meninos|Urbano,frequenta_sem_islamico_7_12,Meninos,Urbano,2336,False,76.11,73.08,79.58
+MICS4 2010-11,frequenta_7_12|Meninos|Rural,frequenta_7_12,Meninos,Rural,7490,False,55.79,52.59,58.0
+MICS4 2010-11,ja_frequentou_7_12|Meninos|Rural,ja_frequentou_7_12,Meninos,Rural,7498,False,56.72,53.6,58.91
+MICS4 2010-11,frequenta_sem_islamico_7_12|Meninos|Rural,frequenta_sem_islamico_7_12,Meninos,Rural,7490,False,55.79,52.59,58.0
+MICS4 2010-11,idade_simples|Meninos|idade_6,idade_simples,Meninos,6,1959,False,12.83,10.83,15.17
+MICS4 2010-11,idade_simples|Meninos|idade_7,idade_simples,Meninos,7,1805,False,38.53,34.98,42.16
+MICS4 2010-11,idade_simples|Meninos|idade_8,idade_simples,Meninos,8,1903,False,51.58,48.1,55.45
+MICS4 2010-11,idade_simples|Meninos|idade_9,idade_simples,Meninos,9,1234,False,62.91,59.24,66.0
+MICS4 2010-11,idade_simples|Meninos|idade_10,idade_simples,Meninos,10,2044,False,65.13,60.84,68.57
+MICS4 2010-11,idade_simples|Meninos|idade_11,idade_simples,Meninos,11,954,False,75.5,71.22,79.37
+MICS4 2010-11,idade_simples|Meninos|idade_12,idade_simples,Meninos,12,1886,False,69.44,65.35,72.59
+AfDHS 2015,frequenta_7_12|Meninas|Total,frequenta_7_12,Meninas,Total,18016,False,52.59,49.87,55.48
+AfDHS 2015,ja_frequentou_7_12|Meninas|Total,ja_frequentou_7_12,Meninas,Total,17972,False,55.46,52.62,58.44
+AfDHS 2015,frequenta_sem_islamico_7_12|Meninas|Total,frequenta_sem_islamico_7_12,Meninas,Total,18016,False,52.59,49.87,55.48
+AfDHS 2015,islamico_pop_7_12|Meninas|Total,islamico_pop_7_12,Meninas,Total,18016,False,0.0,0.0,0.0
+AfDHS 2015,clima_7_12|Meninas|Frias,clima_7_12,Meninas,Frias,13945,False,57.91,55.41,60.55
+AfDHS 2015,clima_7_12|Meninas|Quentes,clima_7_12,Meninas,Quentes,4071,False,35.18,29.03,42.13
+AfDHS 2015,provincias_comuns_7_12|Meninas|34_provincias,provincias_comuns_7_12,Meninas,34 províncias comuns,18016,False,52.59,49.87,55.48
+AfDHS 2015,frequenta_7_12|Meninas|Urbano,frequenta_7_12,Meninas,Urbano,4658,False,76.84,73.77,79.65
+AfDHS 2015,ja_frequentou_7_12|Meninas|Urbano,ja_frequentou_7_12,Meninas,Urbano,4673,False,78.61,75.95,81.16
+AfDHS 2015,frequenta_sem_islamico_7_12|Meninas|Urbano,frequenta_sem_islamico_7_12,Meninas,Urbano,4658,False,76.84,73.77,79.65
+AfDHS 2015,frequenta_7_12|Meninas|Rural,frequenta_7_12,Meninas,Rural,13358,False,44.65,41.27,48.01
+AfDHS 2015,ja_frequentou_7_12|Meninas|Rural,ja_frequentou_7_12,Meninas,Rural,13299,False,47.8,44.58,51.34
+AfDHS 2015,frequenta_sem_islamico_7_12|Meninas|Rural,frequenta_sem_islamico_7_12,Meninas,Rural,13358,False,44.65,41.27,48.01
+AfDHS 2015,idade_simples|Meninas|idade_6,idade_simples,Meninas,6,3722,False,16.44,14.23,18.73
+AfDHS 2015,idade_simples|Meninas|idade_7,idade_simples,Meninas,7,3235,False,40.64,37.62,44.16
+AfDHS 2015,idade_simples|Meninas|idade_8,idade_simples,Meninas,8,3688,False,50.37,47.77,53.87
+AfDHS 2015,idade_simples|Meninas|idade_9,idade_simples,Meninas,9,2482,False,59.48,56.09,63.2
+AfDHS 2015,idade_simples|Meninas|idade_10,idade_simples,Meninas,10,3516,False,57.38,53.73,61.24
+AfDHS 2015,idade_simples|Meninas|idade_11,idade_simples,Meninas,11,1903,False,57.78,53.63,62.09
+AfDHS 2015,idade_simples|Meninas|idade_12,idade_simples,Meninas,12,3192,False,52.92,49.19,57.16
+AfDHS 2015,frequenta_7_12|Meninos|Total,frequenta_7_12,Meninos,Total,20309,False,72.1,69.14,74.71
+AfDHS 2015,ja_frequentou_7_12|Meninos|Total,ja_frequentou_7_12,Meninos,Total,20261,False,74.42,71.69,76.86
+AfDHS 2015,frequenta_sem_islamico_7_12|Meninos|Total,frequenta_sem_islamico_7_12,Meninos,Total,20309,False,72.1,69.14,74.71
+AfDHS 2015,islamico_pop_7_12|Meninos|Total,islamico_pop_7_12,Meninos,Total,20309,False,0.0,0.0,0.0
+AfDHS 2015,clima_7_12|Meninos|Frias,clima_7_12,Meninos,Frias,15628,False,75.92,74.04,77.59
+AfDHS 2015,clima_7_12|Meninos|Quentes,clima_7_12,Meninos,Quentes,4681,False,60.19,51.83,68.03
+AfDHS 2015,provincias_comuns_7_12|Meninos|34_provincias,provincias_comuns_7_12,Meninos,34 províncias comuns,20309,False,72.1,69.14,74.71
+AfDHS 2015,frequenta_7_12|Meninos|Urbano,frequenta_7_12,Meninos,Urbano,4943,False,84.42,82.07,86.9
+AfDHS 2015,ja_frequentou_7_12|Meninos|Urbano,ja_frequentou_7_12,Meninos,Urbano,4946,False,85.46,83.13,87.65
+AfDHS 2015,frequenta_sem_islamico_7_12|Meninos|Urbano,frequenta_sem_islamico_7_12,Meninos,Urbano,4943,False,84.42,82.07,86.9
+AfDHS 2015,frequenta_7_12|Meninos|Rural,frequenta_7_12,Meninos,Rural,15366,False,68.69,64.94,71.84
+AfDHS 2015,ja_frequentou_7_12|Meninos|Rural,ja_frequentou_7_12,Meninos,Rural,15315,False,71.36,67.78,74.3
+AfDHS 2015,frequenta_sem_islamico_7_12|Meninos|Rural,frequenta_sem_islamico_7_12,Meninos,Rural,15366,False,68.69,64.94,71.84
+AfDHS 2015,idade_simples|Meninos|idade_6,idade_simples,Meninos,6,4101,False,20.11,18.11,22.27
+AfDHS 2015,idade_simples|Meninos|idade_7,idade_simples,Meninos,7,3479,False,52.41,49.19,55.5
+AfDHS 2015,idade_simples|Meninos|idade_8,idade_simples,Meninos,8,4106,False,66.75,63.4,70.31
+AfDHS 2015,idade_simples|Meninos|idade_9,idade_simples,Meninos,9,2927,False,74.35,70.84,77.99
+AfDHS 2015,idade_simples|Meninos|idade_10,idade_simples,Meninos,10,4002,False,79.31,75.9,82.41
+AfDHS 2015,idade_simples|Meninos|idade_11,idade_simples,Meninos,11,2135,False,81.38,77.43,85.13
+AfDHS 2015,idade_simples|Meninos|idade_12,idade_simples,Meninos,12,3660,False,81.76,78.56,84.51
+MICS6 2022-23,frequenta_7_12|Meninas|Total,frequenta_7_12,Meninas,Total,18303,False,39.16,37.54,41.35
+MICS6 2022-23,ja_frequentou_7_12|Meninas|Total,ja_frequentou_7_12,Meninas,Total,18303,False,45.78,43.92,48.19
+MICS6 2022-23,frequenta_sem_islamico_7_12|Meninas|Total,frequenta_sem_islamico_7_12,Meninas,Total,18303,False,38.78,37.26,41.03
+MICS6 2022-23,islamico_pop_7_12|Meninas|Total,islamico_pop_7_12,Meninas,Total,18303,False,0.38,0.26,0.5
+MICS6 2022-23,frequenta_schage_7_12|Meninas|Total,frequenta_schage_7_12,Meninas,schage 7-12,17786,False,39.34,37.74,41.6
+MICS6 2022-23,clima_7_12|Meninas|Frias,clima_7_12,Meninas,Frias,14042,False,43.13,41.53,45.24
+MICS6 2022-23,clima_7_12|Meninas|Quentes,clima_7_12,Meninas,Quentes,4261,False,28.15,24.58,32.16
+MICS6 2022-23,provincias_comuns_7_12|Meninas|34_provincias,provincias_comuns_7_12,Meninas,34 províncias comuns,18303,False,39.16,37.54,41.35
+MICS6 2022-23,frequenta_7_12|Meninas|Urbano,frequenta_7_12,Meninas,Urbano,2945,False,59.03,56.55,61.97
+MICS6 2022-23,ja_frequentou_7_12|Meninas|Urbano,ja_frequentou_7_12,Meninas,Urbano,2945,False,69.63,66.76,72.06
+MICS6 2022-23,frequenta_sem_islamico_7_12|Meninas|Urbano,frequenta_sem_islamico_7_12,Meninas,Urbano,2945,False,58.57,56.23,61.5
+MICS6 2022-23,frequenta_7_12|Meninas|Rural,frequenta_7_12,Meninas,Rural,15358,False,33.12,31.38,35.45
+MICS6 2022-23,ja_frequentou_7_12|Meninas|Rural,ja_frequentou_7_12,Meninas,Rural,15358,False,38.53,36.43,41.03
+MICS6 2022-23,frequenta_sem_islamico_7_12|Meninas|Rural,frequenta_sem_islamico_7_12,Meninas,Rural,15358,False,32.76,31.07,35.16
+MICS6 2022-23,idade_simples|Meninas|idade_6,idade_simples,Meninas,6,3348,False,14.62,12.86,16.29
+MICS6 2022-23,idade_simples|Meninas|idade_7,idade_simples,Meninas,7,3497,False,29.21,27.33,31.37
+MICS6 2022-23,idade_simples|Meninas|idade_8,idade_simples,Meninas,8,3489,False,40.87,38.21,43.4
+MICS6 2022-23,idade_simples|Meninas|idade_9,idade_simples,Meninas,9,2844,False,46.09,43.39,49.09
+MICS6 2022-23,idade_simples|Meninas|idade_10,idade_simples,Meninas,10,3276,False,42.08,39.25,45.49
+MICS6 2022-23,idade_simples|Meninas|idade_11,idade_simples,Meninas,11,2353,False,43.94,40.75,47.41
+MICS6 2022-23,idade_simples|Meninas|idade_12,idade_simples,Meninas,12,2844,False,34.65,31.93,37.48
+MICS6 2022-23,frequenta_7_12|Meninos|Total,frequenta_7_12,Meninos,Total,19238,False,51.65,50.21,53.8
+MICS6 2022-23,ja_frequentou_7_12|Meninos|Total,ja_frequentou_7_12,Meninos,Total,19239,False,58.04,56.71,60.19
+MICS6 2022-23,frequenta_sem_islamico_7_12|Meninos|Total,frequenta_sem_islamico_7_12,Meninos,Total,19238,False,50.51,49.05,52.75
+MICS6 2022-23,islamico_pop_7_12|Meninos|Total,islamico_pop_7_12,Meninos,Total,19238,False,1.14,0.91,1.38
+MICS6 2022-23,frequenta_schage_7_12|Meninos|Total,frequenta_schage_7_12,Meninos,schage 7-12,18683,False,53.79,52.15,56.13
+MICS6 2022-23,clima_7_12|Meninos|Frias,clima_7_12,Meninos,Frias,14698,False,54.33,52.75,56.28
+MICS6 2022-23,clima_7_12|Meninos|Quentes,clima_7_12,Meninos,Quentes,4540,False,44.14,40.38,48.54
+MICS6 2022-23,provincias_comuns_7_12|Meninos|34_provincias,provincias_comuns_7_12,Meninos,34 províncias comuns,19238,False,51.65,50.21,53.8
+MICS6 2022-23,frequenta_7_12|Meninos|Urbano,frequenta_7_12,Meninos,Urbano,3131,False,68.77,65.65,71.61
+MICS6 2022-23,ja_frequentou_7_12|Meninos|Urbano,ja_frequentou_7_12,Meninos,Urbano,3131,False,76.0,73.62,78.07
+MICS6 2022-23,frequenta_sem_islamico_7_12|Meninos|Urbano,frequenta_sem_islamico_7_12,Meninos,Urbano,3131,False,68.29,65.36,71.21
+MICS6 2022-23,frequenta_7_12|Meninos|Rural,frequenta_7_12,Meninos,Rural,16107,False,46.26,44.7,48.6
+MICS6 2022-23,ja_frequentou_7_12|Meninos|Rural,ja_frequentou_7_12,Meninos,Rural,16108,False,52.4,50.69,54.91
+MICS6 2022-23,frequenta_sem_islamico_7_12|Meninos|Rural,frequenta_sem_islamico_7_12,Meninos,Rural,16107,False,44.91,43.4,47.14
+MICS6 2022-23,idade_simples|Meninos|idade_6,idade_simples,Meninos,6,3668,False,17.92,16.32,19.73
+MICS6 2022-23,idade_simples|Meninos|idade_7,idade_simples,Meninos,7,3583,False,36.6,34.3,38.97
+MICS6 2022-23,idade_simples|Meninos|idade_8,idade_simples,Meninos,8,3524,False,47.13,44.99,49.55
+MICS6 2022-23,idade_simples|Meninos|idade_9,idade_simples,Meninos,9,2903,False,56.24,53.71,59.51
+MICS6 2022-23,idade_simples|Meninos|idade_10,idade_simples,Meninos,10,3471,False,57.06,54.39,60.02
+MICS6 2022-23,idade_simples|Meninos|idade_11,idade_simples,Meninos,11,2569,False,59.78,56.69,62.95
+MICS6 2022-23,idade_simples|Meninos|idade_12,idade_simples,Meninos,12,3188,False,56.06,53.54,59.02
+MICS6 2022-23,reponderado_2015_prov_urb|Meninas|Total,reponderado_2015_prov_urb,Meninas,pesos prov×urb 2015,18303,False,41.1,,
+MICS6 2022-23,reponderado_2015_prov_urb|Meninos|Total,reponderado_2015_prov_urb,Meninos,pesos prov×urb 2015,19238,False,51.89,,
