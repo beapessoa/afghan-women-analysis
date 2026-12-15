@@ -1,5 +1,6 @@
 pandas
 pyreadstat
+pyarrow
 scikit-learn
 matplotlib
 seaborn
