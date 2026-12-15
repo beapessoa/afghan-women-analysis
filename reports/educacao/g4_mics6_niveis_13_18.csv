@@ -1,0 +1,11 @@
+sexo,nivel_1401,n_nao_ponderado,pct,ic_inf,ic_sup,pct_entre_frequentam,pct_nas_6_excecoes
+Meninas,Primário (1ª-6ª),15147,7.19,6.46,7.84,50.3,23.25
+Meninas,Secundário inferior (7ª-9ª),15147,4.04,3.55,4.53,28.25,70.32
+Meninas,Secundário superior (10ª-12ª),15147,2.58,2.16,2.98,18.03,67.95
+Meninas,Ensino islâmico formal,15147,0.37,0.25,0.47,2.62,8.65
+Meninas,Superior / outro,15147,0.12,0.05,0.19,0.81,16.35
+Meninos,Primário (1ª-6ª),14543,13.43,12.51,14.34,29.61,18.81
+Meninos,Secundário inferior (7ª-9ª),14543,18.12,17.02,19.12,39.94,18.0
+Meninos,Secundário superior (10ª-12ª),14543,11.89,10.84,13.0,26.2,16.97
+Meninos,Ensino islâmico formal,14543,1.61,1.22,1.96,3.55,1.33
+Meninos,Superior / outro,14543,0.32,0.2,0.43,0.7,3.1
