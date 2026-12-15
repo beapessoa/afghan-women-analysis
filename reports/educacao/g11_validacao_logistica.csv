@@ -1,0 +1,2 @@
+modelo,roc_auc,f1,recall_nao_frequenta,brier,media_prevista_pct,media_observada_pct
+Regressão Logística,0.79,0.76,0.68,0.18,54.12,55.93

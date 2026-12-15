@@ -249,3 +249,104 @@ def load_full_roster() -> dict[str, pd.DataFrame]:
     out["MICS4 2010-11"]["ever_attended_stock"] = out["MICS4 2010-11"]["ever_attended"]
     out["MICS6 2022-23"]["ever_attended_stock"] = out["MICS6 2022-23"]["ever_attended"]
     return out
+
+
+# Official 8 statistical regions from MICS4 HH7 (verified against province labels)
+PROVINCE_TO_REGION: dict[str, str] = {
+    "Kabul": "Central", "Kapisa": "Central", "Parwan": "Central",
+    "Wardak": "Central", "Logar": "Central", "Panjsher": "Central",
+    "Bamyan": "Central Highlands", "Daykundi": "Central Highlands",
+    "Nangarhar": "East", "Laghman": "East", "Kunarha": "East", "Nooristan": "East",
+    "Baghlan": "North", "Badakhshan": "North", "Takhar": "North", "Kunduz": "North",
+    "Samangan": "North East", "Balkh": "North East", "Sar-e-Pul": "North East",
+    "Jawzjan": "North East", "Faryab": "North East",
+    "Urozgan": "South", "Zabul": "South", "Kandahar": "South",
+    "Helmand": "South", "Nimroz": "South",
+    "Ghazni": "South East", "Paktika": "South East", "Paktya": "South East", "Khost": "South East",
+    "Ghor": "West", "Badghis": "West", "Herat": "West", "Farah": "West",
+}
+
+
+def load_ml_roster(rosters: dict[str, pd.DataFrame] | None = None) -> dict[str, pd.DataFrame]:
+    """Enrich `load_full_roster()` with household covariates for Part 4 ML models.
+
+    Appends (aligned row-for-row with `load_full_roster()`, so cluster bootstrap matrices
+    from `desenho()` remain valid):
+    - `region`: 8 statistical regions matching MICS4 HH7.
+    - `wealth_q`: wealth quintile 1..5 (1=poorest, 5=richest; relative within each survey).
+    - `head_edu`: household head education (0=none/ECE, 1=primary, 2=secondary+, NaN=DK/missing).
+    - `chefe_mulher`: 1 if household head is female, 0 if male (HHSEX / hv219).
+    - `rel_chefe`: relationship to household head ('filho', 'conjuge_nora', 'outro'; HL3 / hv101).
+    - `mulher_adulta_esc`: 1 if at least one adult woman (20+) in the household ever attended school.
+    """
+    base = load_full_roster() if rosters is None else {k: v.copy() for k, v in rosters.items()}
+
+    def _map_rel(s: pd.Series, conj_codes: set[float], missing_codes: set[float]) -> np.ndarray:
+        out = pd.Series("outro", index=s.index, dtype=object)
+        out[s == 3] = "filho"
+        out[s.isin(conj_codes)] = "conjuge_nora"
+        out[s.isna() | s.isin(missing_codes)] = np.nan
+        return out.to_numpy()
+
+    def _adult_woman_edu(df_r: pd.DataFrame, hh_keys: pd.DataFrame) -> np.ndarray:
+        tmp = hh_keys.copy()
+        tmp["_adult_f_edu"] = (
+            (df_r["sexo"].to_numpy() == 2)
+            & (df_r["idade"].to_numpy() >= 20)
+            & (df_r["ever_attended_stock"].to_numpy() == 1.0)
+        ).astype(float)
+        key_cols = list(hh_keys.columns)
+        has_any = tmp.groupby(key_cols)["_adult_f_edu"].transform("max")
+        return has_any.to_numpy(dtype=float)
+
+    # --- 1. MICS4 2010-11 ---
+    m4hh, _ = load_mics4("hh", columns=["HH1", "HH2", "HHSEX"])
+    m4hl, _ = load_mics4("hl", columns=["HH1", "HH2", "HL3", "windex5", "helevel"])
+    m4m = m4hl.merge(m4hh, on=["HH1", "HH2"], how="left", validate="many_to_one")
+    df4 = base["MICS4 2010-11"].copy()
+    assert len(df4) == len(m4m), "MICS4 row count mismatch"
+    df4["region"] = df4["province"].astype(str).map(PROVINCE_TO_REGION)
+    df4["wealth_q"] = m4m["windex5"].where(m4m["windex5"].isin([1, 2, 3, 4, 5])).astype(float).to_numpy()
+    df4["head_edu"] = m4m["helevel"].map({1.0: 0.0, 2.0: 1.0, 3.0: 2.0}).astype(float).to_numpy()
+    df4["chefe_mulher"] = m4m["HHSEX"].map({1.0: 0.0, 2.0: 1.0}).astype(float).to_numpy()
+    df4["rel_chefe"] = _map_rel(m4m["HL3"], {2.0, 4.0}, {97.0, 98.0, 99.0})
+    df4["mulher_adulta_esc"] = _adult_woman_edu(df4, m4hl[["HH1", "HH2"]])
+
+    # --- 2. AfDHS 2015 ---
+    pr, _ = load_dhs("PR", columns=[
+        "hv001", "hv002", "hv015",
+        "hv101", "hv102", "hv106", "hv219", "hv270",
+    ])
+    pr_comp = pr[pr["hv015"] == 1]
+    heads = pr_comp[pr_comp["hv101"] == 1][["hv001", "hv002", "hv106"]].drop_duplicates(subset=["hv001", "hv002"])
+    heads["head_edu"] = heads["hv106"].map({0: 0.0, 1: 1.0, 2: 2.0, 3: 2.0}).astype(float)
+    pr_dj = pr_comp[pr_comp["hv102"] == 1].reset_index(drop=True)
+    pr_dj = pr_dj.merge(heads[["hv001", "hv002", "head_edu"]], on=["hv001", "hv002"], how="left", validate="many_to_one")
+    df15 = base["AfDHS 2015"].copy()
+    assert len(df15) == len(pr_dj), "AfDHS 2015 row count mismatch"
+    df15["region"] = df15["province"].astype(str).map(PROVINCE_TO_REGION)
+    df15["wealth_q"] = pr_dj["hv270"].where(pr_dj["hv270"].isin([1, 2, 3, 4, 5])).astype(float).to_numpy()
+    df15["head_edu"] = pr_dj["head_edu"].astype(float).to_numpy()
+    df15["chefe_mulher"] = pr_dj["hv219"].map({1: 0.0, 2: 1.0}).astype(float).to_numpy()
+    df15["rel_chefe"] = _map_rel(pr_dj["hv101"], {2, 4, 9}, {98})
+    df15["mulher_adulta_esc"] = _adult_woman_edu(df15, pr_dj[["hv001", "hv002"]])
+
+    # --- 3. MICS6 2022-23 ---
+    m6hh, _ = load_mics6("hh", columns=["HH1", "HH2", "HHSEX"])
+    m6hl, _ = load_mics6("hl", columns=["HH1", "HH2", "HL3", "windex5", "helevel"])
+    m6m = m6hl.merge(m6hh, on=["HH1", "HH2"], how="left", validate="many_to_one")
+    df6 = base["MICS6 2022-23"].copy()
+    assert len(df6) == len(m6m), "MICS6 row count mismatch"
+    df6["region"] = df6["province"].astype(str).map(PROVINCE_TO_REGION)
+    df6["wealth_q"] = m6m["windex5"].where(m6m["windex5"].isin([1, 2, 3, 4, 5])).astype(float).to_numpy()
+    df6["head_edu"] = m6m["helevel"].map({0.0: 0.0, 1.0: 1.0, 2.0: 2.0, 3.0: 2.0, 4.0: 2.0}).astype(float).to_numpy()
+    df6["chefe_mulher"] = m6m["HHSEX"].map({1.0: 0.0, 2.0: 1.0}).astype(float).to_numpy()
+    df6["rel_chefe"] = _map_rel(m6m["HL3"], {2.0, 4.0}, {98.0, 99.0})
+    df6["mulher_adulta_esc"] = _adult_woman_edu(df6, m6hl[["HH1", "HH2"]])
+
+    return {
+        "MICS4 2010-11": df4,
+        "AfDHS 2015": df15,
+        "MICS6 2022-23": df6,
+    }
+
