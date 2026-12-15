@@ -1,6 +1,6 @@
 # Etapa 2 — Diagnóstico do casamento
 
-*Beatriz Pessôa · dezembro de 2026 · notebook: [notebooks/02_etapa2_casamento.ipynb](../../notebooks/02_etapa2_casamento.ipynb) · código: [src/diagnostics.py](../../src/diagnostics.py)*
+*Beatriz Pessôa · dezembro de 2026 · notebook: [notebooks/arquivo/etapa2_casamento_tri.ipynb](../../notebooks/arquivo/etapa2_casamento_tri.ipynb) · código: [src/diagnostics.py](../../src/diagnostics.py)*
 
 ## Resumo
 
