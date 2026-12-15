@@ -2,27 +2,29 @@
 
 Usage (from the repository root):
 
-    python -m src.recipes            # writes data/processed/{mulheres,respostas}.parquet
+    python -m src.recipes            # writes data/processed/{mulheres,respostas,roster_educacao}.parquet
                                      # and reports/etapa1/<tema>_prevalencias.csv
 
-    from src.recipes import build_items, build_mulheres
+    from src.recipes import build_items, build_mulheres, build_roster
     wide = build_items("parto")       # one row per woman, one column per item
     mulheres = build_mulheres()       # harmonize_all() + id_mulher + universe flags
+    roster = build_roster("educacao") # one row per household member, one column per roster item
 
-Each recipe row says, for one item in one survey, which variables to read and how to turn
-them into 0/1 (see RULES). Common rules for every theme:
+Each recipe row says, for one item in one survey, which file (`mulheres` or `roster`) and
+which variables to read, and how to turn them into 0/1 or ordinal 0..k values (see RULES).
+Common rules for every theme:
 
 - Higher value = more of the theme.
 - Outside the item's universe = missing (NaN), never 0.
-- "No antenatal care" (`sem_pn=VAR:code`) forces 0 on the items that depend on antenatal
-  care: a woman who saw no one did not have her blood pressure taken.
+- Gates (`sem_pn=VAR:code`, `nunca=VAR:code` force 0; `forca_sim=VAR:code` forces 1) handle
+  questionnaire skips (e.g. no antenatal care, never attended school, or secondary+ literacy).
 - MICS ticked answers: '' = not ticked, letter = ticked, '?' = no answer (NaN).
 - `rotulo_esperado` must appear in the first variable's label: variables are paired by
   their question text, never by their code (WB4 is education in MICS4 and age in MICS6).
 
-Women are identified by `id_mulher` (survey prefix + cluster, household and line number).
-Everything written by main() to data/processed/ is individual-level and must never be
-committed; only the aggregated prevalence tables go to reports/.
+Women are identified by `id_mulher` and roster members by `id_pessoa` (survey prefix +
+cluster, household and line number). Everything written by main() to data/processed/ is
+individual-level and must never be committed; only aggregated prevalence tables go to reports/.
 """
 
 from __future__ import annotations
@@ -63,12 +65,69 @@ SURVEYS = {
     },
 }
 
-# Universes: which women an item applies to. Outside it the item is NaN.
+ROSTER_SURVEYS = {
+    "MICS4 2010-11": {
+        "loader": load_mics4, "file": "hl", "prefix": "M4",
+        "keys": ["HH1", "HH2", "HL1"], "completed": None,
+        "cluster": "HH1", "weight": "hhweight",
+        "sex": "HL4", "age": "HL6", "de_jure": None, "extra": ["schage"],
+    },
+    "AfDHS 2015": {
+        "loader": load_dhs, "file": "PR", "prefix": "D15",
+        "keys": ["hv001", "hv002", "hvidx"], "completed": ("hv015", 1),
+        "cluster": "hv021", "weight": "hv005",
+        "sex": "hv104", "age": "hv105", "de_jure": "hv102", "extra": [],
+    },
+    "MICS6 2022-23": {
+        "loader": load_mics6, "file": "hl", "prefix": "M6",
+        "keys": ["HH1", "HH2", "HL1"], "completed": None,
+        "cluster": "HH1", "weight": "hhweight",
+        "sex": "HL4", "age": "HL6", "de_jure": None, "extra": ["schage"],
+    },
+}
+
+SURVEY_FILES = {
+    "mulheres": SURVEYS,
+    "roster": ROSTER_SURVEYS,
+}
+
+# Universes: which women or roster members an item applies to. Outside it the item is NaN.
+_ROSTER_AGE_BANDS = {
+    "roster_f_7_12": (7, 12),
+    "roster_f_13_18": (13, 18),
+    "roster_f_15_24": (15, 24),
+    "roster_f_25_49": (25, 49),
+}
+
+_ROSTER_POP_LABELS = {
+    "roster_f_7_12": "meninas_7_12",
+    "roster_f_13_18": "meninas_13_18",
+    "roster_f_15_24": "mulheres_15_24",
+    "roster_f_25_49": "mulheres_25_49",
+}
+
+ORDINAL_EDU_LABELS = {
+    0: "0_nunca",
+    1: "1_lt6",
+    2: "2_6a8",
+    3: "3_9a11",
+    4: "4_12mais",
+}
+
 UNIVERSE_VARS = {
     "parto_2a": {
         "MICS4 2010-11": ["CM13"],
         "AfDHS 2015": ["v008", "b3_01", "midx_1"],
         "MICS6 2022-23": ["CM17"],
+    },
+    "todas": {s: [] for s in SURVEY_ORDER},
+    **{
+        name: {
+            "MICS4 2010-11": ["HL4", "HL6"],
+            "AfDHS 2015": ["hv102", "hv104", "hv105"],
+            "MICS6 2022-23": ["HL4", "HL6"],
+        }
+        for name in _ROSTER_AGE_BANDS
     },
 }
 
@@ -79,7 +138,7 @@ MICS6_CMC_AFTER_TAKEOVER = (1400 - 1200) * 12 + 6
 
 
 def universe(raw: pd.DataFrame, survey: str, name: str) -> pd.Series:
-    """Boolean mask of the women inside a universe."""
+    """Boolean mask of the women or roster members inside a universe."""
     if name == "parto_2a":  # last live birth in the 2 years before the interview
         if survey == "MICS4 2010-11":
             return raw["CM13"] == "Y"
@@ -87,6 +146,14 @@ def universe(raw: pd.DataFrame, survey: str, name: str) -> pd.Series:
             return raw["CM17"] == 1
         if survey == "AfDHS 2015":  # same window as harmonize.py
             return ((raw["v008"] - raw["b3_01"]) < 24) & (raw["midx_1"] == 1)
+    if name == "todas":  # all interviewed women (caveat: AfDHS 2015 is ever-married only)
+        return pd.Series(True, index=raw.index)
+    if name in _ROSTER_AGE_BANDS:
+        lo, hi = _ROSTER_AGE_BANDS[name]
+        if survey == "AfDHS 2015":  # de jure (usual resident) females, interview age
+            return (raw["hv102"] == 1) & (raw["hv104"] == 2) & raw["hv105"].between(lo, hi)
+        if survey in ("MICS4 2010-11", "MICS6 2022-23"):  # females, interview age (HL6)
+            return (raw["HL4"] == 2) & raw["HL6"].between(lo, hi)
     raise ValueError(f"Unknown universe {name!r} for {survey!r}")
 
 
@@ -121,21 +188,34 @@ def _codes(tokens: list[str]) -> set[float]:
     return out
 
 
-def read_recipes(path: Path = RECIPES_PATH, tema: str | None = None) -> pd.DataFrame:
+def read_recipes(
+    path: Path = RECIPES_PATH,
+    tema: str | None = None,
+    arquivo: str | None = None,
+) -> pd.DataFrame:
     rec = pd.read_csv(path, dtype=str, keep_default_na=False)
+    if "arquivo" not in rec.columns:
+        rec.insert(1, "arquivo", "mulheres")
+    bad = set(rec["arquivo"]) - set(SURVEY_FILES)
+    if bad:
+        raise ValueError(f"Unknown file target(s) in {path.name}: {sorted(bad)}")
     bad = set(rec["pesquisa"]) - set(SURVEYS)
     if bad:
         raise ValueError(f"Unknown survey(s) in {path.name}: {sorted(bad)}")
     bad = set(rec["regra"]) - set(RULES)
     if bad:
         raise ValueError(f"Unknown rule(s) in {path.name}: {sorted(bad)}")
-    dup = rec.duplicated(["tema", "item", "pesquisa"])
+    dup = rec.duplicated(["tema", "arquivo", "item", "pesquisa"])
     if dup.any():
-        raise ValueError(f"Duplicated recipe rows: {rec.loc[dup, ['tema', 'item', 'pesquisa']].values.tolist()}")
+        raise ValueError(
+            f"Duplicated recipe rows: {rec.loc[dup, ['tema', 'arquivo', 'item', 'pesquisa']].values.tolist()}"
+        )
     if tema is not None:
         rec = rec[rec["tema"] == tema]
         if rec.empty:
             raise ValueError(f"No recipes for theme {tema!r}")
+    if arquivo is not None:
+        rec = rec[rec["arquivo"] == arquivo]
     return rec.reset_index(drop=True)
 
 
@@ -175,19 +255,110 @@ def _rule_algum(raw, variables, params):
     return out
 
 
+def _anos_completos(raw: pd.DataFrame, variables: list[str], params: dict[str, list[str]]) -> tuple[pd.Series, pd.Series]:
+    """Derive (attended_primary_plus, completed_years) from level + grade (+ completion flag)."""
+    if len(variables) == 2:
+        nivel_var, serie_var = variables
+        concluiu_var = None
+    elif len(variables) == 3:
+        nivel_var, serie_var, concluiu_var = variables
+    else:
+        raise ValueError(f"Expected 2 or 3 variables for completed years, got {variables}")
+
+    sem = _codes(params["sem"])
+    com = _codes(params["com"])
+    ausente = _codes(params.get("ausente", []))
+
+    frequentou = pd.Series(np.nan, index=raw.index)
+    frequentou[raw[nivel_var].isin(sem)] = 0.0
+    frequentou[raw[nivel_var].isin(com)] = 1.0
+    for var, codes, val in _gates(params):
+        if val == 0.0:
+            frequentou[raw[var].isin(codes)] = 0.0
+
+    anos = pd.Series(np.nan, index=raw.index, dtype=float)
+    anos[frequentou == 0.0] = 0.0
+    serie = raw[serie_var].astype(float)
+    serie_ok = serie.notna() & ~serie.isin(ausente)
+    if concluiu_var is not None:
+        completo = _codes(params["completo"])
+        incompleto = _codes(params["incompleto"])
+        ok = (frequentou == 1.0) & serie_ok & raw[concluiu_var].isin(completo | incompleto)
+        anos[ok] = serie[ok] - raw.loc[ok, concluiu_var].isin(incompleto).astype(float)
+    else:
+        ok = (frequentou == 1.0) & serie_ok
+        anos[ok] = serie[ok]
+    return frequentou, anos
+
+
+def _rule_escolaridade_ordinal(raw, variables, params):
+    """Ordinal schooling from level + completed years:
+    0 = never attended (or ECE only), 1 = attended but < cut[0], 2..k by cortes."""
+    frequentou, anos = _anos_completos(raw, variables, params)
+    cortes = [float(c) for c in params["cortes"]]
+    out = pd.Series(np.nan, index=raw.index)
+    out[frequentou == 0.0] = 0.0
+    ok = (frequentou == 1.0) & anos.notna()
+    vals = np.ones(int(ok.sum()), dtype=float)
+    a = anos[ok].to_numpy()
+    for c in cortes:
+        vals += (a >= c)
+    out[ok] = vals
+    return out
+
+
+def _rule_escolaridade_minimo(raw, variables, params):
+    """Binary threshold on completed years derived from level + grade (+ completion)."""
+    frequentou, anos = _anos_completos(raw, variables, params)
+    limiar = float(params["min"][0])
+    out = pd.Series(np.nan, index=raw.index)
+    out[frequentou == 0.0] = 0.0
+    ok = (frequentou == 1.0) & anos.notna()
+    out[ok] = (anos[ok] >= limiar).astype(float)
+    return out
+
+
+def _rule_frequencia(raw, variables, params):
+    """School attendance in a given school year from (attendance_flag, level_attended):
+    1 if attended at primary+ level, 0 if did not attend or ECE/preschool only, NaN otherwise."""
+    freq_var, nivel_var = variables
+    out = pd.Series(np.nan, index=raw.index)
+    freq_sim = _codes(params["freq_sim"])
+    freq_nao = _codes(params["freq_nao"])
+    nivel_sim = _codes(params["nivel_sim"])
+    nivel_nao = _codes(params["nivel_nao"])
+    out[raw[freq_var].isin(freq_nao)] = 0.0
+    out[raw[freq_var].isin(freq_sim) & raw[nivel_var].isin(nivel_nao)] = 0.0
+    out[raw[freq_var].isin(freq_sim) & raw[nivel_var].isin(nivel_sim)] = 1.0
+    return out
+
+
 RULES = {
     "codigo": _rule_codigo,
     "minimo": _rule_minimo,
     "marcado": _rule_marcado,
     "algum": _rule_algum,
+    "escolaridade_ordinal": _rule_escolaridade_ordinal,
+    "escolaridade_minimo": _rule_escolaridade_minimo,
+    "frequencia": _rule_frequencia,
 }
 
 
-def _gate(params) -> tuple[str, set[float]] | None:
-    if "sem_pn" not in params:
-        return None
-    var, _, codes = params["sem_pn"][0].partition(":")
-    return var, _codes(codes.split(","))
+_GATE_VALUES = {
+    "sem_pn": 0.0,
+    "nunca": 0.0,
+    "forca_sim": 1.0,
+}
+
+
+def _gates(params) -> list[tuple[str, set[float], float]]:
+    out = []
+    for key, fill_value in _GATE_VALUES.items():
+        if key in params:
+            for spec in params[key]:
+                var, _, codes = spec.partition(":")
+                out.append((var, _codes(codes.split(",")), fill_value))
+    return out
 
 
 def apply_recipe(raw: pd.DataFrame, row: pd.Series) -> pd.Series:
@@ -195,28 +366,32 @@ def apply_recipe(raw: pd.DataFrame, row: pd.Series) -> pd.Series:
     variables = _split(row["variaveis"])
     params = parse_params(row["parametros"])
     item = RULES[row["regra"]](raw, variables, params)
-    gate = _gate(params)
-    if gate is not None:
-        var, codes = gate
-        item[raw[var].isin(codes)] = 0.0
+    for var, codes, val in _gates(params):
+        item[raw[var].isin(codes)] = val
     inside = universe(raw, row["pesquisa"], row["universo"])
     return item.where(inside)
 
 
-def _needed_columns(rec: pd.DataFrame, survey: str) -> list[str]:
-    s = SURVEYS[survey]
-    cols = list(s["keys"]) + [s["completed"][0], s["cluster"], s["weight"]] + list(s["extra"])
-    for _, row in rec[rec["pesquisa"] == survey].iterrows():
+def _needed_columns(rec: pd.DataFrame, survey: str, arquivo: str = "mulheres") -> list[str]:
+    s = SURVEY_FILES[arquivo][survey]
+    cols = list(s["keys"]) + [s["cluster"], s["weight"]] + list(s["extra"])
+    if s["completed"] is not None:
+        cols.append(s["completed"][0])
+    if arquivo == "roster":
+        cols += [s["sex"], s["age"]]
+        if s["de_jure"] is not None:
+            cols.append(s["de_jure"])
+    sub = rec[(rec["pesquisa"] == survey) & (rec["arquivo"] == arquivo)]
+    for _, row in sub.iterrows():
         cols += _split(row["variaveis"])
-        gate = _gate(parse_params(row["parametros"]))
-        if gate:
-            cols.append(gate[0])
+        for var, _, _ in _gates(parse_params(row["parametros"])):
+            cols.append(var)
         cols += UNIVERSE_VARS[row["universo"]][survey]
     return list(dict.fromkeys(cols))
 
 
-def make_id(raw: pd.DataFrame, survey: str) -> pd.Series:
-    s = SURVEYS[survey]
+def make_id(raw: pd.DataFrame, survey: str, arquivo: str = "mulheres") -> pd.Series:
+    s = SURVEY_FILES[arquivo][survey]
     parts = [raw[k].astype(int).astype(str) for k in s["keys"]]
     out = s["prefix"] + "-" + parts[0]
     for p in parts[1:]:
@@ -224,39 +399,44 @@ def make_id(raw: pd.DataFrame, survey: str) -> pd.Series:
     return out
 
 
-def load_raw(survey: str, rec: pd.DataFrame) -> tuple[pd.DataFrame, object]:
-    """Completed interviews of one survey, in file order (the order harmonize.py keeps)."""
-    s = SURVEYS[survey]
-    raw, meta = s["loader"](s["file"], columns=_needed_columns(rec, survey))
-    var, code = s["completed"]
-    raw = raw[raw[var] == code].reset_index(drop=True)
-    raw["id_mulher"] = make_id(raw, survey)
-    if raw["id_mulher"].duplicated().any():
-        raise ValueError(f"{survey}: id_mulher is not unique")
+def load_raw(survey: str, rec: pd.DataFrame, arquivo: str = "mulheres") -> tuple[pd.DataFrame, object]:
+    """Load one survey file (`mulheres` or `roster`), keeping completed interviews in file order."""
+    s = SURVEY_FILES[arquivo][survey]
+    raw, meta = s["loader"](s["file"], columns=_needed_columns(rec, survey, arquivo=arquivo))
+    if s["completed"] is not None:
+        var, code = s["completed"]
+        raw = raw[raw[var] == code].reset_index(drop=True)
+    id_col = "id_mulher" if arquivo == "mulheres" else "id_pessoa"
+    raw[id_col] = make_id(raw, survey, arquivo=arquivo)
+    if raw[id_col].duplicated().any():
+        raise ValueError(f"{survey} ({arquivo}): {id_col} is not unique")
     return raw, meta
 
 
 def check_recipes(rec: pd.DataFrame) -> list[str]:
     """Problems found: missing variables or labels that do not match the recipe."""
     problems = []
-    for survey in SURVEY_ORDER:
-        sub = rec[rec["pesquisa"] == survey]
-        if sub.empty:
-            continue
-        s = SURVEYS[survey]
-        _, meta = s["loader"](s["file"], metadata_only=True)
-        labels = meta.column_names_to_labels
-        for _, row in sub.iterrows():
-            variables = _split(row["variaveis"])
-            gate = _gate(parse_params(row["parametros"]))
-            for v in variables + ([gate[0]] if gate else []):
-                if v not in labels:
-                    problems.append(f"{survey} {row['item']}: variable {v} not in file")
-            first = variables[0]
-            expected = row["rotulo_esperado"].lower()
-            label = str(labels.get(first, "")).lower()
-            if expected and expected not in label:
-                problems.append(f"{survey} {row['item']}: label of {first} is {label!r}, expected {expected!r}")
+    for arquivo in dict.fromkeys(rec["arquivo"]):
+        for survey in SURVEY_ORDER:
+            sub = rec[(rec["arquivo"] == arquivo) & (rec["pesquisa"] == survey)]
+            if sub.empty:
+                continue
+            s = SURVEY_FILES[arquivo][survey]
+            _, meta = s["loader"](s["file"], metadata_only=True)
+            labels = meta.column_names_to_labels
+            for _, row in sub.iterrows():
+                variables = _split(row["variaveis"])
+                gate_vars = [v for v, _, _ in _gates(parse_params(row["parametros"]))]
+                for v in variables + gate_vars:
+                    if v not in labels:
+                        problems.append(f"{survey} ({arquivo}) {row['item']}: variable {v} not in file")
+                first = variables[0]
+                expected = row["rotulo_esperado"].lower()
+                label = str(labels.get(first, "")).lower()
+                if expected and expected not in label:
+                    problems.append(
+                        f"{survey} ({arquivo}) {row['item']}: label of {first} is {label!r}, expected {expected!r}"
+                    )
     return problems
 
 
@@ -265,8 +445,8 @@ def check_recipes(rec: pd.DataFrame) -> list[str]:
 
 
 def build_items(tema: str | None = None, rec: pd.DataFrame | None = None) -> pd.DataFrame:
-    """Wide table: id_mulher, survey, one column per item (NaN = outside universe or missing)."""
-    rec = read_recipes(tema=tema) if rec is None else rec
+    """Wide table for women's file items: id_mulher, survey, one column per item."""
+    rec = read_recipes(tema=tema, arquivo="mulheres") if rec is None else rec[rec["arquivo"] == "mulheres"]
     problems = check_recipes(rec)
     if problems:
         raise ValueError("Recipe check failed:\n  " + "\n  ".join(problems))
@@ -275,7 +455,7 @@ def build_items(tema: str | None = None, rec: pd.DataFrame | None = None) -> pd.
         sub = rec[rec["pesquisa"] == survey]
         if sub.empty:
             continue
-        raw, _ = load_raw(survey, rec)
+        raw, _ = load_raw(survey, rec, arquivo="mulheres")
         wide = pd.DataFrame({"id_mulher": raw["id_mulher"], "survey": survey})
         for _, row in sub.iterrows():
             wide[row["item"]] = apply_recipe(raw, row)
@@ -283,9 +463,50 @@ def build_items(tema: str | None = None, rec: pd.DataFrame | None = None) -> pd.
     return pd.concat(frames, ignore_index=True)
 
 
+def build_roster(tema: str | None = "educacao", rec: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Wide table for household roster items: id_pessoa, survey, demographics, weight, items."""
+    rec = read_recipes(tema=tema, arquivo="roster") if rec is None else rec[rec["arquivo"] == "roster"]
+    problems = check_recipes(rec)
+    if problems:
+        raise ValueError("Recipe check failed:\n  " + "\n  ".join(problems))
+    item_order = list(dict.fromkeys(rec["item"]))
+    frames = []
+    for survey in SURVEY_ORDER:
+        sub = rec[rec["pesquisa"] == survey]
+        if sub.empty:
+            continue
+        s = ROSTER_SURVEYS[survey]
+        raw, _ = load_raw(survey, rec, arquivo="roster")
+        peso = raw[s["weight"]] / 1e6 if survey == "AfDHS 2015" else raw[s["weight"]]
+        idade = raw[s["age"]].where(raw[s["age"]] < 98).astype(float)
+        if "schage" in raw:
+            schage = raw["schage"].where(raw["schage"] < 95).astype(float)
+        else:
+            schage = pd.Series(np.nan, index=raw.index)
+        de_jure = (raw[s["de_jure"]] == 1) if s["de_jure"] is not None else pd.Series(True, index=raw.index)
+        wide = pd.DataFrame({
+            "id_pessoa": raw["id_pessoa"],
+            "survey": survey,
+            "cluster": raw[s["cluster"]],
+            "idade": idade,
+            "schage": schage,
+            "sexo": raw[s["sex"]].where(raw[s["sex"]].isin([1, 2])).astype(float),
+            "de_jure": de_jure.to_numpy(bool),
+            "peso": peso.astype(float),
+        })
+        for _, row in sub.iterrows():
+            wide[row["item"]] = apply_recipe(raw, row)
+        frames.append(wide)
+    out = pd.concat(frames, ignore_index=True)
+    meta_cols = ["id_pessoa", "survey", "cluster", "idade", "schage", "sexo", "de_jure", "peso"]
+    return out[meta_cols + [c for c in item_order if c in out.columns]]
+
+
 def to_long(wide: pd.DataFrame, rec: pd.DataFrame) -> pd.DataFrame:
-    """respostas.parquet: one row per observed answer (items not asked have no row)."""
-    meta = rec[["tema", "item", "pesquisa", "ancora"]].rename(columns={"pesquisa": "survey"})
+    """respostas.parquet: one row per observed answer (items not asked have no row).
+    `valor` is int8 and supports binary (0/1) as well as ordinal (0..k) items."""
+    rec_wm = rec[rec["arquivo"] == "mulheres"]
+    meta = rec_wm[["tema", "item", "pesquisa", "ancora"]].rename(columns={"pesquisa": "survey"})
     long = wide.melt(id_vars=["id_mulher", "survey"], var_name="item", value_name="valor").dropna(subset=["valor"])
     long = long.merge(meta, on=["survey", "item"], how="inner", validate="many_to_one")
     long["ancora"] = long["ancora"] == "sim"
@@ -303,7 +524,7 @@ def build_mulheres() -> pd.DataFrame:
     parts = []
     for survey in SURVEY_ORDER:
         s = SURVEYS[survey]
-        cols = list(s["keys"]) + [s["completed"][0], s["cluster"], s["weight"]] + s["extra"]
+        cols = list(s["keys"]) + [s["completed"][0], s["cluster"], s["weight"]] + list(s["extra"])
         cols += UNIVERSE_VARS["parto_2a"][survey]
         raw, _ = s["loader"](s["file"], columns=list(dict.fromkeys(cols)))
         var, code = s["completed"]
@@ -334,15 +555,16 @@ def build_mulheres() -> pd.DataFrame:
 
 
 def _wmean(x: pd.Series, w: pd.Series) -> float:
-    ok = x.notna()
+    ok = x.notna() & w.notna()
     return float(np.average(x[ok], weights=w[ok])) if ok.any() else np.nan
 
 
 def prevalences(wide: pd.DataFrame, mulheres: pd.DataFrame, rec: pd.DataFrame) -> pd.DataFrame:
-    """Weighted % of each item by survey: all women in the universe and married 25-49 only."""
+    """Weighted % of each binary women's item by survey: all in universe and married 25-49."""
+    rec_wm = rec[rec["arquivo"] == "mulheres"]
     d = wide.merge(mulheres[["id_mulher", "weight", "casada_25_49"]], on="id_mulher", validate="one_to_one")
     rows = []
-    for (tema, item), sub_rec in rec.groupby(["tema", "item"], sort=False):
+    for (tema, item), sub_rec in rec_wm.groupby(["tema", "item"], sort=False):
         for survey in SURVEY_ORDER:
             if survey not in set(sub_rec["pesquisa"]):
                 continue
@@ -357,6 +579,89 @@ def prevalences(wide: pd.DataFrame, mulheres: pd.DataFrame, rec: pd.DataFrame) -
     return pd.DataFrame(rows)
 
 
+def _append_prev_rows(
+    rows: list[dict],
+    tema: str,
+    arquivo: str,
+    item: str,
+    survey: str,
+    pop: str,
+    x: pd.Series,
+    w: pd.Series,
+    is_ordinal: bool,
+) -> None:
+    ok = x.notna() & w.notna()
+    n = int(ok.sum())
+    if n == 0:
+        return
+    xv, wv = x[ok], w[ok]
+    if is_ordinal:
+        for code, cat_label in ORDINAL_EDU_LABELS.items():
+            pct = round(100 * float(np.average((xv == code).astype(float), weights=wv)), 1)
+            rows.append({
+                "tema": tema, "arquivo": arquivo, "item": item, "categoria": cat_label,
+                "survey": survey, "populacao": pop, "n": n, "prev_pct": pct,
+            })
+    else:
+        pct = round(100 * float(np.average(xv, weights=wv)), 1)
+        rows.append({
+            "tema": tema, "arquivo": arquivo, "item": item, "categoria": "1",
+            "survey": survey, "populacao": pop, "n": n, "prev_pct": pct,
+        })
+
+
+def education_prevalences(
+    wide: pd.DataFrame,
+    mulheres: pd.DataFrame,
+    roster: pd.DataFrame,
+    rec: pd.DataFrame,
+) -> pd.DataFrame:
+    """Weighted % for education items (women + roster), including full category distributions
+    for ordinal items (`edu_nivel`, `r_edu_nivel_15_24`, `r_edu_nivel_25_49`)."""
+    rows: list[dict] = []
+
+    rec_wm = rec[rec["arquivo"] == "mulheres"]
+    if not rec_wm.empty:
+        d = wide.merge(
+            mulheres[["id_mulher", "weight", "ever_married", "age", "casada_25_49"]],
+            on="id_mulher",
+            validate="one_to_one",
+        )
+        for (tema, item), sub_rec in rec_wm.groupby(["tema", "item"], sort=False):
+            is_ord = sub_rec["regra"].iloc[0] == "escolaridade_ordinal"
+            for survey in SURVEY_ORDER:
+                if survey not in set(sub_rec["pesquisa"]):
+                    continue
+                g = d[d["survey"] == survey]
+                pops = [
+                    ("todas", np.ones(len(g), bool)),
+                    ("casadas_25_49", g["casada_25_49"].to_numpy()),
+                    ("casadas_15_24", ((g["ever_married"] == 1) & g["age"].between(15, 24)).to_numpy()),
+                    ("nunca_casadas", (g["ever_married"] == 0).to_numpy()),
+                ]
+                for pop, mask in pops:
+                    _append_prev_rows(
+                        rows, tema, "mulheres", item, survey, pop,
+                        g.loc[mask, item], g.loc[mask, "weight"], is_ord,
+                    )
+
+    rec_r = rec[rec["arquivo"] == "roster"]
+    if not rec_r.empty:
+        for (tema, item), sub_rec in rec_r.groupby(["tema", "item"], sort=False):
+            is_ord = sub_rec["regra"].iloc[0] == "escolaridade_ordinal"
+            pop = _ROSTER_POP_LABELS[sub_rec["universo"].iloc[0]]
+            for survey in SURVEY_ORDER:
+                if survey not in set(sub_rec["pesquisa"]):
+                    continue
+                g = roster[roster["survey"] == survey]
+                _append_prev_rows(
+                    rows, tema, "roster", item, survey, pop,
+                    g[item], g["peso"], is_ord,
+                )
+
+    return pd.DataFrame(rows)
+
+
 def main() -> None:
     """Build every theme in config/receitas.csv and write the outputs."""
     rec_all = read_recipes()
@@ -366,13 +671,42 @@ def main() -> None:
     longs = []
     for tema in dict.fromkeys(rec_all["tema"]):
         rec = rec_all[rec_all["tema"] == tema]
-        wide = build_items(rec=rec)
-        longs.append(to_long(wide, rec))
-        prev = prevalences(wide, mulheres, rec)
-        prev.to_csv(REPORTS_DIR / f"{tema}_prevalencias.csv", index=False)
-        print(f"\n{tema}: weighted % by survey")
-        print(prev.pivot_table(index=["item", "populacao"], columns="survey", values="prev_pct", sort=False)
-              [[s for s in SURVEY_ORDER if s in set(prev["survey"])]].to_string())
+        rec_wm = rec[rec["arquivo"] == "mulheres"]
+        rec_r = rec[rec["arquivo"] == "roster"]
+
+        wide = build_items(rec=rec_wm) if not rec_wm.empty else pd.DataFrame()
+        if not wide.empty:
+            longs.append(to_long(wide, rec_wm))
+
+        roster = pd.DataFrame()
+        if not rec_r.empty:
+            roster = build_roster(rec=rec_r)
+            roster_path = PROCESSED_DIR / f"roster_{tema}.parquet"
+            roster.to_parquet(roster_path, index=False)
+            print(f"\nroster_{tema}.parquet: {len(roster)} rows (data/processed/, not versioned)")
+
+        has_ordinal = (rec["regra"] == "escolaridade_ordinal").any()
+        if has_ordinal or not rec_r.empty:
+            prev = education_prevalences(wide, mulheres, roster, rec)
+            prev.to_csv(REPORTS_DIR / f"{tema}_prevalencias.csv", index=False)
+            print(f"\n{tema}: weighted % by survey")
+            print(
+                prev.pivot_table(
+                    index=["arquivo", "item", "categoria", "populacao"],
+                    columns="survey",
+                    values="prev_pct",
+                    sort=False,
+                )[[s for s in SURVEY_ORDER if s in set(prev["survey"])]].to_string()
+            )
+        else:
+            prev = prevalences(wide, mulheres, rec_wm)
+            prev.to_csv(REPORTS_DIR / f"{tema}_prevalencias.csv", index=False)
+            print(f"\n{tema}: weighted % by survey")
+            print(
+                prev.pivot_table(index=["item", "populacao"], columns="survey", values="prev_pct", sort=False)
+                [[s for s in SURVEY_ORDER if s in set(prev["survey"])]].to_string()
+            )
+
     long = pd.concat(longs, ignore_index=True)
     mulheres.to_parquet(PROCESSED_DIR / "mulheres.parquet", index=False)
     long.to_parquet(PROCESSED_DIR / "respostas.parquet", index=False)

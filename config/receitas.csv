@@ -1,25 +1,84 @@
-tema,item,pesquisa,variaveis,regra,parametros,universo,ancora,rotulo_esperado,observacao
-parto,pn_recebeu,MICS4 2010-11,MN1,codigo,sim=1 nao=2,parto_2a,sim,received antenatal care,viu alguém para pré-natal
-parto,pn_recebeu,AfDHS 2015,m2n_1,codigo,sim=0 nao=1,parto_2a,sim,prenatal: no one,invertida: m2n_1 = 1 é sem pré-natal
-parto,pn_recebeu,MICS6 2022-23,MN2,codigo,sim=1 nao=2,parto_2a,sim,received prenatal care,viu alguém para pré-natal
-parto,pn_profissional,MICS4 2010-11,MN2A;MN2B;MN2C;MN2F;MN2G;MN2X,marcado,sim=A;B sem_pn=MN1:2,parto_2a,sim,antenatal care: doctor,médico ou enfermeira/parteira; parteira auxiliar (C) fora: não existe no MICS6
-parto,pn_profissional,AfDHS 2015,m2a_1;m2b_1,algum,sem_pn=m2n_1:1,parto_2a,sim,prenatal: doctor,médico ou enfermeira/parteira; m2c_1 (auxiliar) fora
-parto,pn_profissional,MICS6 2022-23,MN3A;MN3B;MN3F;MN3G;MN3X,marcado,sim=A;B sem_pn=MN2:2,parto_2a,sim,prenatal care provider: doctor,médico ou enfermeira/parteira
-parto,pn_4consultas,MICS4 2010-11,MN3,minimo,min=4 ausente=98;99 sem_pn=MN1:2,parto_2a,sim,times received antenatal care,4 ou mais consultas; não sabe = ausente
-parto,pn_4consultas,AfDHS 2015,m14_1,minimo,min=4 ausente=98 sem_pn=m2n_1:1,parto_2a,sim,number of antenatal visits,4 ou mais consultas; não sabe = ausente
-parto,pn_4consultas,MICS6 2022-23,MN5,minimo,min=4 ausente=98;99 sem_pn=MN2:2,parto_2a,sim,times received prenatal care,4 ou mais consultas; não sabe = ausente
-parto,pn_pressao,MICS4 2010-11,MN4A,codigo,sim=1 nao=2 sem_pn=MN1:2,parto_2a,sim,blood pressure,sem pré-natal = 0
-parto,pn_pressao,AfDHS 2015,m42c_1,codigo,sim=1 nao=0 sem_pn=m2n_1:1,parto_2a,sim,blood pressure taken,sem pré-natal = 0
-parto,pn_pressao,MICS6 2022-23,MN6A,codigo,sim=1 nao=2 sem_pn=MN2:2,parto_2a,sim,blood pressure,sem pré-natal = 0
-parto,pn_urina,MICS4 2010-11,MN4B,codigo,sim=1 nao=2 sem_pn=MN1:2,parto_2a,sim,urine sample,sem pré-natal = 0
-parto,pn_urina,AfDHS 2015,m42d_1,codigo,sim=1 nao=0 sem_pn=m2n_1:1,parto_2a,sim,urine sample taken,sem pré-natal = 0
-parto,pn_urina,MICS6 2022-23,MN6B,codigo,sim=1 nao=2 sem_pn=MN2:2,parto_2a,sim,urine sample,sem pré-natal = 0
-parto,pn_sangue,MICS4 2010-11,MN4C,codigo,sim=1 nao=2 sem_pn=MN1:2,parto_2a,sim,blood sample,sem pré-natal = 0
-parto,pn_sangue,AfDHS 2015,m42e_1,codigo,sim=1 nao=0 sem_pn=m2n_1:1,parto_2a,sim,blood sample taken,sem pré-natal = 0
-parto,pn_sangue,MICS6 2022-23,MN6C,codigo,sim=1 nao=2 sem_pn=MN2:2,parto_2a,sim,blood sample,sem pré-natal = 0
-parto,parto_profissional,MICS4 2010-11,MN17A;MN17B;MN17C;MN17F;MN17G;MN17H;MN17X;MN17Y,marcado,sim=A;B,parto_2a,sim,assistance at delivery: doctor,igual a skilled_birth_strict do harmonize.py
-parto,parto_profissional,AfDHS 2015,m3a_1;m3b_1,algum,,parto_2a,sim,assistance: doctor,igual a skilled_birth_strict do harmonize.py
-parto,parto_profissional,MICS6 2022-23,MN19A;MN19B;MN19F;MN19G;MN19H;MN19X;MN19Y,marcado,sim=A;B,parto_2a,sim,assistance at delivery: doctor,igual a skilled_birth_strict do harmonize.py
-parto,parto_estabelecimento,MICS4 2010-11,MN18,codigo,sim=21-36 nao=11;12;96,parto_2a,sim,place of delivery,público ou privado; outro e casa = 0
-parto,parto_estabelecimento,AfDHS 2015,m15_1,codigo,sim=21-46 nao=11;12;96,parto_2a,sim,place of delivery,"público, ONG ou privado; outro e casa = 0"
-parto,parto_estabelecimento,MICS6 2022-23,MN20,codigo,sim=21-36;76 nao=11;12;96,parto_2a,sim,place of delivery,público ou privado (76 = não sabe se público ou privado); outro e casa = 0
+tema,arquivo,item,pesquisa,variaveis,regra,parametros,universo,ancora,rotulo_esperado,observacao
+parto,mulheres,pn_recebeu,MICS4 2010-11,MN1,codigo,sim=1 nao=2,parto_2a,sim,received antenatal care,viu alguém para pré-natal
+parto,mulheres,pn_recebeu,AfDHS 2015,m2n_1,codigo,sim=0 nao=1,parto_2a,sim,prenatal: no one,invertida: m2n_1 = 1 é sem pré-natal
+parto,mulheres,pn_recebeu,MICS6 2022-23,MN2,codigo,sim=1 nao=2,parto_2a,sim,received prenatal care,viu alguém para pré-natal
+parto,mulheres,pn_profissional,MICS4 2010-11,MN2A;MN2B;MN2C;MN2F;MN2G;MN2X,marcado,sim=A;B sem_pn=MN1:2,parto_2a,sim,antenatal care: doctor,médico ou enfermeira/parteira; parteira auxiliar (C) fora: não existe no MICS6
+parto,mulheres,pn_profissional,AfDHS 2015,m2a_1;m2b_1,algum,sem_pn=m2n_1:1,parto_2a,sim,prenatal: doctor,médico ou enfermeira/parteira; m2c_1 (auxiliar) fora
+parto,mulheres,pn_profissional,MICS6 2022-23,MN3A;MN3B;MN3F;MN3G;MN3X,marcado,sim=A;B sem_pn=MN2:2,parto_2a,sim,prenatal care provider: doctor,médico ou enfermeira/parteira
+parto,mulheres,pn_4consultas,MICS4 2010-11,MN3,minimo,min=4 ausente=98;99 sem_pn=MN1:2,parto_2a,sim,times received antenatal care,4 ou mais consultas; não sabe = ausente
+parto,mulheres,pn_4consultas,AfDHS 2015,m14_1,minimo,min=4 ausente=98 sem_pn=m2n_1:1,parto_2a,sim,number of antenatal visits,4 ou mais consultas; não sabe = ausente
+parto,mulheres,pn_4consultas,MICS6 2022-23,MN5,minimo,min=4 ausente=98;99 sem_pn=MN2:2,parto_2a,sim,times received prenatal care,4 ou mais consultas; não sabe = ausente
+parto,mulheres,pn_pressao,MICS4 2010-11,MN4A,codigo,sim=1 nao=2 sem_pn=MN1:2,parto_2a,sim,blood pressure,sem pré-natal = 0
+parto,mulheres,pn_pressao,AfDHS 2015,m42c_1,codigo,sim=1 nao=0 sem_pn=m2n_1:1,parto_2a,sim,blood pressure taken,sem pré-natal = 0
+parto,mulheres,pn_pressao,MICS6 2022-23,MN6A,codigo,sim=1 nao=2 sem_pn=MN2:2,parto_2a,sim,blood pressure,sem pré-natal = 0
+parto,mulheres,pn_urina,MICS4 2010-11,MN4B,codigo,sim=1 nao=2 sem_pn=MN1:2,parto_2a,sim,urine sample,sem pré-natal = 0
+parto,mulheres,pn_urina,AfDHS 2015,m42d_1,codigo,sim=1 nao=0 sem_pn=m2n_1:1,parto_2a,sim,urine sample taken,sem pré-natal = 0
+parto,mulheres,pn_urina,MICS6 2022-23,MN6B,codigo,sim=1 nao=2 sem_pn=MN2:2,parto_2a,sim,urine sample,sem pré-natal = 0
+parto,mulheres,pn_sangue,MICS4 2010-11,MN4C,codigo,sim=1 nao=2 sem_pn=MN1:2,parto_2a,sim,blood sample,sem pré-natal = 0
+parto,mulheres,pn_sangue,AfDHS 2015,m42e_1,codigo,sim=1 nao=0 sem_pn=m2n_1:1,parto_2a,sim,blood sample taken,sem pré-natal = 0
+parto,mulheres,pn_sangue,MICS6 2022-23,MN6C,codigo,sim=1 nao=2 sem_pn=MN2:2,parto_2a,sim,blood sample,sem pré-natal = 0
+parto,mulheres,parto_profissional,MICS4 2010-11,MN17A;MN17B;MN17C;MN17F;MN17G;MN17H;MN17X;MN17Y,marcado,sim=A;B,parto_2a,sim,assistance at delivery: doctor,igual a skilled_birth_strict do harmonize.py
+parto,mulheres,parto_profissional,AfDHS 2015,m3a_1;m3b_1,algum,,parto_2a,sim,assistance: doctor,igual a skilled_birth_strict do harmonize.py
+parto,mulheres,parto_profissional,MICS6 2022-23,MN19A;MN19B;MN19F;MN19G;MN19H;MN19X;MN19Y,marcado,sim=A;B,parto_2a,sim,assistance at delivery: doctor,igual a skilled_birth_strict do harmonize.py
+parto,mulheres,parto_estabelecimento,MICS4 2010-11,MN18,codigo,sim=21-36 nao=11;12;96,parto_2a,sim,place of delivery,público ou privado; outro e casa = 0
+parto,mulheres,parto_estabelecimento,AfDHS 2015,m15_1,codigo,sim=21-46 nao=11;12;96,parto_2a,sim,place of delivery,"público, ONG ou privado; outro e casa = 0"
+parto,mulheres,parto_estabelecimento,MICS6 2022-23,MN20,codigo,sim=21-36;76 nao=11;12;96,parto_2a,sim,place of delivery,público ou privado (76 = não sabe se público ou privado); outro e casa = 0
+educacao,mulheres,edu_nivel,MICS4 2010-11,welevel;WB5,escolaridade_ordinal,sem=1 com=2-3 ausente=97-99 cortes=6;9;12,todas,sim,education,"ordinal 0..4 (nunca, <6, 6-8, 9-11, 12+ anos completos); WB5 é série cumulativa concluída"
+educacao,mulheres,edu_nivel,AfDHS 2015,v106;v133,escolaridade_ordinal,sem=0 com=1-3 ausente=97-99 cortes=6;9;12,todas,sim,highest educational level,"ordinal 0..4 (nunca, <6, 6-8, 9-11, 12+ anos completos); DHS só entrevistou já casadas"
+educacao,mulheres,edu_nivel,MICS6 2022-23,welevel;WB6B;WB7,escolaridade_ordinal,sem=0 com=1-4 ausente=98-99 completo=1 incompleto=2 cortes=6;9;12,todas,sim,education,"ordinal 0..4; welevel inclui ensino islâmico formal (WB6A=5) distribuído pela série; WB6B menos 1 se WB7=2"
+educacao,mulheres,alfabetizada,MICS4 2010-11,WB7,codigo,sim=3 nao=1;2 forca_sim=welevel:3,todas,sim,can read,"lê frase inteira ou secundário+ (welevel=3); sem cartão/cega (4,5,9) = NaN"
+educacao,mulheres,alfabetizada,AfDHS 2015,v155,codigo,sim=2 nao=0;1 forca_sim=v106:2-3,todas,sim,literacy,"lê frase inteira ou secundário+ (v106>=2); sem cartão/cega (3,4) = NaN; DHS só já casadas"
+educacao,mulheres,alfabetizada,MICS6 2022-23,WB14,codigo,sim=3 nao=1;2 forca_sim=welevel:2-4,todas,sim,can read,"lê frase inteira ou secundário+ (welevel>=2); sem cartão/braille/NR (4,9) = NaN; 1,7% sem escolaridade lê frase inteira"
+educacao,mulheres,edu_frequentou,MICS4 2010-11,welevel,codigo,sim=2-3 nao=1,todas,nao,education,descritivo (aninhado em edu_nivel): frequentou primário ou mais
+educacao,mulheres,edu_frequentou,AfDHS 2015,v106,codigo,sim=1-3 nao=0,todas,nao,highest educational level,descritivo (aninhado em edu_nivel): frequentou primário ou mais
+educacao,mulheres,edu_frequentou,MICS6 2022-23,welevel,codigo,sim=1-4 nao=0,todas,nao,education,descritivo (aninhado em edu_nivel): frequentou primário+ (inclui ensino islâmico formal; ECE=0)
+educacao,mulheres,edu_6anos,MICS4 2010-11,welevel;WB5,escolaridade_minimo,sem=1 com=2-3 ausente=97-99 min=6,todas,nao,education,descritivo (aninhado em edu_nivel): 6+ anos completos
+educacao,mulheres,edu_6anos,AfDHS 2015,v106;v133,escolaridade_minimo,sem=0 com=1-3 ausente=97-99 min=6,todas,nao,highest educational level,descritivo (aninhado em edu_nivel): 6+ anos completos
+educacao,mulheres,edu_6anos,MICS6 2022-23,welevel;WB6B;WB7,escolaridade_minimo,sem=0 com=1-4 ausente=98-99 completo=1 incompleto=2 min=6,todas,nao,education,descritivo (aninhado em edu_nivel): 6+ anos completos
+educacao,mulheres,edu_9anos,MICS4 2010-11,welevel;WB5,escolaridade_minimo,sem=1 com=2-3 ausente=97-99 min=9,todas,nao,education,descritivo (aninhado em edu_nivel): 9+ anos completos
+educacao,mulheres,edu_9anos,AfDHS 2015,v106;v133,escolaridade_minimo,sem=0 com=1-3 ausente=97-99 min=9,todas,nao,highest educational level,descritivo (aninhado em edu_nivel): 9+ anos completos
+educacao,mulheres,edu_9anos,MICS6 2022-23,welevel;WB6B;WB7,escolaridade_minimo,sem=0 com=1-4 ausente=98-99 completo=1 incompleto=2 min=9,todas,nao,education,descritivo (aninhado em edu_nivel): 9+ anos completos
+educacao,mulheres,edu_12anos,MICS4 2010-11,welevel;WB5,escolaridade_minimo,sem=1 com=2-3 ausente=97-99 min=12,todas,nao,education,descritivo (aninhado em edu_nivel): 12+ anos completos
+educacao,mulheres,edu_12anos,AfDHS 2015,v106;v133,escolaridade_minimo,sem=0 com=1-3 ausente=97-99 min=12,todas,nao,highest educational level,descritivo (aninhado em edu_nivel): 12+ anos completos
+educacao,mulheres,edu_12anos,MICS6 2022-23,welevel;WB6B;WB7,escolaridade_minimo,sem=0 com=1-4 ausente=98-99 completo=1 incompleto=2 min=12,todas,nao,education,descritivo (aninhado em edu_nivel): 12+ anos completos
+educacao,mulheres,edu_secundario,MICS4 2010-11,welevel,codigo,sim=3 nao=1-2,todas,nao,education,descritivo (aninhado em edu_nivel): chegou ao secundário ou superior
+educacao,mulheres,edu_secundario,AfDHS 2015,v106,codigo,sim=2-3 nao=0-1,todas,nao,highest educational level,descritivo (aninhado em edu_nivel): chegou ao secundário ou superior
+educacao,mulheres,edu_secundario,MICS6 2022-23,welevel,codigo,sim=2-4 nao=0-1,todas,nao,education,descritivo (aninhado em edu_nivel): chegou ao secundário ou superior
+educacao,roster,r_edu_nivel_15_24,MICS4 2010-11,ED4A;ED4B,escolaridade_ordinal,sem=0 com=1-3 ausente=97-99 nunca=ED3:2 cortes=6;9;12,roster_f_15_24,sim,highest level of education attended,"roster mulheres 15-24 (HL6): ordinal 0..4 (nunca, <6, 6-8, 9-11, 12+ anos completos)"
+educacao,roster,r_edu_nivel_15_24,AfDHS 2015,hv106;hv108,escolaridade_ordinal,sem=0 com=1-3 ausente=97-99 cortes=6;9;12,roster_f_15_24,sim,highest educational level attained,"roster mulheres 15-24 de jure (hv102=1, hv105): ordinal 0..4"
+educacao,roster,r_edu_nivel_15_24,MICS6 2022-23,ED5A;ED5B;ED6,escolaridade_ordinal,sem=0 com=1-5 ausente=98-99 completo=1 incompleto=2 nunca=ED4:2 cortes=6;9;12,roster_f_15_24,sim,highest level of education attended,"roster mulheres 15-24 (HL6): ordinal 0..4; inclui ensino islâmico formal (ED5A=5)"
+educacao,roster,r_edu_nivel_25_49,MICS4 2010-11,ED4A;ED4B,escolaridade_ordinal,sem=0 com=1-3 ausente=97-99 nunca=ED3:2 cortes=6;9;12,roster_f_25_49,sim,highest level of education attended,"roster mulheres 25-49 (HL6): ordinal 0..4 (nunca, <6, 6-8, 9-11, 12+ anos completos)"
+educacao,roster,r_edu_nivel_25_49,AfDHS 2015,hv106;hv108,escolaridade_ordinal,sem=0 com=1-3 ausente=97-99 cortes=6;9;12,roster_f_25_49,sim,highest educational level attained,"roster mulheres 25-49 de jure (hv102=1, hv105): ordinal 0..4"
+educacao,roster,r_edu_nivel_25_49,MICS6 2022-23,ED5A;ED5B;ED6,escolaridade_ordinal,sem=0 com=1-5 ausente=98-99 completo=1 incompleto=2 nunca=ED4:2 cortes=6;9;12,roster_f_25_49,sim,highest level of education attended,"roster mulheres 25-49 (HL6): ordinal 0..4; inclui ensino islâmico formal (ED5A=5)"
+educacao,roster,r_frequentou_15_24,MICS4 2010-11,ED4A,codigo,sim=1-3 nao=0 nunca=ED3:2,roster_f_15_24,nao,highest level of education attended,descritivo roster 15-24: frequentou primário+ (pré-escola=0)
+educacao,roster,r_frequentou_15_24,AfDHS 2015,hv106,codigo,sim=1-3 nao=0,roster_f_15_24,nao,highest educational level attained,descritivo roster 15-24 de jure: frequentou primário+
+educacao,roster,r_frequentou_15_24,MICS6 2022-23,ED5A,codigo,sim=1-5 nao=0 nunca=ED4:2,roster_f_15_24,nao,highest level of education attended,descritivo roster 15-24: frequentou primário+ (inclui ensino islâmico formal; ECE=0)
+educacao,roster,r_6anos_15_24,MICS4 2010-11,ED4A;ED4B,escolaridade_minimo,sem=0 com=1-3 ausente=97-99 nunca=ED3:2 min=6,roster_f_15_24,nao,highest level of education attended,descritivo roster 15-24: 6+ anos completos
+educacao,roster,r_6anos_15_24,AfDHS 2015,hv106;hv108,escolaridade_minimo,sem=0 com=1-3 ausente=97-99 min=6,roster_f_15_24,nao,highest educational level attained,descritivo roster 15-24 de jure: 6+ anos completos
+educacao,roster,r_6anos_15_24,MICS6 2022-23,ED5A;ED5B;ED6,escolaridade_minimo,sem=0 com=1-5 ausente=98-99 completo=1 incompleto=2 nunca=ED4:2 min=6,roster_f_15_24,nao,highest level of education attended,descritivo roster 15-24: 6+ anos completos
+educacao,roster,r_9anos_15_24,MICS4 2010-11,ED4A;ED4B,escolaridade_minimo,sem=0 com=1-3 ausente=97-99 nunca=ED3:2 min=9,roster_f_15_24,nao,highest level of education attended,descritivo roster 15-24: 9+ anos completos
+educacao,roster,r_9anos_15_24,AfDHS 2015,hv106;hv108,escolaridade_minimo,sem=0 com=1-3 ausente=97-99 min=9,roster_f_15_24,nao,highest educational level attained,descritivo roster 15-24 de jure: 9+ anos completos
+educacao,roster,r_9anos_15_24,MICS6 2022-23,ED5A;ED5B;ED6,escolaridade_minimo,sem=0 com=1-5 ausente=98-99 completo=1 incompleto=2 nunca=ED4:2 min=9,roster_f_15_24,nao,highest level of education attended,descritivo roster 15-24: 9+ anos completos
+educacao,roster,r_12anos_15_24,MICS4 2010-11,ED4A;ED4B,escolaridade_minimo,sem=0 com=1-3 ausente=97-99 nunca=ED3:2 min=12,roster_f_15_24,nao,highest level of education attended,descritivo roster 15-24: 12+ anos completos
+educacao,roster,r_12anos_15_24,AfDHS 2015,hv106;hv108,escolaridade_minimo,sem=0 com=1-3 ausente=97-99 min=12,roster_f_15_24,nao,highest educational level attained,descritivo roster 15-24 de jure: 12+ anos completos
+educacao,roster,r_12anos_15_24,MICS6 2022-23,ED5A;ED5B;ED6,escolaridade_minimo,sem=0 com=1-5 ausente=98-99 completo=1 incompleto=2 nunca=ED4:2 min=12,roster_f_15_24,nao,highest level of education attended,descritivo roster 15-24: 12+ anos completos
+educacao,roster,r_frequentou_25_49,MICS4 2010-11,ED4A,codigo,sim=1-3 nao=0 nunca=ED3:2,roster_f_25_49,nao,highest level of education attended,descritivo roster 25-49: frequentou primário+ (pré-escola=0)
+educacao,roster,r_frequentou_25_49,AfDHS 2015,hv106,codigo,sim=1-3 nao=0,roster_f_25_49,nao,highest educational level attained,descritivo roster 25-49 de jure: frequentou primário+
+educacao,roster,r_frequentou_25_49,MICS6 2022-23,ED5A,codigo,sim=1-5 nao=0 nunca=ED4:2,roster_f_25_49,nao,highest level of education attended,descritivo roster 25-49: frequentou primário+ (inclui ensino islâmico formal; ECE=0)
+educacao,roster,r_6anos_25_49,MICS4 2010-11,ED4A;ED4B,escolaridade_minimo,sem=0 com=1-3 ausente=97-99 nunca=ED3:2 min=6,roster_f_25_49,nao,highest level of education attended,descritivo roster 25-49: 6+ anos completos
+educacao,roster,r_6anos_25_49,AfDHS 2015,hv106;hv108,escolaridade_minimo,sem=0 com=1-3 ausente=97-99 min=6,roster_f_25_49,nao,highest educational level attained,descritivo roster 25-49 de jure: 6+ anos completos
+educacao,roster,r_6anos_25_49,MICS6 2022-23,ED5A;ED5B;ED6,escolaridade_minimo,sem=0 com=1-5 ausente=98-99 completo=1 incompleto=2 nunca=ED4:2 min=6,roster_f_25_49,nao,highest level of education attended,descritivo roster 25-49: 6+ anos completos
+educacao,roster,r_9anos_25_49,MICS4 2010-11,ED4A;ED4B,escolaridade_minimo,sem=0 com=1-3 ausente=97-99 nunca=ED3:2 min=9,roster_f_25_49,nao,highest level of education attended,descritivo roster 25-49: 9+ anos completos
+educacao,roster,r_9anos_25_49,AfDHS 2015,hv106;hv108,escolaridade_minimo,sem=0 com=1-3 ausente=97-99 min=9,roster_f_25_49,nao,highest educational level attained,descritivo roster 25-49 de jure: 9+ anos completos
+educacao,roster,r_9anos_25_49,MICS6 2022-23,ED5A;ED5B;ED6,escolaridade_minimo,sem=0 com=1-5 ausente=98-99 completo=1 incompleto=2 nunca=ED4:2 min=9,roster_f_25_49,nao,highest level of education attended,descritivo roster 25-49: 9+ anos completos
+educacao,roster,r_12anos_25_49,MICS4 2010-11,ED4A;ED4B,escolaridade_minimo,sem=0 com=1-3 ausente=97-99 nunca=ED3:2 min=12,roster_f_25_49,nao,highest level of education attended,descritivo roster 25-49: 12+ anos completos
+educacao,roster,r_12anos_25_49,AfDHS 2015,hv106;hv108,escolaridade_minimo,sem=0 com=1-3 ausente=97-99 min=12,roster_f_25_49,nao,highest educational level attained,descritivo roster 25-49 de jure: 12+ anos completos
+educacao,roster,r_12anos_25_49,MICS6 2022-23,ED5A;ED5B;ED6,escolaridade_minimo,sem=0 com=1-5 ausente=98-99 completo=1 incompleto=2 nunca=ED4:2 min=12,roster_f_25_49,nao,highest level of education attended,descritivo roster 25-49: 12+ anos completos
+educacao,roster,r_frequenta_atual_7_12,MICS4 2010-11,ED5;ED6A,frequencia,freq_sim=1 freq_nao=2 nivel_sim=1-3 nivel_nao=0 nunca=ED3:2,roster_f_7_12,sim,attended school during current school year,meninas 7-12 (HL6): frequenta primário+ no ano letivo corrente (rótulo diz 2009-2010; campo 2010-11)
+educacao,roster,r_frequenta_atual_7_12,AfDHS 2015,hv121;hv122,frequencia,freq_sim=2 freq_nao=0 nivel_sim=1-3 nivel_nao=0,roster_f_7_12,sim,attended school during current school year,meninas 7-12 de jure (hv105): frequenta primário+ (usa hv121 e não hv106)
+educacao,roster,r_frequenta_atual_7_12,MICS6 2022-23,ED9;ED10A,frequencia,freq_sim=1 freq_nao=2 nivel_sim=1-5 nivel_nao=0 nunca=ED4:2,roster_f_7_12,sim,attended school during 1401,meninas 7-12 (HL6): frequenta primário+ em 1401 (inclui ensino islâmico formal)
+educacao,roster,r_frequenta_atual_13_18,MICS4 2010-11,ED5;ED6A,frequencia,freq_sim=1 freq_nao=2 nivel_sim=1-3 nivel_nao=0 nunca=ED3:2,roster_f_13_18,sim,attended school during current school year,meninas 13-18 (HL6): frequenta primário+ no ano letivo corrente (rótulo diz 2009-2010; campo 2010-11)
+educacao,roster,r_frequenta_atual_13_18,AfDHS 2015,hv121;hv122,frequencia,freq_sim=2 freq_nao=0 nivel_sim=1-3 nivel_nao=0,roster_f_13_18,sim,attended school during current school year,meninas 13-18 de jure (hv105): frequenta primário+ (usa hv121 e não hv106)
+educacao,roster,r_frequenta_atual_13_18,MICS6 2022-23,ED9;ED10A,frequencia,freq_sim=1 freq_nao=2 nivel_sim=1-5 nivel_nao=0 nunca=ED4:2,roster_f_13_18,sim,attended school during 1401,meninas 13-18 (HL6): frequenta primário+ em 1401 (pós-veto ao secundário feminino)
+educacao,roster,r_frequentava_1400_7_12,MICS6 2022-23,ED15;ED16A,frequencia,freq_sim=1 freq_nao=2 nivel_sim=1-5 nivel_nao=0 nunca=ED4:2,roster_f_7_12,nao,1400 school year,só MICS6: meninas 7-12 (HL6) frequentando primário+ em 1400 (ano letivo anterior)
+educacao,roster,r_frequentava_1400_13_18,MICS6 2022-23,ED15;ED16A,frequencia,freq_sim=1 freq_nao=2 nivel_sim=1-5 nivel_nao=0 nunca=ED4:2,roster_f_13_18,nao,1400 school year,só MICS6: meninas 13-18 (HL6) frequentando primário+ em 1400 (pré-veto ao secundário)
